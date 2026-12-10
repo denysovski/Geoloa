@@ -24,7 +24,7 @@ function page(key, r, { noindex = false } = {}) {
     .replace('<!--shell-->', header())
     .replace('<!--app-->', r.view())
     .replace('<!--foot-->', footer())
-  if (key === '') html = html.replace('<body>', '<body class="has-hero">').replace('<!--head-->', '').replace('</title>', `</title><link rel="preload" as="image" href="${BASE}img/valleyhero-1280.webp" imagesrcset="${BASE}img/valleyhero-640.webp 640w, ${BASE}img/valleyhero-1280.webp 1280w, ${BASE}img/valleyhero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">`)
+  if (key === '') html = html.replace('<body>', '<body class="has-hero">').replace('<!--head-->', '').replace('</title>', `</title><link rel="preload" as="image" href="${BASE}img/heroful-1920.webp" imagesrcset="${BASE}img/heroful-640.webp 640w, ${BASE}img/heroful-1280.webp 1280w, ${BASE}img/heroful-1920.webp 1920w, ${BASE}img/heroful-2352.webp 2352w" imagesizes="100vw" fetchpriority="high">`)
   if (key === 'o-nas/') html = html.replace('<body>', '<body class="page-about">')
   return html
 }

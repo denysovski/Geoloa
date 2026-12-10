@@ -575,12 +575,14 @@ html.no-js .intro { display: none; }
 .has-hero main { padding-top: 0; }
 main { display: block; padding-top: calc(var(--navh) + 24px); }
 .hero { position: relative; margin: 0; height: 100svh; min-height: 640px; border-radius: 0; overflow: visible; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; }
-.hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.hero__img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
-.hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,20,20,.42) 0%, rgba(6,20,20,.3) 40%, rgba(6,20,20,.4) 62%, rgba(6,20,20,.72) 100%); }
-.hero__word { padding-top: calc(var(--navh) + 28px); font-size: calc((min(100vw, var(--max) + var(--gut) * 2) - var(--gut) * 2 - 24px) / 3.14); line-height: .82; font-weight: 500; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
+.hero__media, .hero__hill { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero__media { z-index: 0; }
+.hero__hill { z-index: 2; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.hero__shade, .hero__hillshade { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,18,18,.5) 0%, rgba(6,18,18,.22) 22%, rgba(6,18,18,.08) 42%, rgba(6,18,18,.18) 62%, rgba(6,18,18,.66) 100%); }
+.hero__word { position: absolute; left: 0; right: 0; z-index: 1; top: var(--hill, 52vh); transform: translateY(-100%); margin: 0 auto; font-size: calc((min(100vw, var(--max) + var(--gut) * 2) - var(--gut) * 2 - 24px) / 3.14); line-height: .82; font-weight: 500; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
 .hero__word .line { padding-bottom: .04em; }
-.hero__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 84px; color: #fff; }
+.hero__bottom { position: relative; z-index: 4; margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 84px; color: #fff; }
 .hero__left { display: grid; gap: 18px; max-width: 520px; }
 .hero__claim { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; }
 .hero__text { font-size: 17px; color: rgba(255,255,255,.86); max-width: 44ch; }
@@ -905,7 +907,7 @@ img { -webkit-user-drag: none; user-drag: none; }
 @keyframes heroImg { from { opacity: 0; } to { opacity: 1; } }
 .js .hero__word .line > span, .js .phero__title .line > span { animation: rise 1.05s var(--out) both; }
 .js .phero__title .line:nth-child(2) > span { animation-delay: .08s; }
-.js .hero__img { animation: heroImg 1s var(--ease) both; }
+.js .hero__img, .js .hero__hillshade { animation: heroImg 1s var(--ease) both; }
 .js .hero__left > *, .js .proof, .js .phero__lead, .js .filters, .js .stats li, .js .notch { animation: fadeUp .9s var(--out) both; }
 .js .hero__left > :nth-child(1) { animation-delay: .15s; } .js .hero__left > :nth-child(2) { animation-delay: .22s; } .js .hero__left > :nth-child(3) { animation-delay: .29s; }
 .js .proof { animation-delay: .35s; } .js .notch { animation-delay: .4s; }
@@ -1102,3 +1104,18 @@ html.lenis, html.lenis body { height: auto; }
 .credits__what { grid-column: 1; font-size: 14px; color: var(--muted); }
 .credits__list .ico { grid-column: 2; grid-row: 1 / 3; width: 18px; height: 18px; color: var(--green); }
 .credits__list a:hover { color: var(--green); }
+
+/* hero: navigace nahoře bez pozadí, bílé odkazy */
+.has-hero .nav:not(.is-solid) .nav__bar { background: transparent; border-color: transparent; box-shadow: none; color: #fff; }
+.has-hero .nav:not(.is-solid) .nav__logo .mark { color: #fff; }
+.has-hero .nav:not(.is-solid) .nav__side--left .nav__link:hover { background: rgba(255,255,255,.14); }
+.has-hero .nav:not(.is-solid) .nav__link[aria-current="page"] { color: var(--mint); }
+.has-hero .nav:not(.is-solid) .nav__cta { background: #fff; color: var(--ink); }
+.has-hero .nav:not(.is-solid) .nav__cta:hover { background: var(--green); color: #fff; }
+.has-hero .nav:not(.is-solid) .burger { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); color: #fff; }
+.has-hero .nav:not(.is-solid) .burger:hover { background: rgba(255,255,255,.28); }
+.nav__bar { transition: background-color .45s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease); }
+
+.hero__shade { z-index: 0; }
+.hero__media { z-index: 0; }
+.hero__hillshade { -webkit-mask: var(--hillmask) 50% 0 / cover no-repeat; mask: var(--hillmask) 50% 0 / cover no-repeat; }

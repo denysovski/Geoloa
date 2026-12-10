@@ -286,6 +286,7 @@ export function personShell() {
 }
 
 /* ---------- ÚVOD ---------- */
+const heroLayer = (k, alt, cls) => `<img class="${cls}" src="${B}img/${k}-1920.webp" srcset="${[640, 1280, 1920, 2352].map((w) => `${B}img/${k}-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="2400" height="1600" alt="${esc(alt)}" fetchpriority="high" decoding="async">`
 const MISSION = [
   { id: 'podzemni', tab: 'Podzemní vody', title: 'Chráníme vodu, kterou pijeme ze studní a vrtů.', cards: [['Čisté zdroje pitné vody', 'Hlídáme studny, prameny a vrty, ze kterých pijí obce i domácnosti.'], ['Monitoring vrtů a pramenů', 'Měříme hladinu i kvalitu, ručně i online sondami.'], ['Ochranná pásma', 'Navrhujeme pásma, která zdroj ochrání před znečištěním.']] },
   { id: 'povrchove', tab: 'Povrchové vody', title: 'Hlídáme řeky, potoky a rybníky.', cards: [['Méně dusičnanů a pesticidů', 'S farmáři hledáme hospodaření, které vodu v krajině chrání.'], ['Fosfor a sinice', 'Zjistíme, odkud živiny přitékají, a navrhneme, jak je zadržet.'], ['Havarijní služba', 'Při úniku znečištění jsme na místě do čtyř hodin.']] },
@@ -307,9 +308,10 @@ export function home() {
   const pct = Math.round((fund.raised / fund.goal) * 100)
   return `
 <section class="hero" aria-labelledby="hero-h">
-  <div class="hero__media">${img('valleyhero', { alt: 'Zelené horské údolí pod zataženými vrcholy', eager: true, cls: 'hero__img' })}</div>
+  <div class="hero__media">${heroLayer('heroful', 'Zelené horské údolí pod zataženými vrcholy', 'hero__img')}</div>
   <div class="hero__shade" aria-hidden="true"></div>
   <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
+  <div class="hero__hill" aria-hidden="true">${heroLayer('herohill', '', 'hero__img')}<span class="hero__hillshade"></span></div>
   <div class="hero__bottom container">
     <div class="hero__left">
       <p class="hero__claim">${t('Voda, které můžeme věřit.')}</p>

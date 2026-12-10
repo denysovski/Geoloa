@@ -120,6 +120,21 @@ window.addEventListener('popstate', () => {
 })
 
 /* ---------------- navigace ---------------- */
+// nápis Geoloa za kopcem: spodní hrana textu v 53 % výšky fotky (fotka je zarovnaná nahoru)
+function heroHill() {
+  const hero = $('.hero')
+  if (!hero) return
+  const hs = $('.hero__hillshade', hero)
+  if (hs) hs.style.setProperty('--hillmask', `url(${$('.hero__hill img', hero).currentSrc || $('.hero__hill img', hero).src})`)
+  const set = () => {
+    const w = hero.clientWidth, h = hero.clientHeight, s = Math.max(w / 2400, h / 1600), r = w / h
+    const bt = $('.hero__bottom', hero).offsetTop + ($('.hero__claim', hero)?.offsetTop || 0) - 12
+    hero.style.setProperty('--hill', `${Math.round(Math.min(1600 * s * (r < 0.8 ? 0.45 : r < 1.2 ? 0.48 : 0.52), bt))}px`)
+  }
+  set()
+  const ro = new ResizeObserver(set); ro.observe(hero); cleanups.push(() => ro.disconnect())
+}
+
 function initNav() {
   const nav = $('.nav')
   let last = scrollY, acc = 0, ticking = false
@@ -514,7 +529,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  reveals(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc()
+  reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
