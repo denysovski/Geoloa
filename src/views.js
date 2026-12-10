@@ -202,14 +202,17 @@ export function ctaBlock() {
 const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })
 export const dateCs = fmtDate
 
+const AUTH = { 'pesticidy-v-povrchovych-vodach': 'klara', 'podzemni-vody-nad-limitem': 'jan', 'jak-stat-sleduje-podzemni-vody': 'matej', 'pesticidy-v-podzemni-vode': 'klara', 'mokrad-misto-meliorace': 'tomas', 'sit-online-sond': 'matej', 'je-vase-studna-v-poradku': 'ondrej', 'pramen-dvanacta-studanka': 'veronika', 'sucho-a-melke-vrty': 'eliska', 'fosfor-a-sinice': 'jan', 'nove-metody-laboratore': 'klara' }
+export const byline = (a) => { const p = team.find((x) => x.id === (AUTH[a.slug] || 'jan')); return `<span class="by"><img src="${B}img/team/${p.id}-av.webp" width="48" height="48" alt="" loading="lazy"><span><span class="by__name">${t(p.name)}</span>, <time datetime="${a.date}">${fmtDate(a.date)}</time></span></span>` }
+
 export function articleCard(a, i = 0) {
   return `
 <li class="acard">
   <a class="acard__link" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">
     <div class="acard__media">${img(a.img, { alt: '', sizes: '(max-width: 800px) 100vw, 33vw' })}</div>
-    <div class="acard__meta"><span>${a.cat}</span><time datetime="${a.date}">${fmtDate(a.date)}</time></div>
     <h3 class="acard__title">${t(a.title)}</h3>
     <p class="acard__text">${t(a.excerpt)}</p>
+    <div class="acard__foot">${byline(a)}<span class="go" aria-hidden="true">${icon('arrow')}</span></div>
   </a>
 </li>`
 }
@@ -288,6 +291,7 @@ export function personShell() {
 }
 
 /* ---------- ÚVOD ---------- */
+export const daysLeft = (end) => Math.max(0, Math.ceil((new Date(end + 'T00:00:00') - new Date()) / 864e5))
 const heroLayer = (k, alt, cls) => `<img class="${cls}" src="${B}img/${k}-1920.webp" srcset="${[640, 1280, 1920, 2352].map((w) => `${B}img/${k}-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="2400" height="1600" alt="${esc(alt)}" fetchpriority="high" decoding="async">`
 const MISSION = [
   { id: 'podzemni', tab: 'Podzemní vody', title: 'Chráníme vodu, kterou pijeme ze studní a vrtů.', cards: [['Čisté zdroje pitné vody', 'Hlídáme studny, prameny a vrty, ze kterých pijí obce i domácnosti.'], ['Monitoring vrtů a pramenů', 'Měříme hladinu i kvalitu, ručně i online sondami.'], ['Ochranná pásma', 'Navrhujeme pásma, která zdroj ochrání před znečištěním.']] },
@@ -463,13 +467,17 @@ export function home() {
 <section class="fund container section" id="sbirka" aria-labelledby="fund-h">
   <div class="fund__card">
     <div class="fund__media">${img('tlake2', { alt: 'Stébla trávy nad klidnou hladinou v ranní mlze', sizes: '(max-width: 900px) 100vw, 45vw' })}
-      <div class="fund__badge">Sbírka běží bez konce</div>
+      <div class="fund__badge" data-days="${fund.ends}">${daysLeft(fund.ends)} dní do konce</div>
+      <figure class="fund__quote">
+        <img src="${B}img/team/lucie-head.webp" width="200" height="200" alt="" loading="lazy">
+        <blockquote><p>${t('„' + fund.quote.text + '“')}</p><figcaption>${t(fund.quote.name)}</figcaption></blockquote>
+      </figure>
     </div>
     <div class="fund__body">
       <h2 class="h2" id="fund-h">Veřejná sbírka <em>Pramen</em></h2>
       <p class="lead">${t('Z darů obnovujeme studánky, platíme rozbory studní rodinám a vybavujeme školní laboratoře. Každá koruna jde na konkrétní pramen.')}</p>
       <div class="meter" role="group" aria-label="Stav sbírky">
-        <div class="meter__row"><strong>${num(fund.raised.toLocaleString('cs-CZ'), 'Kč')}</strong><span>${t('Další milník ' + fund.goal.toLocaleString('cs-CZ') + ' Kč')}</span></div>
+        <div class="meter__row"><strong>${num(fund.raised.toLocaleString('cs-CZ'), 'Kč')}</strong><span>Další milník <b class="meter__goal">${fund.goal.toLocaleString('cs-CZ')} Kč</b></span></div>
         <div class="meter__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Splněno ${pct} % milníku"><span style="--p:${pct}%"></span></div>
         <div class="meter__row meter__row--small"><span><span class="avatars">${[1, 2, 3, 4, 5].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" loading="lazy">`).join('')}</span>${fund.donors.toLocaleString('cs-CZ')} dárců</span><span>od ${fund.since}</span></div>
       </div>
@@ -571,18 +579,17 @@ export function news() {
   <a class="feature" href="${L('novinky/?clanek=' + first.slug)}" data-article="${first.slug}" data-cat="${first.cat}">
     <div class="feature__media">${img(first.img, { alt: '', eager: true, sizes: '(max-width: 900px) 100vw, 60vw' })}</div>
     <div class="feature__body">
-      <div class="acard__meta"><span>${first.cat}</span><time datetime="${first.date}">${fmtDate(first.date)}</time></div>
+      <div class="acard__meta">${byline(first)}</div>
       <h2 class="h3">${t(first.title)}</h2>
       <p>${t(first.excerpt)}</p>
-      <span class="btn btn--text"><span class="btn__label">Číst článek</span></span>
+      <span class="go go--lg" aria-hidden="true">${icon('arrow')}</span>
     </div>
   </a>
   <ul class="rows" role="list">
     ${rest.map((a, i) => `
     <li class="row" data-cat="${a.cat}">
       <a class="row__link" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">
-        <time class="row__date" datetime="${a.date}">${fmtDate(a.date)}</time>
-        <span class="row__cat">${a.cat}</span>
+        <span class="row__date">${byline(a)}</span>
         <span class="row__main"><span class="row__title">${t(a.title)}</span><span class="row__text">${t(a.excerpt)}</span></span>
         <span class="row__media">${img(a.img, { alt: '', sizes: '240px' })}</span>
       </a>
@@ -599,7 +606,7 @@ export function articleModal(a) {
   return `
 <div class="modal__media">${img(a.img, { alt: '', sizes: '(max-width: 900px) 100vw, 860px' })}</div>
 <div class="modal__body">
-  <div class="acard__meta"><span>${a.cat}</span><time datetime="${a.date}">${fmtDate(a.date)}</time><span>${a.read} min čtení</span></div>
+  <div class="acard__meta">${byline(a)}<span>· ${a.read} min čtení</span></div>
   <h2 class="modal__title" id="modal-title">${t(a.title)}</h2>
   <p class="modal__lead">${t(a.excerpt)}</p>
   ${a.body.map((p) => `<p>${t(p)}</p>`).join('')}

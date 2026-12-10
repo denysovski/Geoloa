@@ -140,7 +140,9 @@ export const fund = {
   raised: 1384600,
   goal: 1500000,
   donors: 2318,
-  since: 'březen 2023',
+  since: 'květen 2026',
+  ends: '2027-06-03',
+  quote: { name: 'Lucie, dárkyně z Jihlavy', text: 'Studánku u nás v obci jsme znali jen jako zarostlou díru. Teď z ní zase teče čistá voda a děti k ní chodí s učitelkou měřit.' },
   funded: [
     { value: '12', label: 'obnovených studánek a pramenů' },
     { value: '5', label: 'školních sad na rozbor vody' },
@@ -156,7 +158,7 @@ export const faq = [
   { q: 'Pomůžete nám s dotací?', a: 'Ano. Najdeme vhodnou výzvu, připravíme odbornou část žádosti a po schválení projekt odborně vedeme až do závěrečné zprávy.' },
   { q: 'Co dělat, když najdu znečištění ve vodě nebo u potoka?', a: 'Volejte naši havarijní linku nebo hasiče na 150. Nesahejte na látku a vyfoťte místo. Pak vyplňte hlášení v kontaktním formuláři, ozveme se do hodiny.' },
   { q: 'Jsou vaše výsledky použitelné pro úřady?', a: 'Ano. Laboratoř pracuje podle akreditovaných postupů a posudky podepisuje hydrogeolog s odbornou způsobilostí.' },
-  { q: 'Jak funguje sbírka Pramen?', a: 'Sbírka běží bez konce. Každý příspěvek jde na konkrétní pramen, studánku nebo rozbor a výsledky zveřejňujeme v novinkách.' },
+  { q: 'Jak funguje sbírka Pramen?', a: 'Sbírka běží v kolech, aktuální kolo končí v červnu 2027. Každý příspěvek jde na konkrétní pramen, studánku nebo rozbor a výsledky zveřejňujeme v novinkách.' },
 ]
 
 export const intents = [
@@ -315,7 +317,7 @@ export const articles = [
     body: [
       'Studánka byla léta zanesená a voda v ní stála. Dobrovolníci z obce ji vyčistili, my jsme udělali rozbor a navrhli nové zhlaví s odtokem.',
       'Výsledky rozboru visí přímo u studánky. Kvalitu budeme kontrolovat dvakrát ročně a zveřejníme ji vždy tady v novinkách.',
-      'Sbírka Pramen běží bez konce. Díky 2 318 dárcům jsme zatím obnovili dvanáct studánek a pramenů.',
+      'Díky 2 318 dárcům jsme zatím obnovili dvanáct studánek a pramenů.',
     ],
   },
   {
@@ -376,6 +378,7 @@ export const photoCredits = [
   { name: 'Elena Golubeva', user: 'elenagolubeva', what: 'Portrét (Matěj Novák)' },
   { name: 'Vitaliy Shevchenko', user: 'vitaliyshev89', what: 'Portrét (Tereza Šimková)' },
   { name: 'Ionela Mat', user: 'ionelaaaaa', what: 'Portrét (Veronika Říhová)' },
+  { name: 'Evgeny Bauder', user: 'evgeny19780103', what: 'Portrét dárkyně ve sbírce' },
   { name: 'kids&me Germany', user: 'kidsandme', what: 'Ikona dárce' },
   { name: 'Mustafa akın', user: 'msaimakin', what: 'Ikona dárce' },
   { name: 'Sierra Keat', user: 'keatsi9', what: 'Ikona dárce' },
