@@ -20,11 +20,12 @@ const IMG = {
   cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
   tlake1: [2400, 3600, 1920], tlake2: [2400, 3600, 1920], valleyroad: [2400, 4267, 1920],
 }
+const FOCUS = { cow: '50% 72%', rockpeople: '68% 66%', forestwater: '55% 62%', road: '50% 62%', tlake1: '50% 70%', tlake2: '50% 62%', valleyroad: '50% 72%', cattle: '50% 62%', bluelake: '50% 60%', tlake3: '50% 60%' }
 export const src = (k, w = 1280) => `${B}img/${k}-${w}.webp`
 export function img(k, { alt = '', sizes = '100vw', cls = '', eager = false } = {}) {
   const [w, h, big] = IMG[k] || [1600, 1067]
   const set = [640, 1280, big].filter(Boolean).map((x) => `${src(k, x)} ${x}w`).join(', ')
-  return `<img class="${cls}" src="${src(k, 1280)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+  return `<img class="${cls}" src="${src(k, 1280)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${FOCUS[k] ? ` style="object-position:${FOCUS[k]}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
 }
 const person = (p, sizes = '(max-width: 700px) 50vw, 25vw', eager = false) =>
   `<img src="${B}img/team/${p.id}-400.webp" srcset="${B}img/team/${p.id}-400.webp 400w, ${B}img/team/${p.id}-800.webp 800w" sizes="${sizes}" width="800" height="1000" alt="${esc(p.name)}, ${esc(p.role)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
@@ -228,7 +229,8 @@ const SOC = {
 }
 const soc = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SOC[n]}</svg>`
 const SPOTS = [[12, 20, 148], [33, 80, 122], [8, 68, 108], [70, 15, 132], [90, 52, 116], [68, 80, 140], [36, 14, 96], [92, 15, 92]]
-const SOCPOS = [[-145, 44], [-40, 54], [200, 36], [20, 46]]
+const ANG = [[-200, -130, -60, 10], [-185, -110, -40, 30], [-170, -100, -30, 40], [-195, -120, -55, 15]]
+const SIZ = [[52, 38, 46, 34], [38, 54, 34, 46], [46, 34, 54, 40], [34, 48, 40, 54]]
 export function crew() {
   const order = [5, 1, 7, 3, 0, 6, 2, 4]
   return `
@@ -250,7 +252,7 @@ export function crew() {
         `<a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn: ${esc(p.name)} (ukázka)" tabindex="-1">${soc('in')}</a>`,
         `<a href="mailto:${p.mail}" aria-label="E-mail: ${p.mail}" tabindex="-1">${icon('mail')}</a>`,
         `<button type="button" data-person="${p.id}" aria-label="Profil: ${esc(p.name)}" tabindex="-1">${icon('person')}</button>`,
-      ].map((h, k) => h.replace(/^<(a|button) /, `<$1 class="pb__s" style="--a:${SOCPOS[k][0]}deg;--s:${SOCPOS[k][1]}px;--k:${k}" `)).join('')}
+      ].map((h, k) => h.replace(/^<(a|button) /, `<$1 class="pb__s" style="--a:${ANG[i % 4][k]}deg;--s:${SIZ[(i * 3 + 1) % 4][k]}px;--k:${k}" `)).join('')}
     </span>
   </div>`}).join('')}
 </div>`
@@ -292,7 +294,7 @@ const MISSION = [
   { id: 'povrchove', tab: 'Povrchové vody', title: 'Hlídáme řeky, potoky a rybníky.', cards: [['Méně dusičnanů a pesticidů', 'S farmáři hledáme hospodaření, které vodu v krajině chrání.'], ['Fosfor a sinice', 'Zjistíme, odkud živiny přitékají, a navrhneme, jak je zadržet.'], ['Havarijní služba', 'Při úniku znečištění jsme na místě do čtyř hodin.']] },
   { id: 'krajina', tab: 'Krajina a půda', title: 'Vracíme vodu do krajiny, aby ji udržela.', cards: [['Mokřady a tůně', 'Obnovujeme místa, která vodu zadrží a přirozeně vyčistí.'], ['Voda na polích', 'Meze, průlehy a pásy zpomalí odtok i erozi.'], ['Otevřená data pro obce', 'Výsledky měření dáváme starostům v přehledné mapě.']] },
 ]
-const info = (text, pos) => `<span class="info info--${pos}"><button class="info__btn" type="button" aria-label="Zajímavost">${icon('plus')}</button><span class="info__bubble" role="tooltip">${t(text)}</span></span>`
+const info = (text, pos) => `<span class="info info--${pos}"><span class="info__btn" aria-hidden="true">${icon('plus')}</span><span class="info__bubble" role="note">${t(text)}</span></span>`
 
 const MEASURE = {'ph': `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="74" width="84" height="14" rx="7" fill="#E2EFE7"/><rect x="18" y="74" width="28" height="14" rx="7" fill="#9FD9B9"/><rect x="74" y="74" width="28" height="14" rx="7" fill="#7DB8DA"/><path d="M60 18c10 12 16 21 16 29a16 16 0 0 1-32 0c0-8 6-17 16-29z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><path d="M60 58v20" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="81" r="4" fill="#0E1D1A"/></svg>`, 'no3': `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#0E1D1A" stroke-width="2.5"><path d="M60 60L60 26M60 60L31 77M60 60L89 77"/></g><circle cx="60" cy="24" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="29" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="91" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="16" fill="#1E6A4C" stroke="#0E1D1A" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="17" font-weight="500" fill="#fff">N</text></svg>`, 'pest': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 92C26 52 52 28 94 26c0 42-24 68-64 68" fill="#9FD9B9" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 92C46 70 62 56 80 42" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M88 66c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="50" cy="58" r="3" fill="#0E1D1A"/><circle cx="62" cy="70" r="3" fill="#0E1D1A"/></svg>`, 'metal': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16l38 22v44L60 104 22 82V38z" fill="#E3EDF4" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 16v22M98 38L79 49M98 82L79 71M60 104V82M22 82l19-11M22 38l19 11" stroke="#0E1D1A" stroke-width="2.5"/><rect x="41" y="40" width="38" height="40" rx="8" fill="#18496B"/><text x="60" y="67" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="500" fill="#fff">Pb</text></svg>`, 'micro': `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#E2EFE7" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="32" fill="none" stroke="#0E1D1A" stroke-width="1.5" stroke-dasharray="3 5"/><ellipse cx="48" cy="50" rx="9" ry="5" transform="rotate(-25 48 50)" fill="#1E6A4C"/><ellipse cx="72" cy="66" rx="10" ry="5.5" transform="rotate(20 72 66)" fill="#1E6A4C"/><circle cx="66" cy="44" r="4" fill="#7DB8DA"/><circle cx="46" cy="72" r="5" fill="#7DB8DA"/><circle cx="80" cy="52" r="3" fill="#18496B"/></svg>`}
 
@@ -378,22 +380,19 @@ export function home() {
     <article class="widget widget--green">
       <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Povrchové vody</span></div>
       <p class="widget__label">${t('Profily povrchových vod s nálezem pesticidů')}</p>
-      <p class="widget__value">${odo('93,9')}<span class="unit">%</span></p>
-      <div class="widget__foot"><p class="widget__src">${t('493 z 525 profilů · Povodí, 2020')}</p>${wbtn('pesticidy-v-povrchovych-vodach')}</div>
+      <div class="widget__foot"><p class="widget__value">${odo('93,9')}<span class="unit">%</span></p>${wbtn('pesticidy-v-povrchovych-vodach')}</div>
     </article>
     <article class="widget widget--sky" style="--d:90ms">
       <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Podzemní vody</span></div>
       <p class="widget__label">${t('Vzorky nad limitem alespoň jednoho ukazatele')}</p>
       <svg class="widget__wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 50 20, 100 60, 150 40 S 250 20, 300 42 S 370 56, 400 38 L400 80 L0 80Z"/></svg>
-      <p class="widget__value">${odo('82,4')}<span class="unit">%</span></p>
-      <div class="widget__foot"><p class="widget__src">${t('Modrá zpráva MZe a MŽP, data 2020')}</p>${wbtn('podzemni-vody-nad-limitem')}</div>
+      <div class="widget__foot"><p class="widget__value">${odo('82,4')}<span class="unit">%</span></p>${wbtn('podzemni-vody-nad-limitem')}</div>
     </article>
     <article class="widget widget--blue" style="--d:180ms">
       <div class="widget__top"><span class="widget__ico">${icon('pin')}</span><span class="widget__tag">Monitoring ČHMÚ</span></div>
       <p class="widget__label">${t('Objekty, ve kterých stát sleduje kvalitu podzemních vod')}</p>
       <div class="bars" aria-hidden="true">${[46, 62, 38, 80, 58, 70, 92].map((h, i) => `<span style="--h:${h}%;--i:${i}"></span>`).join('')}</div>
-      <p class="widget__value">${odo('727')}</p>
-      <div class="widget__foot"><p class="widget__src">${t('Ročenka ČHMÚ 2025')}</p>${wbtn('jak-stat-sleduje-podzemni-vody')}</div>
+      <div class="widget__foot"><p class="widget__value">${odo('727')}</p>${wbtn('jak-stat-sleduje-podzemni-vody')}</div>
     </article>
   </div>
 </section>

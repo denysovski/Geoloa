@@ -359,7 +359,7 @@ function stack() {
     if (!next) return
     const card = $('.stack__card', it)
     gsap.to(card, {
-      scale: .9, rotateX: 8, yPercent: -3, '--dim': .32, ease: 'none',
+      scale: .94, yPercent: -2, '--dim': .28, ease: 'none', force3D: false,
       scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: 0.8 },
     })
   })
