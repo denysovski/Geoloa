@@ -1261,3 +1261,38 @@ html.lenis, html.lenis body { height: auto; }
 .hero { background: #16291f; }
 .js .hero__bottom { opacity: 0; transition: opacity .9s var(--ease) .15s; }
 .js .hero.is-ready .hero__bottom { opacity: 1; }
+
+/* pesticidy: zelená karta s překrytím */
+.mtile--pest { background: var(--green); color: #fff; justify-content: flex-end; cursor: default; }
+.mtile--pest::before { opacity: .22; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M12 40C12 22 24 12 42 11c0 18-11 30-29 30' fill='%23DCE5DF'/%3E%3Cpath d='M60 82c0-14 9-22 24-23 0 14-9 23-23 23' fill='%23DCE5DF'/%3E%3Cpath d='M55 30c6-8 14-11 22-10-2 8-9 14-19 14' fill='%23DCE5DF'/%3E%3C/svg%3E"); -webkit-mask: none; mask: none; }
+.mtile--pest p { color: rgba(255,255,255,.86); }
+.mtile--pest:hover p { color: rgba(255,255,255,.86); }
+.mtile__front { transition: opacity .5s var(--ease), translate .7s var(--out); }
+.mtile__more { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 26px; text-align: center; background: var(--deep); color: #fff; clip-path: inset(100% 0 0 0); transition: clip-path .8s cubic-bezier(.65,0,.35,1); }
+.mtile__more h3 { font-size: 24px; opacity: 0; translate: 0 14px; transition: opacity .5s var(--ease), translate .7s var(--out); }
+.mtile__more p { margin: 0; max-width: 30ch; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.84) !important; opacity: 0; translate: 0 14px; transition: opacity .5s var(--ease), translate .7s var(--out); }
+.mtile--pest:is(:hover, :focus-visible) .mtile__more { clip-path: inset(0 0 0 0); }
+.mtile--pest:is(:hover, :focus-visible) .mtile__more :is(h3, p) { opacity: 1; translate: 0 0; transition-delay: .25s; }
+.mtile--pest:is(:hover, :focus-visible) .mtile__more p { transition-delay: .35s; }
+.mtile--pest:is(:hover, :focus-visible) .mtile__front { opacity: 0; translate: 0 -10px; }
+@media (prefers-reduced-motion: reduce) { .mtile__more { clip-path: none; opacity: 0; transition: opacity .3s; } .mtile--pest:is(:hover, :focus-visible) .mtile__more { opacity: 1; } }
+/* dotace: bez čar, větší mezery, tečky */
+.grant__body { display: flex; flex-direction: column; }
+.grant__text { margin-bottom: 34px; }
+.grant__meta { gap: 14px; }
+.grant__meta div { border-top: 0; padding-top: 0; }
+.grant__out { margin-top: 34px; gap: 10px; }
+.grant__out li { align-items: baseline; gap: 12px; }
+.grant__out .dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--green); translate: 0 -2px; }
+/* dotace: bez horní čáry, aktivní řádek zelený */
+.grants { border-top: 0; }
+.grant__row { padding: 22px 20px; border-radius: 22px; transition: background-color .5s var(--ease), color .5s var(--ease); }
+.grant__row :is(.grant__program, .grant__years) { transition: color .5s var(--ease); }
+.grant.is-open { border-bottom-color: transparent; }
+.grant.is-open .grant__row { background: var(--green); color: #fff; }
+.grant.is-open .grant__row :is(.grant__project, .grant__program, .grant__years, .grant__amount) { color: #fff; }
+.grant.is-open .grant__row .pill { background: rgba(255,255,255,.16); color: #fff; }
+.grant.is-open .grant__row .grant__ico { background: #fff; color: var(--ink); border-color: #fff; }
+.grant__inner { padding-inline: 20px; } .grant__body, .grant__imgs { margin-top: 26px; } .grant__imgs { margin-bottom: 26px; }
+.grant.is-open .grant__row .pill.pill--on, .grant.is-open .grant__row .pill { background: rgba(255,255,255,.18); color: #fff; border-color: transparent; }
+.mtile__more p { max-width: 24ch; }

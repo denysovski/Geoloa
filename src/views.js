@@ -174,7 +174,7 @@ export function grantsList() {
         <div class="grant__body">
           <p class="grant__text">${t(g.text)}</p>
           <dl class="grant__meta"><div><dt>Poskytovatel</dt><dd>${t(g.by)}</dd></div><div><dt>Výše podpory</dt><dd>${t(g.amount)}</dd></div><div><dt>Období</dt><dd>${g.years}</dd></div></dl>
-          <ul class="grant__out" role="list">${g.outputs.map((o) => `<li>${icon('check')}${t(o)}</li>`).join('')}</ul>
+          <ul class="grant__out" role="list">${g.outputs.map((o) => `<li><span class="dot" aria-hidden="true"></span>${t(o)}</li>`).join('')}</ul>
         </div>
         <div class="grant__imgs">${g.imgs.map((k) => `<div class="grant__img">${img(k, { alt: '', sizes: '(max-width: 900px) 50vw, 22vw' })}</div>`).join('')}</div>
       </div>
@@ -450,7 +450,10 @@ export function home() {
   ${head('Pět ukazatelů, které prozradí, jak je na tom <em>vaše voda</em>', 'Ve vlastní laboratoři rozebíráme vzorky z vrtů, studní i potoků. Tohle sledujeme nejčastěji.').replace('class="h2"', 'class="h2" id="mer-h"')}
   <div class="mgrid">
     ${[['ph', 'pH a vodivost', 'Rychlý ukazatel, že se ve vodě něco změnilo. Měříme ho i online sondami.', 'a'], ['no3', 'Dusičnany', 'Nejčastější stopa hnojení. Limit pro pitnou vodu je 50 mg/l.', 'b'], ['pest', 'Pesticidy', 'Účinné látky i jejich metabolity, které vydrží v půdě roky.', 'c'], ['metal', 'Kovy', 'Olovo, arsen, mangan nebo železo z podloží i starých rozvodů.', 'd'], ['micro', 'Mikrobiologie', 'Koliformní bakterie a enterokoky ukážou, jestli do zdroje nezatéká voda z povrchu.', 'f']].map(([k, h, p, area]) => `
-    <article class="mtile mtile--${area}"><div class="mtile__ico">${MEASURE[k]}</div><div><h3>${h}</h3><p>${t(p)}</p></div></article>`).join('')}
+    ${k === 'pest' ? `<article class="mtile mtile--${area} mtile--pest" tabindex="0" aria-label="Pesticidy, podrobnosti">
+      <div class="mtile__front"><h3>${h}</h3><p>${t(p)}</p></div>
+      <div class="mtile__more"><h3>Víte, že…</h3><p>${t('Limit pro pitnou vodu je jen 0,1 µg/l na látku. Nejčastěji nacházíme rozkladné produkty postřiků, které v podzemní vodě vydrží i desítky let.')}</p></div>
+    </article>` : `<article class="mtile mtile--${area}"><div class="mtile__ico">${MEASURE[k]}</div><div><h3>${h}</h3><p>${t(p)}</p></div></article>`}`).join('')}
     <article class="mtile mtile--e mtile--cta">
       <h3>${t('Chcete vědět, co je ve vaší vodě?')}</h3>
       <p>${t('Připravíme rozbor na míru studni, vrtu i celému jímacímu území.')}</p>
