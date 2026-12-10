@@ -58,7 +58,7 @@ export const services = [
     title: 'Hydrogeologický průzkum',
     text: 'Zjistíme, kolik vody v území je, odkud přitéká a jak je zranitelná. Podklady pro studny, odběry i stavby.',
     items: ['Průzkumné a monitorovací vrty', 'Čerpací zkoušky', 'Posudky k povolení odběru', 'Ochranná pásma zdrojů'],
-    img: 'faroe',
+    img: 'road',
     tone: 'paper',
     widget: { label: 'Vydatnost nového vrtu', value: '2,1', unit: 'l/s', p: 70 },
   },
@@ -67,7 +67,7 @@ export const services = [
     title: 'Monitoring kvality vod',
     text: 'Vzorkujeme, měříme a vyhodnocujeme. Výsledky z laboratoře i online sond máte v jednom přehledu.',
     items: ['Vzorkování podzemních a povrchových vod', 'Laboratorní rozbory', 'Online sondy s alarmem', 'Roční zprávy pro úřady'],
-    img: 'waterfall',
+    img: 'forestwater',
     tone: 'mint',
     widget: { label: 'Online sondy v provozu', value: '40', unit: 'ks', p: 84 },
   },
@@ -76,7 +76,7 @@ export const services = [
     title: 'Sanace a ochrana zdrojů',
     text: 'Když je voda znečištěná, navrhneme a řídíme nápravu. Od analýzy rizika po kontrolní monitoring.',
     items: ['Analýza rizika', 'Návrh a dozor sanace', 'Havarijní plány', 'Ekologické audity areálů'],
-    img: 'valley',
+    img: 'cattle',
     tone: 'deep',
     widget: { label: 'Pokles znečištění po sanaci', value: '−76', unit: '%', p: 76 },
   },
@@ -85,7 +85,7 @@ export const services = [
     title: 'Data, mapy a modely',
     text: 'Z naměřených hodnot stavíme modely proudění a mapy, kterým rozumí i zastupitelstvo.',
     items: ['GIS a mapové portály', 'Modely proudění podzemní vody', 'Scénáře sucha', 'Otevřená data pro obce'],
-    img: 'meander',
+    img: 'valleyroad',
     tone: 'blue',
     widget: { label: 'Zmapované území', value: '1 820', unit: 'km²', p: 58 },
   },
@@ -110,29 +110,29 @@ export const partners = [
 ]
 
 export const cases = [
-  { title: 'Nový zdroj vody pro obec na Vysočině', meta: 'Průzkum, vrt, povolení', text: 'Po dvou suchých letech obec potřebovala nový zdroj. Za sedm měsíců měla vrt s vydatností 2,1 l/s a čistou vodou.', img: 'alpine', short: 'Zdroj pro obec', kpi: { label: 'Vydatnost vrtu', value: '2,1', unit: 'l/s', segs: 4 } },
-  { title: 'Dusičnany v povodí Jihlavy', meta: 'Monitoring, data', text: 'Síť 14 vrtů ukázala, odkud dusík přitéká. Tři farmy podle toho změnily hnojení u potoka.', img: 'autumn', short: 'Dusičnany v povodí', kpi: { label: 'Monitorovací vrty', value: '14', unit: 'ks', segs: 3 } },
-  { title: 'Mokřad místo meliorace', meta: 'Revitalizace, měření', text: 'Rozebrali jsme starou drenáž a vznikl mokřad. Voda z pole teď odtéká pomaleji a čistší.', img: 'lakewhite', short: 'Mokřad', kpi: { label: 'Plocha mokřadu', value: '1,4', unit: 'ha', segs: 5 } },
-  { title: 'Havárie nafty u potoka', meta: 'Krizová reakce, sanace', text: 'Na místě jsme byli do čtyř hodin. Norné stěny a sanační vrt zastavily únik dřív, než dorazil k prameništi.', img: 'ridges', short: 'Havárie nafty', kpi: { label: 'Na místě do', value: '4', unit: 'h', segs: 2 } },
+  { title: 'Nový zdroj vody pro obec na Vysočině', meta: 'Průzkum, vrt, povolení', text: 'Po dvou suchých letech obec potřebovala nový zdroj. Za sedm měsíců měla vrt s vydatností 2,1 l/s a čistou vodou.', img: 'bluelake', short: 'Zdroj pro obec', kpi: { label: 'Vydatnost vrtu', value: '2,1', unit: 'l/s', segs: 4 } },
+  { title: 'Dusičnany v povodí Jihlavy', meta: 'Monitoring, data', text: 'Síť 14 vrtů ukázala, odkud dusík přitéká. Tři farmy podle toho změnily hnojení u potoka.', img: 'cattle', short: 'Dusičnany v povodí', kpi: { label: 'Monitorovací vrty', value: '14', unit: 'ks', segs: 3 } },
+  { title: 'Mokřad místo meliorace', meta: 'Revitalizace, měření', text: 'Rozebrali jsme starou drenáž a vznikl mokřad. Voda z pole teď odtéká pomaleji a čistší.', img: 'tlake2', short: 'Mokřad', kpi: { label: 'Plocha mokřadu', value: '1,4', unit: 'ha', segs: 5 } },
+  { title: 'Havárie nafty u potoka', meta: 'Krizová reakce, sanace', text: 'Na místě jsme byli do čtyř hodin. Norné stěny a sanační vrt zastavily únik dřív, než dorazil k prameništi.', img: 'forestwater', short: 'Havárie nafty', kpi: { label: 'Na místě do', value: '4', unit: 'h', segs: 2 } },
 ]
 
 export const grants = [
   { program: 'OP Životní prostředí 2021–2027', project: 'Monitoring mělkých vrtů v povodí Jihlavy', amount: '4,8 mil. Kč', years: '2024–2026', state: 'Běží',
     by: 'Ministerstvo životního prostředí a Státní fond životního prostředí ČR, spolufinancováno Evropskou unií',
     text: 'Budujeme síť 14 monitorovacích vrtů v zemědělské krajině kolem Jihlavy. Měříme hladinu, dusičnany a pesticidy, abychom zjistili, odkud znečištění přitéká a které úpravy hospodaření pomáhají nejvíc.',
-    outputs: ['14 nových monitorovacích vrtů', 'Čtvrtletní rozbory a otevřená data', 'Doporučení pro 12 zemědělských podniků'], imgs: ['autumn', 'hills'] },
+    outputs: ['14 nových monitorovacích vrtů', 'Čtvrtletní rozbory a otevřená data', 'Doporučení pro 12 zemědělských podniků'], imgs: ['cattle', 'valleyroad'] },
   { program: 'TA ČR, Prostředí pro život 2', project: 'Síť online sond pro včasné varování', amount: '7,2 mil. Kč', years: '2023–2026', state: 'Běží',
     by: 'Technologická agentura České republiky, program Prostředí pro život 2',
     text: 'Vyvíjíme síť online sond, která každých 15 minut měří hladinu, teplotu a vodivost v jímacím území. Při náhlé změně pošle upozornění vodárně i našemu technikovi.',
-    outputs: ['40 sond v provozu', 'Systém upozornění pro vodárny', 'Software s otevřeným kódem pro obce'], imgs: ['waterfall', 'alpine'] },
+    outputs: ['40 sond v provozu', 'Systém upozornění pro vodárny', 'Software s otevřeným kódem pro obce'], imgs: ['forestwater', 'tlake1'] },
   { program: 'Národní program Životní prostředí', project: 'Revitalizace mokřadu u Telče', amount: '1,9 mil. Kč', years: '2025', state: 'Dokončeno',
     by: 'Státní fond životního prostředí ČR, Národní program Životní prostředí',
     text: 'S obcí a vlastníkem pozemku jsme přerušili starou meliorační drenáž a obnovili mokřad o ploše 1,4 hektaru. Voda z pole teď odtéká pomaleji a čistší.',
-    outputs: ['Mokřad o ploše 1,4 ha', 'Tři roky měření na přítoku a výtoku', 'Naučná tabule pro veřejnost'], imgs: ['lakewhite', 'meander'] },
+    outputs: ['Mokřad o ploše 1,4 ha', 'Tři roky měření na přítoku a výtoku', 'Naučná tabule pro veřejnost'], imgs: ['tlake2', 'bluelake'] },
   { program: 'Jihomoravský kraj, Fond Voda', project: 'Studánky a prameny pro školy', amount: '0,6 mil. Kč', years: '2024', state: 'Dokončeno',
     by: 'Jihomoravský kraj, dotační program na podporu vodního hospodářství',
     text: 'Se základními školami jsme obnovili pět studánek a vybavili třídy sadami na rozbor vody. Děti teď kvalitu vody měří samy a výsledky zveřejňují.',
-    outputs: ['5 obnovených studánek', '5 školních sad na rozbor vody', 'Výukové listy pro učitele'], imgs: ['faroe', 'valley'] },
+    outputs: ['5 obnovených studánek', '5 školních sad na rozbor vody', 'Výukové listy pro učitele'], imgs: ['road', 'rockpeople'] },
 ]
 
 export const fund = {
@@ -194,7 +194,7 @@ export const articles = [
     date: '2026-12-02',
     title: 'Pesticidy najdeme téměř v každém potoce',
     excerpt: 'V 493 z 525 sledovaných profilů povrchových vod se našly pesticidy nebo jejich metabolity. Co to číslo znamená a co s ním dělat.',
-    img: 'meander',
+    img: 'forestwater',
     read: 5,
     body: [
       'Státní podniky Povodí sledují pesticidy a jejich metabolity ve stovkách profilů na řekách a potocích. Podle Modré zprávy za rok 2020 je našly v 493 z 525 měřených profilů, tedy v 93,9 %.',
@@ -213,7 +213,7 @@ export const articles = [
     date: '2026-11-28',
     title: 'Proč čtyři z pěti vzorků podzemní vody překročí limit',
     excerpt: '82,4 % vzorků podzemní vody překročilo limit alespoň jednoho ukazatele. U mělkých vrtů je to ještě víc.',
-    img: 'alpine',
+    img: 'tlake3',
     read: 5,
     body: [
       'Podle Modré zprávy za rok 2020 překročilo limit alespoň jednoho ukazatele 82,4 % vzorků podzemní vody. U mělkých vrtů to bylo dokonce 95,5 % případů.',
@@ -233,7 +233,7 @@ export const articles = [
     date: '2026-11-20',
     title: 'Jak stát sleduje kvalitu podzemních vod',
     excerpt: 'ČHMÚ měří kvalitu podzemních vod v 727 objektech. Vysvětlujeme, jak síť funguje a kde ji doplňují obce a firmy.',
-    img: 'ridges',
+    img: 'valleyroad',
     read: 4,
     body: [
       'Český hydrometeorologický ústav podle své ročenky za rok 2025 sleduje kvalitu podzemních vod v 727 objektech monitorování. Jde o vrty a prameny po celé republice s ručním i automatickým programem.',
@@ -251,7 +251,7 @@ export const articles = [
     date: '2026-11-24',
     title: 'Proč pesticidy v podzemní vodě nezmizí přes noc',
     excerpt: 'Látky zakázané před lety nacházíme ve vrtech dodnes. Vysvětlujeme, proč to tak je a co s tím jde dělat.',
-    img: 'hills',
+    img: 'cattle',
     read: 6,
     body: [
       'Podle ČHMÚ patří pesticidy a dusíkaté látky mezi nejčastější znečištění podzemních vod v Česku. Často nejde o samotné účinné látky, ale o jejich metabolity, tedy produkty rozkladu.',
@@ -267,7 +267,7 @@ export const articles = [
     date: '2026-10-30',
     title: 'Mokřad místo meliorace po prvním roce měření',
     excerpt: 'Rozebrali jsme starou drenáž u Telče. Po roce víme, kolik vody krajina zadrží a jak se změnila její kvalita.',
-    img: 'lakewhite',
+    img: 'tlake2',
     read: 5,
     body: [
       'Meliorace odváděly vodu z polí co nejrychleji. Dnes, v době sucha, by se nám ta voda hodila. U Telče jsme proto s obcí a vlastníkem pozemku drenáž přerušili a vznikl mokřad o ploše 1,4 hektaru.',
@@ -281,7 +281,7 @@ export const articles = [
     date: '2026-09-18',
     title: 'Spustili jsme síť 40 online sond',
     excerpt: 'Sondy měří hladinu, teplotu a vodivost každých 15 minut. Když se něco změní, víme to dřív než vodárna.',
-    img: 'waterfall',
+    img: 'bluelake',
     read: 4,
     body: [
       'Ruční vzorkování ukáže stav vody jednou za čas. Online sonda ho ukazuje pořád. Ve spolupráci s vodárnou jsme osadili 40 sond v jímacím území a jeho okolí.',
@@ -295,7 +295,7 @@ export const articles = [
     date: '2026-08-27',
     title: 'Jak poznat, že je vaše studna v pořádku',
     excerpt: 'Čirá voda ještě neznamená čistou vodu. Pět kroků, které by měl znát každý majitel studny.',
-    img: 'faroe',
+    img: 'road',
     read: 4,
     body: [
       'Nechte si udělat rozbor aspoň jednou za rok, ideálně na jaře. Základní rozbor odhalí bakterie, dusičnany, železo i tvrdost.',
@@ -310,7 +310,7 @@ export const articles = [
     date: '2026-07-15',
     title: 'Sbírka Pramen obnovila dvanáctou studánku',
     excerpt: 'Studánka pod Javořicí znovu teče. Díky dárcům má nové zhlaví, odtok a tabulku s výsledky rozboru.',
-    img: 'valley',
+    img: 'rockpeople',
     read: 3,
     body: [
       'Studánka byla léta zanesená a voda v ní stála. Dobrovolníci z obce ji vyčistili, my jsme udělali rozbor a navrhli nové zhlaví s odtokem.',
@@ -324,7 +324,7 @@ export const articles = [
     date: '2026-06-09',
     title: 'Co letošní sucho ukázalo v mělkých vrtech',
     excerpt: 'Hladiny mělkých podzemních vod se regionálně liší. Ukazujeme, kde jsou studny nejvíc ohrožené.',
-    img: 'autumn',
+    img: 'valleyhero',
     read: 5,
     body: [
       'Podle ČHMÚ byla hladina mělkých podzemních vod v roce 2025 celkově mírně podnormální, se znatelnými rozdíly mezi regiony.',
@@ -339,7 +339,7 @@ export const articles = [
     date: '2026-05-21',
     title: 'Odkud se bere fosfor a jak ho zadržet před sinicemi',
     excerpt: 'Sinice v rybnících nejsou jen letní nepříjemnost. Jejich příčinou je hlavně fosfor z krajiny i z odpadních vod.',
-    img: 'alpine',
+    img: 'tlake1',
     read: 5,
     body: [
       'Ministerstvo zdravotnictví uvádí, že se sinice v našich vodách vyskytují hlavně kvůli vysokým koncentracím fosforu.',
@@ -354,7 +354,7 @@ export const articles = [
     date: '2026-04-02',
     title: 'Laboratoř rozšiřuje rozbory o nové metody',
     excerpt: 'Nově měříme i vybrané metabolity pesticidů. Výsledky dostanete do pěti pracovních dnů.',
-    img: 'sunrays',
+    img: 'cow',
     read: 3,
     body: [
       'Rozšířili jsme laboratoř o další přístroj a metody pro stanovení vybraných metabolitů pesticidů ve vodě.',
@@ -362,4 +362,23 @@ export const articles = [
       'Ceník rozborů vám pošleme na vyžádání přes kontaktní formulář.',
     ],
   },
+]
+
+export const photoCredits = [
+  { name: 'Aneta Vobořilová', user: 'anetvob', what: 'Krajina, jezera a pastviny (úvodní fotka a většina webu)' },
+  { name: 'Erik Fabian', user: 'fabianerik', what: 'Tyrkysová horská jezera' },
+  { name: 'Deetouch Media', user: 'deetouch', what: 'Údolí se silnicí' },
+  { name: 'Bohdan Tar', user: 'bttar', what: 'Portrét (Jan Kalina)' },
+  { name: 'Beatriz Cattel', user: 'bicattel', what: 'Portrét (Klára Veselá)' },
+  { name: 'Mostafa KordZangeneh', user: 'mossikz', what: 'Portrét (Tomáš Dvořák)' },
+  { name: 'Samuel Yongbo Kwon', user: 'samuelyongbo', what: 'Portrét (Ondřej Malý)' },
+  { name: 'Daria Trofimova', user: 'da161', what: 'Portrét (Eliška Horká)' },
+  { name: 'Elena Golubeva', user: 'elenagolubeva', what: 'Portrét (Matěj Novák)' },
+  { name: 'Vitaliy Shevchenko', user: 'vitaliyshev89', what: 'Portrét (Tereza Šimková)' },
+  { name: 'Ionela Mat', user: 'ionelaaaaa', what: 'Portrét (Veronika Říhová)' },
+  { name: 'kids&me Germany', user: 'kidsandme', what: 'Ikona dárce' },
+  { name: 'Mustafa akın', user: 'msaimakin', what: 'Ikona dárce' },
+  { name: 'Sierra Keat', user: 'keatsi9', what: 'Ikona dárce' },
+  { name: 'Haberdoedas', user: 'haberdoedas', what: 'Ikona dárce' },
+  { name: 'Zdeněk Macháček', user: 'zmachacek', what: 'Ikona dárce' },
 ]

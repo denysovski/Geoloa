@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import {
-  setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, articles, icon, nb, personShell, personPanel,
+  setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, creditsModal, articles, icon, nb, personShell, personPanel,
 } from './views.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -189,6 +189,7 @@ function openArticle(slug, push = true) {
   if (!a) return
   const md = $('#modal')
   if (md.hidden) modalFrom = document.activeElement
+  delete md.dataset.kind
   $('.modal__content', md).innerHTML = articleModal(a)
   $('.modal__wrap', md).scrollTop = 0
   if (push) {
@@ -209,6 +210,7 @@ function closeArticle(push = true) {
   md.classList.remove('is-open')
   scrollLock(false)
   setTimeout(() => { md.hidden = true }, 500)
+  if (md.dataset.kind === 'credits') { delete md.dataset.kind; modalFrom?.focus?.({ preventScroll: true }); return }
   if (push) {
     const u = new URL(location.href); u.searchParams.delete('clanek')
     history.pushState({}, '', u)
@@ -216,7 +218,21 @@ function closeArticle(push = true) {
   document.title = routeOf(location.pathname).title
   modalFrom?.focus?.({ preventScroll: true })
 }
-document.addEventListener('click', (e) => { if (e.target.closest('[data-modal-close]')) closeArticle() })
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-modal-close]')) closeArticle()
+  if (e.target.closest('[data-credits]')) openCredits()
+})
+function openCredits() {
+  const md = $('#modal')
+  modalFrom = document.activeElement
+  $('.modal__content', md).innerHTML = creditsModal()
+  $('.modal__wrap', md).scrollTop = 0
+  md.hidden = false
+  md.dataset.kind = 'credits'
+  scrollLock(true)
+  requestAnimationFrame(() => requestAnimationFrame(() => md.classList.add('is-open')))
+  setTimeout(() => $('.modal__card', md).focus({ preventScroll: true }), 50)
+}
 
 /* ---------------- dotace: rozbalení detailu ---------------- */
 function grantsAcc() {

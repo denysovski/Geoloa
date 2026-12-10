@@ -1,6 +1,6 @@
 import {
   site, nav, heroFacts, goals, services, team, partners, cases, grants, fund, faq,
-  intents, jobs, timeline, values, articles,
+  intents, jobs, timeline, values, articles, photoCredits,
 } from './content.js'
 import { markBox, markPath } from './mark.js'
 
@@ -16,8 +16,9 @@ const t = (s) => nb(esc(s))
 
 /* ---------- obrázky ---------- */
 const IMG = {
-  sunrays: [2400, 1594, 1920], autumn: [2400, 1797, 1920], hills: [2400, 1500, 1920], waterfall: [2400, 1600, 1920], lakewhite: [2400, 1349, 1920],
-  ridges: [2400, 1429, 1920], faroe: [2400, 1600, 1920], alpine: [2400, 1799, 1920], valley: [2400, 1600, 1920], meander: [2400, 4262, 1920],
+  valleyhero: [2400, 1600, 1920], bluelake: [2400, 1600, 1920], cattle: [2400, 1600, 1920], tlake3: [2400, 1600, 1920],
+  cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
+  tlake1: [2400, 3600, 1920], tlake2: [2400, 3600, 1920], valleyroad: [2400, 4267, 1920],
 }
 export const src = (k, w = 1280) => `${B}img/${k}-${w}.webp`
 export function img(k, { alt = '', sizes = '100vw', cls = '', eager = false } = {}) {
@@ -93,7 +94,7 @@ export function header() {
       <a href="${L('#sluzby')}">Služby</a><a href="${L('#tym')}">Tým</a><a href="${L('#sbirka')}">Sbírka Pramen</a><a href="${L('#faq')}">Časté dotazy</a>
     </div>
     <div class="menu__card">
-      ${img('ridges', { alt: '', sizes: '400px', cls: 'menu__img' })}
+      ${img('cattle', { alt: '', sizes: '400px', cls: 'menu__img' })}
       <div class="menu__card-body">
         <p>Havarijní linka, nonstop</p>
         <a href="tel:${site.emergency.replace(/\s/g, '')}">${site.emergency}</a>
@@ -108,7 +109,7 @@ export function footer() {
   const col = (h, links) => `<nav class="foot__col" aria-label="${h}"><h2>${h}</h2>${links.map(([l, href]) => `<a href="${href}">${t(l)}</a>`).join('')}</nav>`
   return `
 <footer class="foot">
-  <div class="foot__bg" aria-hidden="true">${img('autumn', { alt: '', sizes: '100vw' })}</div>
+  <div class="foot__bg" aria-hidden="true">${img('tlake2', { alt: '', sizes: '100vw' })}</div>
   <div class="foot__in container">
     <div class="foot__top">
       <div class="foot__brand">
@@ -124,7 +125,7 @@ export function footer() {
     </div>
     <div class="foot__bottom">
       <span>© 2026 Geoloa s.r.o.</span>
-      <span class="foot__legal"><span>${t('Geoloa je koncept do portfolia. Firma, lidé a kontaktní údaje jsou smyšlené, data o stavu vod jsou citovaná. Fotografie: Unsplash.')}</span></span>
+      <span class="foot__legal"><span>${t('Geoloa je koncept do portfolia. Firma, lidé a kontaktní údaje jsou smyšlené, data o stavu vod jsou citovaná.')}</span><button class="foot__credits" type="button" data-credits>Autoři fotek</button></span>
       <a class="foot__top-btn" href="#main" data-scrollto>Zpět nahoru</a>
     </div>
   </div>
@@ -185,7 +186,7 @@ export function ctaBlock() {
   return `
 <section class="cta container" aria-labelledby="cta-h">
   <div class="cta__card">
-    <div class="cta__media">${img('ridges', { alt: '', sizes: '100vw' })}</div>
+    <div class="cta__media">${img('tlake1', { alt: '', sizes: '100vw' })}</div>
     <div class="cta__body">
       <h2 class="h2" id="cta-h">S čím vám <em>pomůžeme?</em></h2>
       <p class="lead">${t('Vyberte, co potřebujete. Formulář se zeptá jen na to podstatné a ozveme se do jednoho pracovního dne.')}</p>
@@ -306,7 +307,7 @@ export function home() {
   const pct = Math.round((fund.raised / fund.goal) * 100)
   return `
 <section class="hero" aria-labelledby="hero-h">
-  <div class="hero__media">${img('sunrays', { alt: 'Horská krajina, do které dopadají sluneční paprsky', eager: true, cls: 'hero__img' })}</div>
+  <div class="hero__media">${img('valleyhero', { alt: 'Zelené horské údolí pod zataženými vrcholy', eager: true, cls: 'hero__img' })}</div>
   <div class="hero__shade" aria-hidden="true"></div>
   <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
   <div class="hero__bottom container">
@@ -316,7 +317,7 @@ export function home() {
       <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Naše mise', '#mise', { v: 'glass', attrs: 'data-scrollto' })}</div>
     </div>
     <a class="proof" href="${L('o-nas/#tym')}">
-      <span class="proof__media">${img('valley', { alt: '', sizes: '160px' })}</span>
+      <span class="proof__media">${img('bluelake', { alt: '', sizes: '160px' })}</span>
       <span class="proof__body">
         <strong class="proof__num">48 obcí</strong>
         <span class="proof__text">${t('nám svěřilo péči o své zdroje vody')}</span>
@@ -352,14 +353,14 @@ export function home() {
       <div class="mission__btn">${btn('Více o nás', L('o-nas/'), { ic: 'arrow' })}</div>
     </div>
     <div class="mission__imgs">
-      <figure class="mfig mfig--main">${img('hills', { alt: 'Zelené kopce s lesy pod zataženou oblohou', sizes: '(max-width: 900px) 100vw, 50vw' })}
+      <figure class="mfig mfig--main">${img('tlake3', { alt: 'Tyrkysové jezero pod horami v mracích', sizes: '(max-width: 900px) 100vw, 50vw' })}
         <div class="mfig__stat"><strong>1 240</strong><span>vzorků vody ročně</span></div>
         ${info('Louky, meze a remízky zpomalují odtok vody z krajiny a pomáhají jí vsakovat do půdy.', 'tr')}
       </figure>
-      <figure class="mfig">${img('alpine', { alt: 'Horské jezero obklopené lesem', sizes: '(max-width: 900px) 50vw, 25vw' })}
+      <figure class="mfig">${img('cow', { alt: 'Kráva stojící v mělké vodě horského jezera', sizes: '(max-width: 900px) 50vw, 25vw' })}
         ${info('Jezera a nádrže sledujeme kvůli živinám. Fosfor z krajiny je hlavní příčinou sinic.', 'bl')}
       </figure>
-      <figure class="mfig">${img('ridges', { alt: 'Zvlněné zelené hřebeny hor', sizes: '(max-width: 900px) 50vw, 25vw' })}
+      <figure class="mfig">${img('rockpeople', { alt: 'Lidé na skále uprostřed tyrkysového jezera', sizes: '(max-width: 900px) 50vw, 25vw' })}
         <div class="mfig__stat mfig__stat--sm"><strong>11</strong><span>krajů s projekty</span></div>
         ${info('Podzemní voda se v hlubších vrstvách obměňuje i desítky let. Proto je ochrana zdrojů běh na dlouhou trať.', 'tr')}
       </figure>
@@ -458,7 +459,7 @@ export function home() {
 
 <section class="fund container section" id="sbirka" aria-labelledby="fund-h">
   <div class="fund__card">
-    <div class="fund__media">${img('lakewhite', { alt: 'Stébla trávy nad klidnou hladinou v ranní mlze', sizes: '(max-width: 900px) 100vw, 45vw' })}
+    <div class="fund__media">${img('tlake2', { alt: 'Stébla trávy nad klidnou hladinou v ranní mlze', sizes: '(max-width: 900px) 100vw, 45vw' })}
       <div class="fund__badge">Sbírka běží bez konce</div>
     </div>
     <div class="fund__body">
@@ -505,7 +506,7 @@ export function about() {
 <section class="phero container" aria-labelledby="ab-h">
   <h1 class="phero__title" id="ab-h"><span class="line"><span>Jsme lidé</span></span><span class="line"><span>od <em>vody</em></span></span></h1>
   <p class="phero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás jedno: chceme, aby voda v české krajině zůstala čistá i pro další generace.')}</p>
-  <figure class="phero__fig" data-clip>${img('lakewhite', { alt: 'Klidná hladina jezera mezi zalesněnými břehy', eager: true, sizes: '100vw' })}</figure>
+  <figure class="phero__fig" data-clip>${img('bluelake', { alt: 'Modré horské jezero mezi skalami a mraky', eager: true, sizes: '100vw' })}</figure>
 </section>
 
 <section class="container section story" aria-labelledby="story-h">
@@ -607,6 +608,17 @@ export function articleModal(a) {
 </div>`
 }
 
+export function creditsModal() {
+  return `
+<div class="modal__body credits">
+  <h2 class="modal__title" id="modal-title">Autoři fotek</h2>
+  <p class="modal__lead">${t('Všechny fotografie na webu pochází z Unsplash. Děkujeme autorům.')}</p>
+  <ul class="credits__list" role="list">
+    ${photoCredits.map((c) => `<li><a href="https://unsplash.com/@${c.user}?utm_source=geoloa&utm_medium=referral" target="_blank" rel="noopener"><span class="credits__name">${t(c.name)}</span><span class="credits__what">${t(c.what)}</span>${icon('ext')}</a></li>`).join('')}
+  </ul>
+</div>`
+}
+
 export function modalShell() {
   return `
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
@@ -683,7 +695,7 @@ export function contact() {
       <h2>Příjem vzorků</h2>
       <p>${t(site.lab.join(', '))}<br>Po–Čt 7:00–15:00</p>
     </div>
-    <figure class="cside__fig">${img('valley', { alt: 'Zelené horské údolí', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
+    <figure class="cside__fig">${img('cow', { alt: 'Kráva v mělké vodě horského jezera', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
   </aside>
 </section>
 
