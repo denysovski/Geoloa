@@ -168,7 +168,7 @@ button svg, a svg { pointer-events: none; }
 .menu__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 14px; font-weight: 300; color: var(--muted); }
 .menu__foot a:hover { color: var(--ink); }
 
-.notch { position: absolute; left: 50%; bottom: -1px; width: 200px; height: 64px; transform: translateX(-50%); z-index: 6; }
+.notch { position: absolute; left: 50%; bottom: -1px; width: 200px; height: 80px; transform: translateX(-50%); z-index: 6; }
 .notch__shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--paper); }
 .notch__btn { position: absolute; left: 50%; top: 8px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; overflow: hidden; transition: background-color .35s var(--ease); }
 .notch__btn .ico { grid-area: 1/1; width: 22px; height: 22px; transition: transform .55s var(--out); }
@@ -552,7 +552,7 @@ html.no-js .intro { display: none; }
   .job__go { grid-column: 2; grid-row: 1 / 3; }
   .onb__actions .btn { padding-left: 20px; }
   .process { margin-inline: 0; border-radius: var(--r-lg); }
-  .notch { position: absolute; left: 50%; bottom: -1px; width: 200px; height: 64px; transform: translateX(-50%); z-index: 6; }
+  .notch { position: absolute; left: 50%; bottom: -1px; width: 200px; height: 80px; transform: translateX(-50%); z-index: 6; }
   .notch__btn { width: 50px; height: 50px; margin-left: -25px; }
   .cta__card { min-height: 0; }
   .chip { min-height: 44px; padding: 8px 14px 8px 12px; font-size: 14px; }

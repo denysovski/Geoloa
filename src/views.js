@@ -324,7 +324,7 @@ export function home() {
     </a>
   </div>
   <div class="notch">
-    <svg class="notch__shape" viewBox="0 0 200 64" aria-hidden="true"><path d="M0 64C40 64 58 60 61.6 40.2 62.6 33.8 63.8 30 65.2 26.7A36 36 0 0 1 134.8 26.7C136.2 30 137.4 33.8 138.4 40.2 142 60 160 64 200 64Z"/></svg>
+    <svg class="notch__shape" viewBox="0 0 200 80" aria-hidden="true"><path d="M0 80C38 80 56 76 60.4 56 62.6 46 63.4 34 65.2 26.7A36 36 0 0 1 134.8 26.7C136.6 34 137.4 46 139.6 56 144 76 162 80 200 80Z"/></svg>
     <a class="notch__btn" href="#mise" data-scrollto aria-label="Posunout na další sekci">${icon('down')}${icon('down')}</a>
   </div>
 </section>
