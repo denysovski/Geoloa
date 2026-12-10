@@ -1323,3 +1323,18 @@ html:not(.js) .hero__veil { display: none; }
 .cnt { display: inline-grid; font-variant-numeric: tabular-nums; }
 .cnt > * { grid-area: 1 / 1; white-space: nowrap; }
 .cnt__ghost { visibility: hidden; }
+
+.grant__body { margin-top: 46px; }
+.fund__badge { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 24px -14px rgba(6,20,20,.45); }
+.meter__bar span { transform: none; width: 0; transition: width 1.7s cubic-bezier(.33,1,.68,1) .25s; }
+.meter__bar.is-in span, .is-in .meter__bar span { width: var(--p); transform: none; }
+.meter .cnt__live { color: var(--ink); }
+.btns--fund .btn--primary { --bg: var(--green); --fg: #fff; --ib: #fff; --if: var(--green); }
+.btns--fund .btn--primary:hover { --bg: #134733; --ib: #fff; --if: #134733; }
+.btns--fund .btn--ghost { --bg: #fff; --fg: var(--green); --bd: var(--green); border: 1.5px solid var(--green); }
+.btns--fund .btn--ghost:hover { --bg: var(--green); --fg: #fff; --bd: var(--green); }
+.btns--fund .btn--ghost:active { --bg: #134733; }
+.by { padding: 6px 18px 6px 6px; gap: 12px; font-size: 15px; color: #fff !important; }
+.by time { color: #fff !important; }
+.by img { width: 34px; height: 34px; }
+@media (max-width: 700px) { .row__date .by { font-size: 14px; } .row__date .by img { width: 30px; height: 30px; } }

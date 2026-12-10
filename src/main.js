@@ -349,6 +349,7 @@ function reveals() {
       io.unobserve(el)
       if (el.matches('.stats, .widget__value')) { el.classList.add('is-counted'); return }
       if (el.matches('.mini')) { el.classList.add('is-in'); countUp(el); return }
+      if (el.matches('.meter__bar')) { el.classList.add('is-in'); countUp(el.closest('.meter')); return }
       if (el.matches('[data-clip], .meter__bar, .bars, .mini')) { el.classList.add('is-in'); return }
       batch.push(el); if (!raf) raf = requestAnimationFrame(flush)
     })
@@ -578,7 +579,7 @@ function countUp(root) {
     const live = $('.cnt__live', c), ghost = $('.cnt__ghost', c)
     ghost.textContent = fmt(num)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { live.textContent = fmt(num); return }
-    const from = num * 0.28, dur = 1700, t0 = performance.now() + 250
+    const from = c.dataset.from != null ? +c.dataset.from : num * 0.28, dur = 1700, t0 = performance.now() + 250
     live.textContent = fmt(from)
     const step = (now) => {
       const p = Math.min(1, Math.max(0, (now - t0) / dur))

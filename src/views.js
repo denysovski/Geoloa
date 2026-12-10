@@ -481,13 +481,13 @@ export function home() {
       <h2 class="h2" id="fund-h">Veřejná sbírka <em>Pramen</em></h2>
       <p class="lead">${t('Z darů obnovujeme studánky, platíme rozbory studní rodinám a vybavujeme školní laboratoře. Každá koruna jde na konkrétní pramen.')}</p>
       <div class="meter" role="group" aria-label="Stav sbírky">
-        <div class="meter__row"><strong>${num(fund.raised.toLocaleString('cs-CZ'), 'Kč')}</strong><span>Další milník <b class="meter__goal">${fund.goal.toLocaleString('cs-CZ')} Kč</b></span></div>
-        <div class="meter__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Splněno ${pct} % milníku"><span style="--p:${pct}%"></span></div>
+        <div class="meter__row"><strong><span class="cnt" data-to="${fund.raised}" data-from="0"><span class="cnt__ghost" aria-hidden="true">${fund.raised.toLocaleString('cs-CZ')}</span><span class="cnt__live">${fund.raised.toLocaleString('cs-CZ')}</span></span><span class="unit">Kč</span></strong><span>Další milník <b class="meter__goal">${fund.goal.toLocaleString('cs-CZ')} Kč</b></span></div>
+        <div class="meter__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Splněno ${pct} % milníku"><span style="--p:${(fund.raised / fund.goal * 100).toFixed(2)}%"></span></div>
         <div class="meter__row meter__row--small"><span><span class="avatars">${[1, 2, 3, 4, 5].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" loading="lazy">`).join('')}</span>${fund.donors.toLocaleString('cs-CZ')} dárců</span><span>od ${fund.since}</span></div>
       </div>
       <ul class="funded" role="list">${fund.funded.map((f) => `<li><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}</ul>
       <p class="fund__next">${t(fund.next)}</p>
-      <div class="btns">${btn('Přispět do sbírky', L('kontakt/?typ=sbirka'), { ic: 'arrow' })}${btn('Co jsme už postavili', L('novinky/?clanek=pramen-dvanacta-studanka'), { v: 'ghost', attrs: 'data-article="pramen-dvanacta-studanka"' })}</div>
+      <div class="btns btns--fund">${btn('Přispět do sbírky', L('kontakt/?typ=sbirka'), { ic: 'arrow' })}${btn('Co jsme už postavili', L('novinky/?clanek=pramen-dvanacta-studanka'), { v: 'ghost', attrs: 'data-article="pramen-dvanacta-studanka"' })}</div>
     </div>
   </div>
 </section>
