@@ -1,7 +1,7 @@
 // Po buildu vyrenderuje každou trasu do statického HTML (rychlé první vykreslení, SEO, GitHub Pages bez 404)
 import fs from 'node:fs'
 import path from 'node:path'
-import { setBase, routes, notFoundRoute, header, footer, mark } from '../src/views.js'
+import { setBase, routes, notFoundRoute, header, footer } from '../src/views.js'
 
 const BASE = '/Geoloa/'
 const SITE = 'https://denysovski.github.io/Geoloa/'
@@ -10,7 +10,7 @@ setBase(BASE)
 const tpl = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-const org = { '@type': 'Organization', '@id': SITE + '#org', name: 'Geoloa', url: SITE, logo: SITE + 'brand/geoloa-mark.png', email: 'ahoj@geoloa.cz', telephone: '+420515900120', address: { '@type': 'PostalAddress', streetAddress: 'Údolní 53', postalCode: '602 00', addressLocality: 'Brno', addressCountry: 'CZ' } }
+const org = { '@type': 'Organization', '@id': SITE + '#org', name: 'Geoloa', url: SITE, logo: SITE + 'brand/geoloa-mark.png', email: 'ahoj@geoloa.cz', telephone: '+420515900120', address: { '@type': 'PostalAddress', streetAddress: 'Studničná 18', postalCode: '602 00', addressLocality: 'Brno', addressCountry: 'CZ' } }
 
 function page(key, r, { noindex = false } = {}) {
   const url = SITE + key
@@ -24,7 +24,6 @@ function page(key, r, { noindex = false } = {}) {
     .replace('<!--shell-->', header())
     .replace('<!--app-->', r.view())
     .replace('<!--foot-->', footer())
-    .replace('<svg class="mark" viewBox="0 0 1 1"></svg>', mark('mark'))
   if (key === '') html = html.replace('<body>', '<body class="has-hero">').replace('<!--head-->', '').replace('</title>', `</title><link rel="preload" as="image" href="${BASE}img/hero-1280.webp" imagesrcset="${BASE}img/hero-640.webp 640w, ${BASE}img/hero-1280.webp 1280w, ${BASE}img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">`)
   if (key === 'o-nas/') html = html.replace('<body>', '<body class="page-about">')
   return html

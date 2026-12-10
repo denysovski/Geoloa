@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, articles, icon, nb,
 } from './views.js'
-import { jobs, intents } from './content.js'
 
 gsap.registerPlugin(ScrollTrigger)
 const BASE = import.meta.env.BASE_URL
@@ -116,7 +115,7 @@ function initNav() {
   const onScroll = () => {
     const y = scrollY
     nav.classList.toggle('is-solid', y > 40)
-    nav.classList.toggle('is-hidden', y > 320 && y > last + 2 && !document.body.classList.contains('is-locked'))
+    nav.classList.toggle('is-hidden', y > 80 && y > last + 2 && !document.body.classList.contains('is-locked'))
     if (y < last - 2) nav.classList.remove('is-hidden')
     last = y
   }
@@ -207,7 +206,7 @@ function reveals() {
   const io = new IntersectionObserver((ents) => {
     ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target) } })
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-  $$('[data-reveal], [data-clip], .meter__bar').forEach((el) => io.observe(el))
+  $$('[data-clip], .meter__bar, .bars').forEach((el) => io.observe(el))
   cleanups.push(() => io.disconnect())
 }
 
@@ -218,7 +217,7 @@ function heroIntro(delay = 0) {
   tl.from(lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .09 })
   const img = $('.hero__img')
   if (img) tl.from(img, { scale: 1.12, duration: 2, ease: 'power3.out' }, 0)
-  const aside = $$('.hero__left > *, .proof, .phero__lead, .filters')
+  const aside = $$('.hero__left > *, .proof, .phero__lead, .filters, .stats li')
   if (aside.length) tl.from(aside, { y: 24, opacity: 0, duration: .9, ease: 'power3.out', stagger: .06 }, .25)
   const notch = $('.notch')
   if (notch) tl.from(notch, { yPercent: 100, duration: .9, ease: 'power3.out' }, .5)
@@ -319,63 +318,36 @@ function faqAnim() {
   })
 }
 
+// filtrování: vyblednout a klesnout, vyměnit, vystoupat (MO-29)
 function newsFilter() {
   const btns = $$('[data-filter]')
   if (!btns.length) return
+  const items = $$('.rows .row, .feature')
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
     const f = b.dataset.filter
-    let shown = 0
-    $$('.rows .row, .feature').forEach((r) => {
-      const on = f === 'Vše' || r.dataset.cat === f
-      r.hidden = !on
-      if (on) { shown++; r.classList.remove('is-in'); requestAnimationFrame(() => r.classList.add('is-in')) }
-    })
-    $('.empty').hidden = shown > 0
+    const shown = items.filter((r) => !r.hidden)
+    const swap = () => {
+      let n = 0
+      items.forEach((r) => { r.hidden = !(f === 'Vše' || r.dataset.cat === f); if (!r.hidden) n++ })
+      $('.empty').hidden = n > 0
+      if (!reduce) gsap.fromTo(items.filter((r) => !r.hidden), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out', stagger: .045 })
+    }
+    if (reduce) return swap()
+    gsap.to(shown, { opacity: 0, y: 14, duration: .45, ease: 'power2.in' })
+    setTimeout(swap, 260)
   }))
 }
 
-/* ---------------- onboarding formulář ---------------- */
-const opts = (name, list, type = 'radio') => `<div class="opts" role="group">${list.map((o) => `<label class="opt"><input type="${type}" name="${name}" value="${o}"><span>${o}</span></label>`).join('')}</div>`
-const field = (id, label, inner, full = false, opt = false) => `<div class="field ${full ? 'field--full' : ''}"><label for="${id}">${label}${opt ? ' <small>nepovinné</small>' : ''}</label>${inner}<p class="err" hidden>Toto pole prosím vyplňte.</p></div>`
-const group = (label, inner) => `<div class="field field--full"><span class="flabel">${label}</span>${inner}</div>`
-const details = {
-  projekt: (q) => `<div class="fgrid">
-    ${group('O jakou oblast jde?', opts('oblast', ['Průzkum', 'Monitoring', 'Sanace', 'Data a GIS', 'Zatím nevím']))}
-    ${field('d-loc', 'Lokalita', '<input id="d-loc" name="lokalita" placeholder="Obec nebo katastr" required>')}
-    ${field('d-when', 'Kdy chcete začít', '<select id="d-when" name="termin" required><option value="">Vyberte</option><option>Co nejdřív</option><option>Do 3 měsíců</option><option>Letos</option><option>Zatím zjišťuji</option></select>')}
-    ${field('d-msg', 'Popište projekt', '<textarea id="d-msg" name="zprava" placeholder="Co řešíte, co už máte (posudky, data), případně rozpočet" required></textarea>', true)}
-  </div>`,
-  schuzka: () => `<div class="fgrid">
-    ${group('Kde se potkáme?', opts('forma', ['Online', 'U nás v Brně', 'U vás']))}
-    ${field('d-date', 'Preferovaný den', '<input id="d-date" name="den" type="date" required>')}
-    ${field('d-time', 'Čas', '<select id="d-time" name="cas" required><option value="">Vyberte</option><option>Dopoledne</option><option>Odpoledne</option><option>Je mi to jedno</option></select>')}
-    ${field('d-msg', 'Téma schůzky', '<textarea id="d-msg" name="zprava" placeholder="O čem chcete mluvit" required></textarea>', true)}
-  </div>`,
-  vedeni: () => `<div class="fgrid">
-    ${field('d-subj', 'Předmět', '<input id="d-subj" name="predmet" placeholder="Např. partnerství, investice" required>', true)}
-    ${field('d-msg', 'Zpráva pro vedení', '<textarea id="d-msg" name="zprava" required></textarea>', true)}
-  </div>`,
-  problem: () => `<div class="warn">${icon('alert')}<span>${nb('Jde o akutní únik nebo ohrožení? Volejte hned havarijní linku +420 515 900 199 nebo hasiče na 150.')}</span></div>
-  <div class="fgrid">
-    ${group('Co jste viděli?', opts('jev', ['Změna barvy nebo zápachu', 'Uhynulé ryby', 'Olejová skvrna', 'Pěna nebo kal', 'Jiné'], 'checkbox'))}
-    ${field('d-loc', 'Kde to je', '<input id="d-loc" name="misto" placeholder="Obec, vodní tok, popis místa" required>')}
-    ${field('d-when', 'Kdy jste si toho všimli', '<input id="d-when" name="kdy" type="datetime-local" required>')}
-    ${field('d-photo', 'Fotka', '<input id="d-photo" name="foto" type="file" accept="image/*">', true, true)}
-    ${field('d-msg', 'Popis', '<textarea id="d-msg" name="zprava" placeholder="Co přesně jste viděli" required></textarea>', true)}
-  </div>`,
-  prace: (q) => `<div class="fgrid">
-    ${field('d-pos', 'Pozice', `<select id="d-pos" name="pozice" required><option value="">Vyberte</option>${jobs.map((j) => `<option ${q.get('pozice') === j.title ? 'selected' : ''}>${j.title}</option>`).join('')}<option>Otevřená přihláška</option></select>`)}
-    ${field('d-cv', 'Odkaz na CV nebo LinkedIn', '<input id="d-cv" name="cv" type="url" inputmode="url" placeholder="https://">', false, true)}
-    ${field('d-msg', 'Proč právě vy', '<textarea id="d-msg" name="zprava" placeholder="Pár vět o vás a o tom, co vás na vodě baví" required></textarea>', true)}
-  </div>`,
-  sbirka: () => `<div class="fgrid">
-    ${group('Typ příspěvku', opts('typdaru', ['Jednorázový dar', 'Pravidelný dar', 'Firemní dar']))}
-    ${group('Částka', opts('castka', ['500 Kč', '1 000 Kč', '2 500 Kč', 'Jiná částka']))}
-    ${field('d-msg', 'Vzkaz', '<textarea id="d-msg" name="zprava" placeholder="Chcete podpořit konkrétní pramen?"></textarea>', true, true)}
-  </div>`,
+/* ---------------- kontaktní formulář: nejdřív téma, pak tři pole (FO-19) ---------------- */
+const topics = {
+  projekt: { q: 'Řekněte nám o projektu', label: 'Co řešíte a kde', ph: 'Lokalita, co potřebujete a odkdy. Pokud máte posudky nebo data, zmiňte je.', who: 'projektový manažer' },
+  schuzka: { q: 'Domluvme schůzku', label: 'Kdy a o čem', ph: 'Navrhněte pár termínů a napište, jestli online, u nás v Brně, nebo u vás.', who: 'obchodní oddělení' },
+  vedeni: { q: 'Zpráva pro vedení', label: 'Vaše zpráva', ph: 'Partnerství, investice nebo jiné strategické téma.', who: 'Jan Kalina, zakladatel' },
+  problem: { q: 'Co a kde se stalo?', label: 'Popis a místo', ph: 'Co jste viděli (barva, zápach, uhynulé ryby, skvrna), kde přesně a kdy.', who: 'služba terénního týmu' },
+  prace: { q: 'Pracujte s námi', label: 'O vás', ph: 'O jakou pozici máte zájem, pár vět o vás a odkaz na CV nebo LinkedIn.', who: 'Tomáš Dvořák' },
+  sbirka: { q: 'Podpořte sbírku Pramen', label: 'Jak chcete pomoct', ph: 'Jednorázový, pravidelný nebo firemní dar. Chcete podpořit konkrétní pramen?', who: 'Veronika Říhová' },
 }
-const q2 = { projekt: 'Řekněte nám víc o projektu', schuzka: 'Domluvme termín', vedeni: 'Zpráva pro vedení', problem: 'Co a kde se stalo?', prace: 'Která pozice vás zajímá?', sbirka: 'Jak chcete pomoct?' }
 
 function onboarding() {
   const root = $('[data-onb]')
@@ -383,76 +355,64 @@ function onboarding() {
   const form = $('form', root), panes = $$('.onb__pane', root), back = $('[data-back]', root), next = $('[data-next]', root)
   const q = new URLSearchParams(location.search)
   let step = 1
-  const setStep = (s) => {
+  const setStep = (s, focus = true) => {
     step = s
     panes.forEach((p) => p.classList.toggle('is-active', Number(p.dataset.pane) === s))
     root.style.setProperty('--s', s)
-    $('[data-step-n]', root).textContent = s
     back.hidden = s === 1
-    $('.btn__label', next).textContent = s === 3 ? 'Odeslat' : 'Pokračovat'
-    const pane = panes[s - 1]
-    if (s > 1) setTimeout(() => $('input, select, textarea', pane)?.focus({ preventScroll: true }), 80)
-    const top = root.getBoundingClientRect().top + scrollY - 100
-    if (scrollY > top) window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+    $('.btn__label', next).textContent = s === 2 ? 'Odeslat zprávu' : 'Pokračovat'
+    if (s === 2 && focus) setTimeout(() => $('#f-name', root).focus({ preventScroll: true }), 80)
   }
-  const fillDetails = () => {
-    const typ = form.typ.value
-    $('[data-q2]', root).textContent = q2[typ] || 'Pár podrobností'
-    $('[data-details]', root).innerHTML = (details[typ] || (() => ''))(q)
-    if (typ === 'projekt' && q.get('sluzba')) {
-      const map = { pruzkum: 'Průzkum', monitoring: 'Monitoring', sanace: 'Sanace', data: 'Data a GIS' }
-      const r = form.querySelector(`input[name="oblast"][value="${map[q.get('sluzba')]}"]`)
-      if (r) r.checked = true
+  const applyTopic = () => {
+    const tp = topics[form.typ.value]
+    if (!tp) return
+    $('[data-q2]', root).textContent = tp.q
+    $('[data-msg-label]', root).textContent = tp.label
+    form.zprava.placeholder = tp.ph
+    $('[data-warn]', root).innerHTML = form.typ.value === 'problem'
+      ? `<div class="warn">${icon('alert')}<span>${nb('Jde o akutní únik nebo ohrožení? Volejte hned havarijní linku +420 515 900 199 nebo hasiče na 150.')}</span></div>` : ''
+    if (form.typ.value === 'prace' && q.get('pozice') && !form.zprava.value) form.zprava.value = `Pozice: ${q.get('pozice')}\n`
+    if (form.typ.value === 'projekt' && q.get('sluzba') && !form.zprava.value) {
+      const s = { pruzkum: 'Hydrogeologický průzkum', monitoring: 'Monitoring kvality vod', sanace: 'Sanace a ochrana zdrojů', data: 'Data, mapy a modely' }[q.get('sluzba')]
+      if (s) form.zprava.value = `Služba: ${s}\n`
     }
   }
   const pre = q.get('typ')
-  if (pre && intents.some((i) => i.id === pre)) {
-    form.querySelector(`input[name="typ"][value="${pre}"]`).checked = true
-  }
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'typ') { $('[data-err="typ"]', root).hidden = true; fillDetails() }
-    const f = e.target.closest('.field'); if (f) { f.classList.remove('is-bad'); $('.err', f) && ($('.err', f).hidden = true) }
-  })
+  if (pre && topics[pre]) form.querySelector(`input[name="typ"][value="${pre}"]`).checked = true
+  form.addEventListener('change', (e) => { if (e.target.name === 'typ') $('[data-err="typ"]', root).hidden = true })
   form.addEventListener('input', (e) => {
     const f = e.target.closest('.field'); if (f && f.classList.contains('is-bad') && e.target.checkValidity()) { f.classList.remove('is-bad'); $('.err', f).hidden = true }
   })
-  const validate = (pane) => {
-    let ok = true, firstBad = null
-    $$('input, select, textarea', pane).forEach((el) => {
-      if (el.type === 'radio' || el.type === 'checkbox') return
+  const validate = () => {
+    if (step === 1) { const ok = !!form.typ.value; $('[data-err="typ"]', root).hidden = ok; if (!ok) form.querySelector('input[name="typ"]').focus(); return ok }
+    let first = null
+    $$('input, textarea', panes[1]).forEach((el) => {
       const f = el.closest('.field'); const good = el.checkValidity()
-      f?.classList.toggle('is-bad', !good)
-      if (f && $('.err', f)) $('.err', f).hidden = good
-      el.setAttribute('aria-invalid', String(!good))
-      if (!good && !firstBad) firstBad = el
-      ok = ok && good
+      f.classList.toggle('is-bad', !good); $('.err', f).hidden = good; el.setAttribute('aria-invalid', String(!good))
+      if (!good && !first) first = el
     })
-    if (step === 1 && !form.typ.value) { ok = false; $('[data-err="typ"]', root).hidden = false; firstBad = firstBad || form.querySelector('input[name="typ"]') }
-    if (step === 3 && !form.souhlas.checked) { ok = false; $('[data-err="souhlas"]', root).hidden = false; firstBad = firstBad || form.souhlas }
-    else if (step === 3) $('[data-err="souhlas"]', root).hidden = true
-    firstBad?.focus()
-    return ok
+    first?.focus()
+    return !first
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault()
-    if (!validate(panes[step - 1])) return
-    if (step === 1) { fillDetails(); setStep(2); return }
-    if (step === 2) { setStep(3); return }
+    if (next.disabled || !validate()) return
+    if (step === 1) { applyTopic(); setStep(2); return }
     next.classList.add('is-loading'); next.disabled = true
     setTimeout(() => {
       next.classList.remove('is-loading'); next.disabled = false
-      const typ = intents.find((i) => i.id === form.typ.value)
+      const tp = topics[form.typ.value]
       const name = form.jmeno.value.trim().split(' ')[0]
-      $('[data-done-text]', root).textContent = nb(`${name}, děkujeme. Vaši zprávu (${typ.title.toLowerCase()}) jsme předali správnému člověku a ozveme se na ${form.email.value.trim()} do jednoho pracovního dne.`)
-      form.hidden = true; $('.onb__step', root).hidden = true; root.style.setProperty('--s', 3)
+      $('[data-done-text]', root).textContent = nb(`${name}, děkujeme. Zprávu dostal ${tp.who} a odpoví vám na ${form.email.value.trim()} do jednoho pracovního dne.`)
+      form.hidden = true; root.style.setProperty('--s', 3)
       const done = $('.onb__done', root); done.hidden = false; done.focus()
     }, 900)
   })
-  back.addEventListener('click', () => setStep(Math.max(1, step - 1)))
+  back.addEventListener('click', () => setStep(1))
   $('[data-reset]', root).addEventListener('click', () => {
-    form.reset(); form.hidden = false; $('.onb__step', root).hidden = false; $('.onb__done', root).hidden = true; setStep(1)
+    form.reset(); form.hidden = false; $('.onb__done', root).hidden = true; setStep(1)
   })
-  if (pre && intents.some((i) => i.id === pre)) { fillDetails(); setStep(2) } else setStep(1)
+  if (pre && topics[pre]) { applyTopic(); setStep(2, false) } else setStep(1, false)
 }
 
 /* ---------------- start stránky ---------------- */
@@ -462,21 +422,6 @@ function enter(delay = 0) {
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
   if (art) openArticle(art, false)
-}
-
-function intro() {
-  const el = $('.intro')
-  if (!el || document.documentElement.classList.contains('visited') || reduce) { el?.remove(); return 0 }
-  try { sessionStorage.setItem('geoloa-intro', '1') } catch {}
-  const tl = gsap.timeline()
-  tl.from('.intro .mark', { rotate: -120, scale: .4, opacity: 0, duration: .7, ease: 'power4.out' })
-    .from('.intro__word span', { yPercent: 110, duration: .55, ease: 'power4.out' }, .15)
-    .to('.intro .mark', { rotate: 60, duration: .5, ease: 'power3.inOut' }, .65)
-    .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .7, ease: 'power4.inOut' }, .8)
-    .add(() => el.remove())
-  // pojistka: když prohlížeč pozastaví animace (skrytá karta), intro po chvíli zmizí samo
-  setTimeout(() => { if (el.isConnected) { el.remove(); gsap.set('.hero__word .line > span, .hero__left > *, .proof, .notch', { clearProps: 'all' }) } }, 2600)
-  return .85
 }
 
 // shell (hlavička, menu, modal, opona) a obsah
@@ -489,5 +434,4 @@ const ft = $('#foot')
 if (ft && !ft.children.length) ft.innerHTML = footer()
 if (!app.children.length) { const r = routeOf(location.pathname); app.innerHTML = r.view(); setMeta(r) }
 pageClass(); markNav(); initNav()
-const d = intro()
-enter(d)
+enter(0)

@@ -1,5 +1,5 @@
 import {
-  site, nav, heroFacts, goals, facts, services, team, partners, cases, grants, fund, faq,
+  site, nav, heroFacts, goals, services, team, partners, cases, grants, fund, faq,
   intents, jobs, timeline, values, articles,
 } from './content.js'
 import { markBox, markPath } from './mark.js'
@@ -57,8 +57,8 @@ export const mark = (cls = 'mark') => `<svg class="${cls}" viewBox="${markBox}" 
 
 /* ---------- tlačítka (3 varianty) ---------- */
 // primary: plné, ghost: obrys, text: odkaz se šipkou
-export function btn(label, href, { v = 'primary', ic = 'arrow', attrs = '', tag = 'a' } = {}) {
-  const inner = `<span class="btn__label">${t(label)}</span><span class="btn__icon">${icon(ic)}${icon(ic)}</span>`
+export function btn(label, href, { v = 'primary', ic = '', attrs = '', tag = 'a' } = {}) {
+  const inner = `<span class="btn__label">${t(label)}</span>${ic ? `<span class="btn__icon">${icon(ic)}${icon(ic)}</span>` : ''}`
   if (tag === 'button') return `<button class="btn btn--${v}" ${attrs}>${inner}</button>`
   return `<a class="btn btn--${v}" href="${href}" ${attrs}>${inner}</a>`
 }
@@ -90,7 +90,7 @@ export function header() {
       <button class="iconbtn" type="button" data-menu-close aria-label="Zavřít menu">${icon('close')}</button>
     </div>
     <nav class="menu__nav" aria-label="Menu">
-      ${nav.map((n) => `<a class="menu__link" href="${L(n.href)}" data-nav="${n.href}"><span>${t(n.label)}</span>${icon('arrow')}</a>`).join('')}
+      ${nav.map((n) => `<a class="menu__link" href="${L(n.href)}" data-nav="${n.href}">${t(n.label)}</a>`).join('')}
     </nav>
     <div class="menu__sub">
       <a href="${L('#sluzby')}">Služby</a><a href="${L('#tym')}">Tým</a><a href="${L('#sbirka')}">Sbírka Pramen</a><a href="${L('#faq')}">Časté dotazy</a>
@@ -108,31 +108,35 @@ export function header() {
 }
 
 export function footer() {
+  const col = (h, links) => `<nav class="foot__col" aria-label="${h}"><h2>${h}</h2>${links.map(([l, href]) => `<a href="${href}">${t(l)}</a>`).join('')}</nav>`
   return `
 <footer class="foot">
-  <div class="container">
+  <div class="foot__bg" aria-hidden="true">${img('hero', { alt: '', sizes: '100vw' })}</div>
+  <div class="foot__glass">
     <div class="foot__top">
       <div class="foot__brand">
         <a class="foot__logo" href="${L('')}" aria-label="Geoloa, úvod">${mark('mark')}<span>Geoloa</span></a>
         <p>${t('Hydrogeologie, monitoring a ochrana vod v České republice. Měříme, abychom mohli radit.')}</p>
+        <a class="foot__big" href="tel:${site.emergency.replace(/\s/g, '')}">${site.emergency}</a>
+        <span class="foot__hint">Havarijní linka, nonstop</span>
       </div>
-      <nav class="foot__col" aria-label="Stránky"><h2>Stránky</h2>${nav.map((n) => `<a href="${L(n.href)}">${t(n.label)}</a>`).join('')}</nav>
-      <div class="foot__col"><h2>Kontakt</h2><a href="mailto:${site.email}">${site.email}</a><a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a><span>${t(site.address.join(', '))}</span></div>
-      <div class="foot__col"><h2>Havarijní linka</h2><a class="foot__big" href="tel:${site.emergency.replace(/\s/g, '')}">${site.emergency}</a><span>Nonstop, celá ČR</span></div>
+      ${col('Stránky', nav.map((n) => [n.label, L(n.href)]))}
+      ${col('Služby', [['Hydrogeologický průzkum', L('kontakt/?typ=projekt&sluzba=pruzkum')], ['Monitoring kvality vod', L('kontakt/?typ=projekt&sluzba=monitoring')], ['Sanace a ochrana zdrojů', L('kontakt/?typ=projekt&sluzba=sanace')], ['Data, mapy a modely', L('kontakt/?typ=projekt&sluzba=data')]])}
+      ${col('Firma', [['Náš tým', L('o-nas/#tym')], ['Kariéra', L('o-nas/#kariera')], ['Dotace', L('#dotace')], ['Sbírka Pramen', L('#sbirka')], ['Časté dotazy', L('#faq')]])}
+      <div class="foot__col"><h2>Kontakt</h2><a href="mailto:${site.email}">${site.email}</a><a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a><span>${t(site.address.join(', '))}</span><a href="${L('kontakt/?typ=problem')}">Nahlásit znečištění</a></div>
     </div>
     <div class="foot__bottom">
       <span>© 2026 Geoloa s.r.o.</span>
-      <span>${t('Koncept do portfolia. Firma je smyšlená, data o stavu vod jsou citovaná ze zdrojů. Fotografie: Unsplash.')}</span>
-      <a class="foot__top-btn" href="#main" data-scrollto>Zpět nahoru ${icon('down', 'ico ico--up')}</a>
+      <span class="foot__legal"><span>${t('Geoloa je koncept do portfolia. Firma, lidé a kontaktní údaje jsou smyšlené, data o stavu vod jsou citovaná. Fotografie: Unsplash.')}</span></span>
+      <a class="foot__top-btn" href="#main" data-scrollto>Zpět nahoru</a>
     </div>
-    <div class="foot__word" aria-hidden="true">Geoloa</div>
   </div>
 </footer>`
 }
 
 /* ---------- sdílené sekce ---------- */
 const head = (title, text = '', extra = '') => `
-<div class="sec-head" data-reveal>
+<div class="sec-head">
   <h2 class="h2">${title}</h2>
   ${text ? `<p class="lead">${t(text)}</p>` : ''}${extra}
 </div>`
@@ -141,7 +145,7 @@ export function teamGrid(list, { more = false } = {}) {
   return `
 <ul class="team" role="list">
   ${list.map((p, i) => `
-  <li class="member" data-reveal style="--d:${(i % 4) * 70}ms">
+  <li class="member">
     <div class="member__card" tabindex="0" aria-describedby="b-${p.id}">
       <div class="member__photo">${person(p)}</div>
       <span class="bubble" id="b-${p.id}" role="tooltip">${t(p.bubble)}</span>
@@ -150,19 +154,19 @@ export function teamGrid(list, { more = false } = {}) {
     <p class="member__role">${t(p.role)}</p>
   </li>`).join('')}
 </ul>
-${more ? `<div class="center" data-reveal>${btn('Celý tým a náš příběh', L('o-nas/#tym'), { v: 'ghost' })}</div>` : ''}`
+${more ? `<div class="center">${btn('Celý tým a náš příběh', L('o-nas/#tym'), { v: 'ghost' })}</div>` : ''}`
 }
 
 export function grantsList() {
   return `
 <ul class="grants" role="list">
   ${grants.map((g) => `
-  <li class="grant" data-reveal>
+  <li class="grant">
     <span class="grant__program">${t(g.program)}</span>
     <span class="grant__project">${t(g.project)}</span>
     <span class="grant__amount">${t(g.amount)}</span>
     <span class="grant__years">${g.years}</span>
-    <span class="pill ${g.state === 'Běží' ? 'pill--live' : ''}">${g.state}</span>
+    <span class="pill ${g.state === 'Běží' ? 'pill--on' : ''}">${g.state}</span>
   </li>`).join('')}
 </ul>`
 }
@@ -170,7 +174,7 @@ export function grantsList() {
 export function ctaBlock() {
   return `
 <section class="cta container" aria-labelledby="cta-h">
-  <div class="cta__card" data-reveal>
+  <div class="cta__card">
     <div class="cta__media">${img('cta', { alt: '', sizes: '100vw' })}</div>
     <div class="cta__body">
       <h2 class="h2" id="cta-h">S čím vám <em>pomůžeme?</em></h2>
@@ -188,7 +192,7 @@ export const dateCs = fmtDate
 
 export function articleCard(a, i = 0) {
   return `
-<li class="acard" data-reveal style="--d:${i * 80}ms">
+<li class="acard">
   <a class="acard__link" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">
     <div class="acard__media">${img(a.img, { alt: '', sizes: '(max-width: 800px) 100vw, 33vw' })}</div>
     <div class="acard__meta"><span>${a.cat}</span><time datetime="${a.date}">${fmtDate(a.date)}</time></div>
@@ -200,14 +204,17 @@ export function articleCard(a, i = 0) {
 
 export function faqList(list = faq) {
   return `<div class="faq">${list.map((f, i) => `
-  <details class="faq__item" data-reveal ${i === 0 ? 'open' : ''}>
+  <details class="faq__item" ${i === 0 ? 'open' : ''}>
     <summary><span>${t(f.q)}</span><span class="faq__ico">${icon('plus')}</span></summary>
     <div class="faq__a"><p>${t(f.a)}</p></div>
   </details>`).join('')}</div>`
 }
 
 /* ---------- ÚVOD ---------- */
+const MEASURE = {'ph': `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="74" width="84" height="14" rx="7" fill="#E2EFE7"/><rect x="18" y="74" width="28" height="14" rx="7" fill="#9FD9B9"/><rect x="74" y="74" width="28" height="14" rx="7" fill="#7DB8DA"/><path d="M60 18c10 12 16 21 16 29a16 16 0 0 1-32 0c0-8 6-17 16-29z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><path d="M60 58v20" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="81" r="4" fill="#0E1D1A"/></svg>`, 'no3': `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#0E1D1A" stroke-width="2.5"><path d="M60 60L60 26M60 60L31 77M60 60L89 77"/></g><circle cx="60" cy="24" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="29" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="91" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="16" fill="#1E6A4C" stroke="#0E1D1A" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="17" font-weight="500" fill="#fff">N</text></svg>`, 'pest': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 92C26 52 52 28 94 26c0 42-24 68-64 68" fill="#9FD9B9" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 92C46 70 62 56 80 42" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M88 66c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="50" cy="58" r="3" fill="#0E1D1A"/><circle cx="62" cy="70" r="3" fill="#0E1D1A"/></svg>`, 'metal': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16l38 22v44L60 104 22 82V38z" fill="#E3EDF4" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 16v22M98 38L79 49M98 82L79 71M60 104V82M22 82l19-11M22 38l19 11" stroke="#0E1D1A" stroke-width="2.5"/><rect x="41" y="40" width="38" height="40" rx="8" fill="#18496B"/><text x="60" y="67" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="500" fill="#fff">Pb</text></svg>`, 'micro': `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#E2EFE7" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="32" fill="none" stroke="#0E1D1A" stroke-width="1.5" stroke-dasharray="3 5"/><ellipse cx="48" cy="50" rx="9" ry="5" transform="rotate(-25 48 50)" fill="#1E6A4C"/><ellipse cx="72" cy="66" rx="10" ry="5.5" transform="rotate(20 72 66)" fill="#1E6A4C"/><circle cx="66" cy="44" r="4" fill="#7DB8DA"/><circle cx="46" cy="72" r="5" fill="#7DB8DA"/><circle cx="80" cy="52" r="3" fill="#18496B"/></svg>`}
+
 const avatars = (ids) => `<span class="avatars">${ids.map((id) => `<img src="${B}img/team/${id}-av.webp" width="48" height="48" alt="" loading="lazy">`).join('')}</span>`
+const wbtn = (slug) => `<a class="widget__btn" href="${L('novinky/?clanek=' + slug)}" data-article="${slug}">Číst článek</a>`
 const num = (v, unit = '') => `${v}${unit ? `<span class="unit">${unit}</span>` : ''}`
 
 export function home() {
@@ -221,7 +228,7 @@ export function home() {
     <div class="hero__left">
       <p class="hero__claim">${t('Voda, které můžeme věřit.')}</p>
       <p class="hero__text">${t('Mapujeme, měříme a chráníme podzemní i povrchové vody v Česku. Od prvního vrtu po dlouhodobý monitoring.')}</p>
-      <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light' })}${btn('Co děláme', '#sluzby', { v: 'glass', ic: 'down', attrs: 'data-scrollto' })}</div>
+      <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Co děláme', '#sluzby', { v: 'glass', ic: 'down', attrs: 'data-scrollto' })}</div>
     </div>
     <a class="proof" href="${L('o-nas/#tym')}">
       <span class="proof__media">${img('stream', { alt: '', sizes: '160px' })}</span>
@@ -232,28 +239,28 @@ export function home() {
     </a>
   </div>
   <div class="notch">
-    <svg class="notch__shape" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C34 56 44 48 54 32 66 12 84 0 110 0s44 12 56 32c10 16 20 24 54 24z"/></svg>
+    <svg class="notch__shape" viewBox="0 0 200 56" aria-hidden="true"><path d="M0 56C40 56 56.4 56 59.7 43.7 61 37 62 33 63.3 30.2A38 38 0 0 1 136.7 30.2C138 33 139 37 140.3 43.7 143.6 56 160 56 200 56Z"/></svg>
     <a class="notch__btn" href="#mise" data-scrollto aria-label="Posunout na další sekci">${icon('down')}${icon('down')}</a>
   </div>
 </section>
 
 <ul class="stats container" role="list" aria-label="Geoloa v číslech">
-  ${heroFacts.map((f, i) => `<li data-reveal style="--d:${i * 80}ms"><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}
+  ${heroFacts.map((f, i) => `<li><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}
 </ul>
 
 <section class="mission container" id="mise" aria-labelledby="mise-h">
   <div class="mission__top">
-    <p class="mission__year" data-reveal>Od roku 2016</p>
+    <p class="mission__year">Od roku 2016</p>
     <h2 class="statement" id="mise-h" data-words>${t('Každý litr vody má svůj příběh. My ho umíme přečíst a pomáháme, aby pokračoval čistý i pro další generace.')}</h2>
   </div>
   <div class="mission__grid">
     <div class="mission__side">
-      <ul class="tags" role="list" data-reveal><li>Podzemní vody</li><li>Povrchové vody</li><li>Krajina a půda</li></ul>
-      <h3 class="h3" data-reveal>Pracujeme pro obce, vodárny, farmy i rodiny se studnou.</h3>
+      <ul class="tags" role="list"><li>Podzemní vody</li><li>Povrchové vody</li><li>Krajina a půda</li></ul>
+      <h3 class="h3">Pracujeme pro obce, vodárny, farmy i rodiny se studnou.</h3>
       <ol class="goals" role="list">
-        ${goals.map((g, i) => `<li class="goal" data-reveal style="--d:${i * 90}ms"><span class="goal__n">0${i + 1}</span><div><h4>${t(g.title)}</h4><p>${t(g.text)}</p></div></li>`).join('')}
+        ${goals.map((g, i) => `<li class="goal"><div><h4>${t(g.title)}</h4><p>${t(g.text)}</p></div></li>`).join('')}
       </ol>
-      <div data-reveal>${btn('Více o nás', L('o-nas/'), { v: 'primary' })}</div>
+      <div>${btn('Více o nás', L('o-nas/'), { v: 'primary' })}</div>
     </div>
     <div class="mission__imgs">
       <figure class="mission__fig" data-clip>${img('mission', { alt: 'Rákos v mlze na hladině jezera', sizes: '(max-width: 900px) 100vw, 40vw' })}</figure>
@@ -266,25 +273,25 @@ export function home() {
 <section class="facts container" aria-labelledby="facts-h">
   ${head('Proč na tom <em>záleží</em>', 'Kvalita vod v Česku se zlepšuje jen pomalu. Nejčastěji ji zatěžují živiny, pesticidy a dusíkaté látky ze zemědělství.').replace('class="h2"', 'class="h2" id="facts-h"')}
   <div class="widgets">
-    <article class="widget widget--green" data-reveal>
-      <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__chip"><i></i>Povrchové vody</span></div>
+    <article class="widget widget--green">
+      <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Povrchové vody</span></div>
       <p class="widget__label">${t('Profily povrchových vod s nálezem pesticidů')}</p>
       <p class="widget__value">${num('93,9', '%')}</p>
-      <a class="widget__src" href="${facts[1].href}" target="_blank" rel="noopener">${t('493 z 525 profilů · Povodí, 2020')} ${icon('ext')}</a>
+      <div class="widget__foot"><p class="widget__src">${t('493 z 525 profilů · Povodí, 2020')}</p>${wbtn('pesticidy-v-povrchovych-vodach')}</div>
     </article>
-    <article class="widget widget--sky" data-reveal style="--d:90ms">
-      <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__chip"><i></i>Podzemní vody</span></div>
+    <article class="widget widget--sky" style="--d:90ms">
+      <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Podzemní vody</span></div>
       <p class="widget__label">${t('Vzorky nad limitem alespoň jednoho ukazatele')}</p>
       <svg class="widget__wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 50 20, 100 60, 150 40 S 250 20, 300 42 S 370 56, 400 38 L400 80 L0 80Z"/></svg>
       <p class="widget__value">${num('82,4', '%')}</p>
-      <a class="widget__src" href="${facts[0].href}" target="_blank" rel="noopener">${t('Modrá zpráva MZe a MŽP, data 2020')} ${icon('ext')}</a>
+      <div class="widget__foot"><p class="widget__src">${t('Modrá zpráva MZe a MŽP, data 2020')}</p>${wbtn('podzemni-vody-nad-limitem')}</div>
     </article>
-    <article class="widget widget--blue" data-reveal style="--d:180ms">
-      <div class="widget__top"><span class="widget__ico">${icon('pin')}</span><span class="widget__chip"><i></i>Monitoring ČHMÚ</span></div>
+    <article class="widget widget--blue" style="--d:180ms">
+      <div class="widget__top"><span class="widget__ico">${icon('pin')}</span><span class="widget__tag">Monitoring ČHMÚ</span></div>
       <p class="widget__label">${t('Objekty, ve kterých stát sleduje kvalitu podzemních vod')}</p>
       <div class="bars" aria-hidden="true">${[46, 62, 38, 80, 58, 70, 92].map((h, i) => `<span style="--h:${h}%;--i:${i}"></span>`).join('')}</div>
       <p class="widget__value">${num('727')}</p>
-      <a class="widget__src" href="${facts[2].href}" target="_blank" rel="noopener">${t('Ročenka ČHMÚ 2025')} ${icon('ext')}</a>
+      <div class="widget__foot"><p class="widget__src">${t('Ročenka ČHMÚ 2025')}</p>${wbtn('jak-stat-sleduje-podzemni-vody')}</div>
     </article>
   </div>
 </section>
@@ -296,8 +303,7 @@ export function home() {
     <article class="stack__item tone-${s.tone}" style="--i:${i}">
       <div class="stack__card">
         <div class="stack__body">
-          <div class="stack__row"><span class="stack__n">0${i + 1}</span><span class="stack__of">/ 0${services.length}</span></div>
-          <h3 class="h3">${t(s.title)}</h3>
+                    <h3 class="h3">${t(s.title)}</h3>
           <p>${t(s.text)}</p>
           <ul class="ticks" role="list">${s.items.map((x) => `<li>${icon('check')}${t(x)}</li>`).join('')}</ul>
           ${btn('Poptat službu', L('kontakt/?typ=projekt&sluzba=' + s.id), { v: s.tone === 'deep' || s.tone === 'blue' ? 'light' : 'primary' })}
@@ -318,14 +324,14 @@ export function home() {
 <section class="container section" aria-labelledby="part-h">
   ${head('S kým <em>spolupracujeme</em>', 'Voda nezná hranice pozemků. Proto spojujeme ty, kdo sdílí jedno povodí.').replace('class="h2"', 'class="h2" id="part-h"')}
   <ul class="pgrid" role="list">
-    ${partners.map((p, i) => `<li class="pcard" data-reveal style="--d:${i * 70}ms"><strong>${t(p.count)}</strong><h3>${t(p.title)}</h3><p>${t(p.text)}</p></li>`).join('')}
+    ${partners.map((p, i) => `<li class="pcard"><strong>${t(p.count)}</strong><h3>${t(p.title)}</h3><p>${t(p.text)}</p></li>`).join('')}
   </ul>
-  <div class="slider" data-slider data-reveal aria-roledescription="carousel" aria-label="Vybrané projekty">
+  <div class="slider" data-slider aria-roledescription="carousel" aria-label="Vybrané projekty">
     ${cases.map((c, i) => `
     <div class="slide ${i === 0 ? 'is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} z ${cases.length}" ${i ? 'aria-hidden="true"' : ''}>
       ${img(c.img, { alt: '', sizes: '100vw' })}
       <div class="slide__cap">
-        <span class="pill pill--glass">${t(c.meta)}</span>
+        <span class="slide__meta">${t(c.meta)}</span>
         <h3 class="slide__title">${t(c.title)}</h3>
         <p>${t(c.text)}</p>
       </div>
@@ -340,7 +346,7 @@ export function home() {
 <section class="container section measures" aria-labelledby="mer-h">
   <h2 class="statement statement--center" id="mer-h" data-words>${t('Měříme to, na čem záleží: od pH a vodivosti přes dusičnany až po stopy pesticidů a kovů.')}</h2>
   <ul class="thumbs" role="list">
-    ${[['texture', 'pH a vodivost'], ['dew', 'Dusičnany'], ['moss', 'Pesticidy'], ['stones', 'Kovy'], ['a-pond', 'Mikrobiologie']].map(([k, l], i) => `<li data-reveal style="--d:${i * 70}ms"><div class="thumbs__img">${img(k, { alt: '', sizes: '(max-width: 700px) 45vw, 18vw' })}</div><span>${l}</span></li>`).join('')}
+    ${[['ph', 'pH a vodivost'], ['no3', 'Dusičnany'], ['pest', 'Pesticidy'], ['metal', 'Kovy'], ['micro', 'Mikrobiologie']].map(([k, l]) => `<li><div class="thumbs__img">${MEASURE[k]}</div><span>${l}</span></li>`).join('')}
   </ul>
 </section>
 
@@ -350,9 +356,9 @@ export function home() {
 </section>
 
 <section class="fund container section" id="sbirka" aria-labelledby="fund-h">
-  <div class="fund__card" data-reveal>
+  <div class="fund__card">
     <div class="fund__media">${img('fund', { alt: 'Stébla trávy nad klidnou hladinou v ranní mlze', sizes: '(max-width: 900px) 100vw, 45vw' })}
-      <div class="fund__badge"><span class="live" aria-hidden="true"></span>Sbírka běží bez konce</div>
+      <div class="fund__badge">Sbírka běží bez konce</div>
     </div>
     <div class="fund__body">
       <h2 class="h2" id="fund-h">Veřejná sbírka <em>Pramen</em></h2>
@@ -364,7 +370,7 @@ export function home() {
       </div>
       <ul class="funded" role="list">${fund.funded.map((f) => `<li><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}</ul>
       <p class="fund__next">${t(fund.next)}</p>
-      <div class="btns">${btn('Přispět do sbírky', L('kontakt/?typ=sbirka'))}${btn('Co jsme už postavili', L('novinky/?clanek=pramen-dvanacta-studanka'), { v: 'ghost', attrs: 'data-article="pramen-dvanacta-studanka"' })}</div>
+      <div class="btns">${btn('Přispět do sbírky', L('kontakt/?typ=sbirka'), { ic: 'arrow' })}${btn('Co jsme už postavili', L('novinky/?clanek=pramen-dvanacta-studanka'), { v: 'ghost', attrs: 'data-article="pramen-dvanacta-studanka"' })}</div>
     </div>
   </div>
 </section>
@@ -375,7 +381,7 @@ export function home() {
 </section>
 
 <section class="container section faqsec" id="faq" aria-labelledby="faq-h">
-  <div class="faqsec__head" data-reveal>
+  <div class="faqsec__head">
     <h2 class="h2" id="faq-h">Časté <em>dotazy</em></h2>
     <p>${t('Nenašli jste odpověď? Napište nám, odpovídá přímo odborník.')}</p>
     ${btn('Zeptat se', L('kontakt/?typ=projekt'), { v: 'ghost' })}
@@ -396,23 +402,23 @@ export function about() {
   ]
   return `
 <section class="phero container" aria-labelledby="ab-h">
-  <h1 class="phero__title" id="ab-h"><span class="line"><span>Jsme lidé</span></span><span class="line"><span>od <em>vody.</em></span></span></h1>
+  <h1 class="phero__title" id="ab-h"><span class="line"><span>Jsme lidé</span></span><span class="line"><span>od <em>vody</em></span></span></h1>
   <p class="phero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás jedno: chceme, aby voda v české krajině zůstala čistá i pro další generace.')}</p>
   <figure class="phero__fig" data-clip>${img('about', { alt: 'Mlha nad lesem a hladinou jezera', eager: true, sizes: '100vw' })}</figure>
 </section>
 
 <section class="container section story" aria-labelledby="story-h">
-  <div class="story__text" data-reveal>
+  <div class="story__text">
     <h2 class="h2" id="story-h">Začali jsme <em>u studny</em></h2>
     <p>${t('Geoloa vznikla v roce 2016 z prosté zkušenosti: lidé měli ve studnách vodu, kterou nikdo nezkontroloval, a obce rozhodovaly o zdrojích bez dat.')}</p>
     <p>${t('Dnes máme vlastní laboratoř, síť online sond a tým devatenácti lidí. Princip zůstal stejný: nejdřív měříme, pak radíme.')}</p>
   </div>
-  <ol class="tline" role="list">${timeline.map((x, i) => `<li data-reveal style="--d:${i * 90}ms"><span class="tline__y">${x.year}</span><p>${t(x.text)}</p></li>`).join('')}</ol>
+  <ol class="tline" role="list">${timeline.map((x, i) => `<li><span class="tline__y">${x.year}</span><p>${t(x.text)}</p></li>`).join('')}</ol>
 </section>
 
 <section class="container section" aria-labelledby="val-h">
   ${head('Čím se <em>řídíme</em>').replace('class="h2"', 'class="h2" id="val-h"')}
-  <ul class="vgrid" role="list">${values.map((v, i) => `<li class="vcard" data-reveal style="--d:${i * 90}ms">${mark('mark vcard__mark')}<h3>${t(v.title)}</h3><p>${t(v.text)}</p></li>`).join('')}</ul>
+  <ul class="vlist" role="list">${values.map((v) => `<li class="vrow"><h3>${t(v.title)}</h3><p>${t(v.text)}</p></li>`).join('')}</ul>
 </section>
 
 <section class="container section" id="tym" aria-labelledby="tym-h">
@@ -423,7 +429,7 @@ export function about() {
 <section class="process section" aria-labelledby="proc-h">
   <div class="container">
     ${head('Jak <em>pracujeme</em>', 'Čtyři kroky. U každého víte, co se děje a kolik to stojí.').replace('class="h2"', 'class="h2" id="proc-h"')}
-    <ol class="steps" role="list">${steps.map((s, i) => `<li class="step" data-reveal style="--d:${i * 90}ms"><span class="step__n">0${i + 1}</span><h3>${s[0]}</h3><p>${t(s[1])}</p></li>`).join('')}</ol>
+    <ol class="steps" role="list">${steps.map((s, i) => `<li class="step"><h3>${s[0]}</h3><p>${t(s[1])}</p></li>`).join('')}</ol>
   </div>
 </section>
 
@@ -433,11 +439,11 @@ export function about() {
 </section>
 
 <section class="container section jobs" id="kariera" aria-labelledby="job-h">
-  <div class="jobs__head" data-reveal>
+  <div class="jobs__head">
     <h2 class="h2" id="job-h">Pracujte <em>s námi</em></h2>
     <p>${t('Hledáme lidi, kteří se nebojí terénu ani tabulek. Nabízíme smysluplnou práci, vzdělávání a čtyřdenní terénní týdny.')}</p>
   </div>
-  <ul class="jlist" role="list">${jobs.map((j) => `<li data-reveal><a class="job" href="${L('kontakt/?typ=prace&pozice=' + encodeURIComponent(j.title))}"><span class="job__t">${t(j.title)}</span><span class="job__p">${t(j.place)}</span><span class="job__go">${icon('arrow')}</span></a></li>`).join('')}</ul>
+  <ul class="jlist" role="list">${jobs.map((j) => `<li><a class="job" href="${L('kontakt/?typ=prace&pozice=' + encodeURIComponent(j.title))}"><span class="job__t">${t(j.title)}</span><span class="job__p">${t(j.place)}</span><span class="job__go">${icon('arrow')}</span></a></li>`).join('')}</ul>
 </section>
 
 ${ctaBlock()}`
@@ -457,18 +463,18 @@ export function news() {
 </section>
 
 <section class="container news" aria-label="Články">
-  <a class="feature" href="${L('novinky/?clanek=' + first.slug)}" data-article="${first.slug}" data-cat="${first.cat}" data-reveal>
+  <a class="feature" href="${L('novinky/?clanek=' + first.slug)}" data-article="${first.slug}" data-cat="${first.cat}">
     <div class="feature__media">${img(first.img, { alt: '', eager: true, sizes: '(max-width: 900px) 100vw, 60vw' })}</div>
     <div class="feature__body">
       <div class="acard__meta"><span>${first.cat}</span><time datetime="${first.date}">${fmtDate(first.date)}</time></div>
       <h2 class="h3">${t(first.title)}</h2>
       <p>${t(first.excerpt)}</p>
-      <span class="btn btn--text"><span class="btn__label">Číst článek</span><span class="btn__icon">${icon('arrow')}${icon('arrow')}</span></span>
+      <span class="btn btn--text"><span class="btn__label">Číst článek</span></span>
     </div>
   </a>
   <ul class="rows" role="list">
     ${rest.map((a, i) => `
-    <li class="row" data-cat="${a.cat}" data-reveal>
+    <li class="row" data-cat="${a.cat}">
       <a class="row__link" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">
         <time class="row__date" datetime="${a.date}">${fmtDate(a.date)}</time>
         <span class="row__cat">${a.cat}</span>
@@ -492,6 +498,7 @@ export function articleModal(a) {
   <h2 class="modal__title" id="modal-title">${t(a.title)}</h2>
   <p class="modal__lead">${t(a.excerpt)}</p>
   ${a.body.map((p) => `<p>${t(p)}</p>`).join('')}
+  ${a.sources ? `<div class="modal__src"><h3>Zdroje</h3><ol>${a.sources.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${t(s.title)}${icon('ext')}</a></li>`).join('')}</ol></div>` : ''}
   <div class="modal__more">
     <h3>Další články</h3>
     <ul role="list">${others.map((o) => `<li><a href="${L('novinky/?clanek=' + o.slug)}" data-article="${o.slug}"><span>${t(o.title)}</span>${icon('arrow')}</a></li>`).join('')}</ul>
@@ -516,14 +523,13 @@ export function modalShell() {
 export function contact() {
   return `
 <section class="phero phero--contact container" aria-labelledby="ct-h">
-  <h1 class="phero__title" id="ct-h"><span class="line"><span>Napište nám,</span></span><span class="line"><span><em>ozveme se.</em></span></span></h1>
+  <h1 class="phero__title" id="ct-h"><span class="line"><span>Napište nám,</span></span><span class="line"><span><em>ozveme se</em></span></span></h1>
   <p class="phero__lead">${t('Formulář se nejdřív zeptá, s čím přicházíte. Podle toho vás spojíme se správným člověkem, většinou do jednoho pracovního dne.')}</p>
 </section>
 
 <section class="container contact" aria-label="Kontaktní formulář a údaje">
   <div class="onb" data-onb>
     <div class="onb__progress" aria-hidden="true"><span></span></div>
-    <p class="onb__step" aria-live="polite">Krok <b data-step-n>1</b> ze 3</p>
     <form class="onb__form" novalidate>
       <fieldset class="onb__pane is-active" data-pane="1">
         <legend class="onb__q">S čím přicházíte?</legend>
@@ -533,31 +539,28 @@ export function contact() {
             <input type="radio" name="typ" value="${i.id}" required>
             <span class="intent__ico">${icon(i.icon)}</span>
             <span class="intent__t">${t(i.title)}</span>
-            <span class="intent__d">${t(i.text)}</span>
           </label>`).join('')}
         </div>
         <p class="err" data-err="typ" hidden>Vyberte prosím, s čím přicházíte.</p>
       </fieldset>
-      <fieldset class="onb__pane" data-pane="2"><legend class="onb__q" data-q2>Pár podrobností</legend><div data-details></div></fieldset>
-      <fieldset class="onb__pane" data-pane="3">
-        <legend class="onb__q">Jak se vám ozveme?</legend>
+      <fieldset class="onb__pane" data-pane="2">
+        <legend class="onb__q" data-q2>Napište nám</legend>
+        <div data-warn></div>
         <div class="fgrid">
-          <div class="field"><label for="f-name">Jméno a příjmení</label><input id="f-name" name="jmeno" autocomplete="name" required><p class="err" hidden>Vyplňte prosím jméno.</p></div>
+          <div class="field"><label for="f-name">Jméno</label><input id="f-name" name="jmeno" autocomplete="name" required><p class="err" hidden>Vyplňte prosím jméno.</p></div>
           <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err" hidden>Zadejte e-mail ve tvaru jmeno@domena.cz.</p></div>
-          <div class="field"><label for="f-tel">Telefon <small>nepovinné</small></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
-          <div class="field"><label for="f-org">Organizace <small>nepovinné</small></label><input id="f-org" name="organizace" autocomplete="organization"></div>
+          <div class="field field--full"><label for="f-msg" data-msg-label>Vaše zpráva</label><textarea id="f-msg" name="zprava" required></textarea><p class="err" hidden>Napište nám prosím pár slov.</p></div>
         </div>
-        <label class="check"><input type="checkbox" name="souhlas" required><span>${t('Souhlasím se zpracováním údajů za účelem odpovědi na můj dotaz.')}</span></label>
-        <p class="err" data-err="souhlas" hidden>Bez souhlasu vám nemůžeme odpovědět.</p>
+        <p class="note">${t('Údaje použijeme jen k odpovědi na vaši zprávu.')}</p>
       </fieldset>
       <div class="onb__actions">
-        <button class="btn btn--text onb__back" type="button" data-back hidden><span class="btn__icon btn__icon--left">${icon('left')}${icon('left')}</span><span class="btn__label">Zpět</span></button>
+        <button class="btn btn--text" type="button" data-back hidden><span class="btn__label">Změnit téma</span></button>
         ${btn('Pokračovat', '', { tag: 'button', attrs: 'type="submit" data-next' })}
       </div>
     </form>
     <div class="onb__done" hidden tabindex="-1">
       <span class="onb__ok">${icon('check')}</span>
-      <h2 class="h3">Děkujeme, máme to.</h2>
+      <h2 class="h3">Děkujeme, máme to</h2>
       <p data-done-text></p>
       <p class="note">${t('Toto je ukázka do portfolia, formulář data nikam neodesílá.')}</p>
       ${btn('Poslat další zprávu', '', { tag: 'button', v: 'ghost', attrs: 'type="button" data-reset' })}
@@ -565,29 +568,26 @@ export function contact() {
   </div>
 
   <aside class="cside">
-    <div class="ccard ccard--alert" data-reveal>
-      <span class="ccard__ico">${icon('alert')}</span>
+    <div class="ccard ccard--alert">
       <h2>Havárie nebo akutní znečištění?</h2>
       <p>${t('Volejte nonstop linku. Při ohrožení života nebo velkém úniku volejte hasiče na 150.')}</p>
       <a class="ccard__big" href="tel:${site.emergency.replace(/\s/g, '')}">${site.emergency}</a>
     </div>
-    <div class="ccard" data-reveal>
-      <span class="ccard__ico">${icon('pin')}</span>
+    <div class="ccard">
       <h2>Kancelář</h2>
       <p>${t(site.address.join(', '))}<br>Po–Pá 8:00–17:00</p>
       <a href="mailto:${site.email}">${site.email}</a><a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a>
     </div>
-    <div class="ccard" data-reveal>
-      <span class="ccard__ico">${icon('drop')}</span>
+    <div class="ccard">
       <h2>Příjem vzorků</h2>
       <p>${t(site.lab.join(', '))}<br>Po–Čt 7:00–15:00</p>
     </div>
-    <figure class="cside__fig" data-reveal>${img('contact', { alt: 'Ostrůvek se stromy v husté mlze', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
+    <figure class="cside__fig">${img('contact', { alt: 'Ostrůvek se stromy v husté mlze', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
   </aside>
 </section>
 
 <section class="container section faqsec" aria-labelledby="faq-h">
-  <div class="faqsec__head" data-reveal><h2 class="h2" id="faq-h">Než napíšete</h2><p>${t('Odpovědi na nejčastější otázky.')}</p></div>
+  <div class="faqsec__head"><h2 class="h2" id="faq-h">Než napíšete</h2><p>${t('Odpovědi na nejčastější otázky.')}</p></div>
   ${faqList(faq.slice(0, 5))}
 </section>`
 }
@@ -596,7 +596,7 @@ export function notFound() {
   return `
 <section class="phero container nf" aria-labelledby="nf-h">
   ${mark('mark nf__mark')}
-  <h1 class="phero__title" id="nf-h"><span class="line"><span>Tady voda <em>nepramení.</em></span></span></h1>
+  <h1 class="phero__title" id="nf-h"><span class="line"><span>Tady voda <em>nepramení</em></span></span></h1>
   <p class="phero__lead">Stránka neexistuje nebo se přesunula.</p>
   <div class="btns">${btn('Zpět na úvod', L(''))}${btn('Kontakt', L('kontakt/'), { v: 'ghost' })}</div>
 </section>`

@@ -12,8 +12,8 @@ Koncept webu pro českou firmu, která se stará o čistotu podzemních i povrch
 
 - SPA s plynulými přechody mezi stránkami (Úvod, O nás, Novinky, Kontakt)
 - 3D vrstvení sekcí při scrollu: jedna sekce odjede do pozadí, další přijede do popředí
-- Onload a onscroll animace, žádný parallax
-- Datové widgety se skutečnými daty o stavu vod v ČR (se zdroji)
+- Animace při načtení a scrollu bez parallaxu, bez zoomu při najetí myší
+- Datové karty se skutečnými daty o stavu vod v ČR, každá vede na vlastní článek s citacemi
 - Slider projektů s widgetem a průběhem, tým s bublinami po najetí
 - Články v okně s rozmazaným pozadím
 - Onboarding formulář podle typu dotazu (projekt, schůzka, vedení, nahlášení problému, práce, sbírka)
