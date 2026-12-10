@@ -16,7 +16,7 @@ const t = (s) => nb(esc(s))
 
 /* ---------- obrázky ---------- */
 const IMG = {
-  hero: [2600, 1733, 1920], about: [2400, 1600, 1920], cta: [2400, 3000, 1920], contact: [2000, 1600, 1920],
+  hero: [2600, 1733, 1920], sunrays: [2400, 1594, 1920], autumn: [2400, 1797, 1920], hills: [2400, 1500, 1920], waterfall: [2400, 1600, 1920], lakewhite: [2400, 1349, 1920], about: [2400, 1600, 1920], cta: [2400, 3000, 1920], contact: [2000, 1600, 1920],
   mission: [1800, 1201], texture: [1800, 1350], fund: [1800, 2400], stones: [1600, 2400], moss: [1600, 1067],
   dew: [1600, 1067], aerial: [1600, 900], stream: [1600, 1067], grants: [1600, 1067],
   'a-cov': [1600, 900], 'a-filter': [1600, 1067], 'a-lab': [1600, 1004], 'a-lake': [1600, 1067], 'a-plastic': [1600, 1200],
@@ -111,8 +111,8 @@ export function footer() {
   const col = (h, links) => `<nav class="foot__col" aria-label="${h}"><h2>${h}</h2>${links.map(([l, href]) => `<a href="${href}">${t(l)}</a>`).join('')}</nav>`
   return `
 <footer class="foot">
-  <div class="foot__bg" aria-hidden="true">${img('hero', { alt: '', sizes: '100vw' })}</div>
-  <div class="foot__glass">
+  <div class="foot__bg" aria-hidden="true">${img('autumn', { alt: '', sizes: '100vw' })}</div>
+  <div class="foot__in container">
     <div class="foot__top">
       <div class="foot__brand">
         <a class="foot__logo" href="${L('')}" aria-label="Geoloa, úvod">${mark('mark')}<span>Geoloa</span></a>
@@ -175,7 +175,7 @@ export function ctaBlock() {
   return `
 <section class="cta container" aria-labelledby="cta-h">
   <div class="cta__card">
-    <div class="cta__media">${img('cta', { alt: '', sizes: '100vw' })}</div>
+    <div class="cta__media">${img('sunrays', { alt: '', sizes: '100vw' })}</div>
     <div class="cta__body">
       <h2 class="h2" id="cta-h">S čím vám <em>pomůžeme?</em></h2>
       <p class="lead">${t('Vyberte, co potřebujete. Formulář se zeptá jen na to podstatné a ozveme se do jednoho pracovního dne.')}</p>
@@ -222,7 +222,7 @@ export function crew() {
 <div class="crew" data-crew>
   <div class="crew__center">
     <h2 class="h2" id="tym-h">Náš tým</h2>
-    <p>${t('Hydrogeologové, chemici, technici a datoví analytici. Najeďte na člověka a poznejte ho blíž.')}</p>
+    <p>${t('Hydrogeologové, chemici, technici a datoví analytici. Klikněte na člověka a poznejte ho blíž.')}</p>
     ${btn('Celý tým', L('o-nas/#tym'), { v: 'ghost' })}
   </div>
   ${team.map((p, i) => { const [x, y, s] = SPOTS[i]; return `
@@ -276,7 +276,7 @@ export function personShell() {
 const MEASURE = {'ph': `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="74" width="84" height="14" rx="7" fill="#E2EFE7"/><rect x="18" y="74" width="28" height="14" rx="7" fill="#9FD9B9"/><rect x="74" y="74" width="28" height="14" rx="7" fill="#7DB8DA"/><path d="M60 18c10 12 16 21 16 29a16 16 0 0 1-32 0c0-8 6-17 16-29z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><path d="M60 58v20" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="81" r="4" fill="#0E1D1A"/></svg>`, 'no3': `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#0E1D1A" stroke-width="2.5"><path d="M60 60L60 26M60 60L31 77M60 60L89 77"/></g><circle cx="60" cy="24" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="29" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="91" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="16" fill="#1E6A4C" stroke="#0E1D1A" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="17" font-weight="500" fill="#fff">N</text></svg>`, 'pest': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 92C26 52 52 28 94 26c0 42-24 68-64 68" fill="#9FD9B9" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 92C46 70 62 56 80 42" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M88 66c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="50" cy="58" r="3" fill="#0E1D1A"/><circle cx="62" cy="70" r="3" fill="#0E1D1A"/></svg>`, 'metal': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16l38 22v44L60 104 22 82V38z" fill="#E3EDF4" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 16v22M98 38L79 49M98 82L79 71M60 104V82M22 82l19-11M22 38l19 11" stroke="#0E1D1A" stroke-width="2.5"/><rect x="41" y="40" width="38" height="40" rx="8" fill="#18496B"/><text x="60" y="67" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="500" fill="#fff">Pb</text></svg>`, 'micro': `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#E2EFE7" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="32" fill="none" stroke="#0E1D1A" stroke-width="1.5" stroke-dasharray="3 5"/><ellipse cx="48" cy="50" rx="9" ry="5" transform="rotate(-25 48 50)" fill="#1E6A4C"/><ellipse cx="72" cy="66" rx="10" ry="5.5" transform="rotate(20 72 66)" fill="#1E6A4C"/><circle cx="66" cy="44" r="4" fill="#7DB8DA"/><circle cx="46" cy="72" r="5" fill="#7DB8DA"/><circle cx="80" cy="52" r="3" fill="#18496B"/></svg>`}
 
 const avatars = (ids) => `<span class="avatars">${ids.map((id) => `<img src="${B}img/team/${id}-av.webp" width="48" height="48" alt="" loading="lazy">`).join('')}</span>`
-const wbtn = (slug) => `<a class="widget__btn" href="${L('novinky/?clanek=' + slug)}" data-article="${slug}">Číst článek</a>`
+const wbtn = (slug) => `<a class="widget__btn" href="${L('novinky/?clanek=' + slug)}" data-article="${slug}" aria-label="Číst článek">${icon('arrow')}</a>`
 const num = (v, unit = '') => `${v}${unit ? `<span class="unit">${unit}</span>` : ''}`
 
 export function home() {
@@ -301,7 +301,7 @@ export function home() {
     </a>
   </div>
   <div class="notch">
-    <svg class="notch__shape" viewBox="0 0 200 56" aria-hidden="true"><path d="M0 56C40 56 56.4 56 59.7 43.7 61 37 62 33 63.3 30.2A38 38 0 0 1 136.7 30.2C138 33 139 37 140.3 43.7 143.6 56 160 56 200 56Z"/></svg>
+    <svg class="notch__shape" viewBox="0 0 200 64" aria-hidden="true"><path d="M0 64C40 64 58 60 61.6 40.2 62.6 33.8 63.8 30 65.2 26.7A36 36 0 0 1 134.8 26.7C136.2 30 137.4 33.8 138.4 40.2 142 60 160 64 200 64Z"/></svg>
     <a class="notch__btn" href="#mise" data-scrollto aria-label="Posunout na další sekci">${icon('down')}${icon('down')}</a>
   </div>
 </section>
@@ -325,7 +325,7 @@ export function home() {
       <div>${btn('Více o nás', L('o-nas/'), { v: 'primary' })}</div>
     </div>
     <div class="mission__imgs">
-      <figure class="mission__fig" data-clip>${img('mission', { alt: 'Rákos v mlze na hladině jezera', sizes: '(max-width: 900px) 100vw, 40vw' })}</figure>
+      <figure class="mission__fig" data-clip>${img('hills', { alt: 'Zelené kopce s lesy pod zataženou oblohou', sizes: '(max-width: 900px) 100vw, 50vw' })}</figure>
       <figure class="mission__fig mission__fig--b" data-clip>${img('dew', { alt: 'Rosa na stéblech trávy', sizes: '(max-width: 900px) 50vw, 20vw' })}</figure>
       <figure class="mission__fig mission__fig--c" data-clip>${img('a-lake', { alt: 'Zelené jezero pod zalesněným svahem', sizes: '(max-width: 900px) 50vw, 20vw' })}</figure>
     </div>
@@ -465,7 +465,7 @@ export function about() {
 <section class="phero container" aria-labelledby="ab-h">
   <h1 class="phero__title" id="ab-h"><span class="line"><span>Jsme lidé</span></span><span class="line"><span>od <em>vody</em></span></span></h1>
   <p class="phero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás jedno: chceme, aby voda v české krajině zůstala čistá i pro další generace.')}</p>
-  <figure class="phero__fig" data-clip>${img('about', { alt: 'Mlha nad lesem a hladinou jezera', eager: true, sizes: '100vw' })}</figure>
+  <figure class="phero__fig" data-clip>${img('lakewhite', { alt: 'Klidná hladina jezera mezi zalesněnými břehy', eager: true, sizes: '100vw' })}</figure>
 </section>
 
 <section class="container section story" aria-labelledby="story-h">

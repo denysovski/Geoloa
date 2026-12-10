@@ -111,16 +111,21 @@ window.addEventListener('popstate', () => {
 /* ---------------- navigace ---------------- */
 function initNav() {
   const nav = $('.nav')
-  let last = scrollY
-  const onScroll = () => {
-    const y = scrollY
-    nav.classList.toggle('is-solid', y > 40)
-    nav.classList.toggle('is-hidden', y > 80 && y > last + 2 && !document.body.classList.contains('is-locked'))
-    if (y < last - 2) nav.classList.remove('is-hidden')
+  let last = scrollY, acc = 0, ticking = false
+  const update = () => {
+    ticking = false
+    const y = Math.max(0, scrollY), d = y - last
     last = y
+    if (document.body.classList.contains('is-locked')) return
+    nav.classList.toggle('is-solid', y > 40)
+    if (y < 10) { nav.classList.remove('is-hidden'); acc = 0; return }
+    if ((d > 0 && acc < 0) || (d < 0 && acc > 0)) acc = 0
+    acc += d
+    if (acc > 6) nav.classList.add('is-hidden')
+    else if (acc < -24) nav.classList.remove('is-hidden')
   }
-  addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true })
+  update()
 }
 
 /* menu: sidebar vpravo, na mobilu přes celou šířku */
@@ -210,14 +215,10 @@ function crew() {
   const close = (b) => { b.classList.remove('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'false') }
   const open = (b) => { bubbles.forEach((x) => x !== b && close(x)); b.classList.add('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'true') }
   bubbles.forEach((b) => {
-    let t = null
-    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); open(b) } })
-    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = setTimeout(() => close(b), 120) })
-    b.addEventListener('focusin', () => open(b))
-    b.addEventListener('focusout', (e) => { if (!b.contains(e.relatedTarget)) close(b) })
-    $('[data-pb]', b).addEventListener('click', (e) => (e.pointerType !== 'mouse' && b.classList.contains('is-open') ? close(b) : open(b)))
+    b.addEventListener('focusout', (e) => { if (e.relatedTarget && !b.contains(e.relatedTarget)) close(b) })
+    $('[data-pb]', b).addEventListener('click', () => (b.classList.contains('is-open') ? close(b) : open(b)))
   })
-  const outside = (e) => { if (!e.target.closest('.pb')) bubbles.forEach(close) }
+  const outside = (e) => { if (!e.target.closest('.pb') && !e.target.closest('#person')) bubbles.forEach(close) }
   document.addEventListener('click', outside)
   cleanups.push(() => document.removeEventListener('click', outside))
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { root.classList.add('is-in'); io.disconnect() } }, { threshold: .2 })
@@ -258,18 +259,6 @@ function reveals() {
   cleanups.push(() => io.disconnect())
 }
 
-function heroIntro(delay = 0) {
-  const lines = $$('.hero__word .line > span, .phero__title .line > span')
-  if (reduce || !lines.length) return
-  const tl = gsap.timeline({ delay })
-  tl.from(lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .09 })
-  const img = $('.hero__img')
-  if (img) tl.from(img, { scale: 1.12, duration: 2, ease: 'power3.out' }, 0)
-  const aside = $$('.hero__left > *, .proof, .phero__lead, .filters, .stats li')
-  if (aside.length) tl.from(aside, { y: 24, opacity: 0, duration: .9, ease: 'power3.out', stagger: .06 }, .25)
-  const notch = $('.notch')
-  if (notch) tl.from(notch, { yPercent: 100, duration: .9, ease: 'power3.out' }, .5)
-}
 
 
 // 3D vrstvení: předchozí sekce odjede do pozadí, další přijede do popředí
@@ -453,7 +442,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  reveals(); heroIntro(delay); onboarding(); newsFilter(); crew()
+  reveals(); onboarding(); newsFilter(); crew()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')

@@ -67,7 +67,7 @@ export const services = [
     title: 'Monitoring kvality vod',
     text: 'Vzorkujeme, měříme a vyhodnocujeme. Výsledky z laboratoře i online sond máte v jednom přehledu.',
     items: ['Vzorkování podzemních a povrchových vod', 'Laboratorní rozbory', 'Online sondy s alarmem', 'Roční zprávy pro úřady'],
-    img: 'texture',
+    img: 'waterfall',
     tone: 'mint',
     widget: { label: 'Online sondy v provozu', value: '40', unit: 'ks', p: 84 },
   },
@@ -111,7 +111,7 @@ export const partners = [
 
 export const cases = [
   { title: 'Nový zdroj vody pro obec na Vysočině', meta: 'Průzkum, vrt, povolení', text: 'Po dvou suchých letech obec potřebovala nový zdroj. Za sedm měsíců měla vrt s vydatností 2,1 l/s a čistou vodou.', img: 'stream', short: 'Zdroj pro obec', kpi: { label: 'Vydatnost vrtu', value: '2,1', unit: 'l/s', segs: 4 } },
-  { title: 'Dusičnany v povodí Jihlavy', meta: 'Monitoring, data', text: 'Síť 14 vrtů ukázala, odkud dusík přitéká. Tři farmy podle toho změnily hnojení u potoka.', img: 'aerial', short: 'Dusičnany v povodí', kpi: { label: 'Monitorovací vrty', value: '14', unit: 'ks', segs: 3 } },
+  { title: 'Dusičnany v povodí Jihlavy', meta: 'Monitoring, data', text: 'Síť 14 vrtů ukázala, odkud dusík přitéká. Tři farmy podle toho změnily hnojení u potoka.', img: 'autumn', short: 'Dusičnany v povodí', kpi: { label: 'Monitorovací vrty', value: '14', unit: 'ks', segs: 3 } },
   { title: 'Mokřad místo meliorace', meta: 'Revitalizace, měření', text: 'Rozebrali jsme starou drenáž a vznikl mokřad. Voda z pole teď odtéká pomaleji a čistší.', img: 'a-wetland', short: 'Mokřad', kpi: { label: 'Plocha mokřadu', value: '1,4', unit: 'ha', segs: 5 } },
   { title: 'Havárie nafty u potoka', meta: 'Krizová reakce, sanace', text: 'Na místě jsme byli do čtyř hodin. Norné stěny a sanační vrt zastavily únik dřív, než dorazil k prameništi.', img: 'cta', short: 'Havárie nafty', kpi: { label: 'Na místě do', value: '4', unit: 'h', segs: 2 } },
 ]
