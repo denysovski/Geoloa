@@ -125,6 +125,13 @@ window.addEventListener('popstate', () => {
 function heroHill() {
   const hero = $('.hero')
   if (!hero) return
+  if (!hero.classList.contains('is-ready')) {
+    const imgs = $$('.hero__media img, .hero__hill img', hero)
+    const ready = () => hero.classList.add('is-ready')
+    Promise.all(imgs.map((im) => (im.complete && im.naturalWidth ? (im.decode ? im.decode().catch(() => {}) : 0) : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }) }))))
+      .then(() => requestAnimationFrame(ready))
+    setTimeout(ready, 5000)
+  }
   const hs = $('.hero__hillshade', hero)
   if (hs) hs.style.setProperty('--hillmask', `url(${$('.hero__hill img', hero).currentSrc || $('.hero__hill img', hero).src})`)
   const set = () => {

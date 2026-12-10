@@ -17,14 +17,14 @@ const t = (s) => nb(esc(s))
 /* ---------- obrázky ---------- */
 const IMG = {
   valleyhero: [2400, 1600, 1920], bluelake: [2400, 1600, 1920], cattle: [2400, 1600, 1920], tlake3: [2400, 1600, 1920],
-  cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
+  family: [1280, 854], cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
   tlake1: [2400, 3600, 1920], tlake2: [2400, 3600, 1920], valleyroad: [2400, 4267, 1920],
 }
-const FOCUS = { cow: '50% 72%', rockpeople: '68% 66%', forestwater: '55% 62%', road: '50% 62%', tlake1: '50% 70%', tlake2: '50% 62%', valleyroad: '50% 72%', cattle: '50% 62%', bluelake: '50% 60%', tlake3: '50% 60%' }
+const FOCUS = { family: '50% 30%', cow: '50% 72%', rockpeople: '68% 66%', forestwater: '55% 62%', road: '50% 62%', tlake1: '50% 70%', tlake2: '50% 62%', valleyroad: '50% 72%', cattle: '50% 62%', bluelake: '50% 60%', tlake3: '50% 60%' }
 export const src = (k, w = 1280) => `${B}img/${k}-${w}.webp`
 export function img(k, { alt = '', sizes = '100vw', cls = '', eager = false } = {}) {
   const [w, h, big] = IMG[k] || [1600, 1067]
-  const set = [640, 1280, big].filter(Boolean).map((x) => `${src(k, x)} ${x}w`).join(', ')
+  const set = [640, 1280, big].filter((x) => x && x <= w).map((x) => `${src(k, x)} ${x}w`).join(', ')
   return `<img class="${cls}" src="${src(k, 1280)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${FOCUS[k] ? ` style="object-position:${FOCUS[k]}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
 }
 const person = (p, sizes = '(max-width: 700px) 50vw, 25vw', eager = false) =>
@@ -325,7 +325,7 @@ export function home() {
       <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Naše mise', '#mise', { v: 'glass', attrs: 'data-scrollto' })}</div>
     </div>
     <a class="proof" href="${L('o-nas/#tym')}">
-      <span class="proof__media">${img('bluelake', { alt: '', sizes: '160px' })}</span>
+      <span class="proof__media">${img('family', { alt: '', sizes: '160px' })}</span>
       <span class="proof__body">
         <strong class="proof__num">48 obcí</strong>
         <span class="proof__text">${t('nám svěřilo péči o své zdroje vody')}</span>

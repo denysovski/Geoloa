@@ -378,6 +378,7 @@ export const photoCredits = [
   { name: 'Elena Golubeva', user: 'elenagolubeva', what: 'Portrét (Matěj Novák)' },
   { name: 'Vitaliy Shevchenko', user: 'vitaliyshev89', what: 'Portrét (Tereza Šimková)' },
   { name: 'Ionela Mat', user: 'ionelaaaaa', what: 'Portrét (Veronika Říhová)' },
+  { name: 'Portraits of Modern Dairy', user: 'portraitsofmoderndairy', what: 'Rodina na farmě (karta v úvodu)' },
   { name: 'Evgeny Bauder', user: 'evgeny19780103', what: 'Portrét dárkyně ve sbírce' },
   { name: 'kids&me Germany', user: 'kidsandme', what: 'Ikona dárce' },
   { name: 'Mustafa akın', user: 'msaimakin', what: 'Ikona dárce' },
