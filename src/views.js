@@ -449,7 +449,7 @@ export function news() {
   const [first, ...rest] = articles
   return `
 <section class="phero phero--news container" aria-labelledby="nw-h">
-  <h1 class="phero__title" id="nw-h"><span class="line"><span><em>Novinky</em> z terénu</span></span></h1>
+  <h1 class="phero__title" id="nw-h"><span class="line"><span>Novinky <em>z terénu</em></span></span></h1>
   <p class="phero__lead">${t('Výsledky měření, projekty, rady pro majitele studní a zprávy ze sbírky Pramen.')}</p>
   <div class="filters" role="group" aria-label="Filtrovat podle tématu">
     ${cats.map((c, i) => `<button class="filter" type="button" aria-pressed="${i === 0}" data-filter="${c}">${c}</button>`).join('')}
