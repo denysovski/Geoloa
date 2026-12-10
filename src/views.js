@@ -322,15 +322,15 @@ export function home() {
   </ul>
   <div class="slider" data-slider data-reveal aria-roledescription="carousel" aria-label="Vybrané projekty">
     ${cases.map((c, i) => `
-    <figure class="slide ${i === 0 ? 'is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} z ${cases.length}" ${i ? 'aria-hidden="true"' : ''}>
+    <div class="slide ${i === 0 ? 'is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} z ${cases.length}" ${i ? 'aria-hidden="true"' : ''}>
       ${img(c.img, { alt: '', sizes: '100vw' })}
-      <figcaption class="slide__cap">
+      <div class="slide__cap">
         <span class="pill pill--glass">${t(c.meta)}</span>
         <h3 class="slide__title">${t(c.title)}</h3>
         <p>${t(c.text)}</p>
-      </figcaption>
+      </div>
       <div class="slide__widget" aria-hidden="true"><span class="mini__label">${t(c.kpi.label)}</span><span class="mini__value">${num(c.kpi.value, c.kpi.unit)}</span><span class="segs">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= c.kpi.segs ? 'on' : ''}"></i>`).join('')}</span></div>
-    </figure>`).join('')}
+    </div>`).join('')}
     <div class="slider__tabs" role="tablist" aria-label="Vyberte projekt">
       ${cases.map((c, i) => `<button class="slider__tab" type="button" role="tab" aria-selected="${i === 0}" data-go="${i}"><span class="slider__bar"><i></i></span><span class="slider__lbl">${t(c.short)}</span></button>`).join('')}
     </div>

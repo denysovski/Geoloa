@@ -457,8 +457,9 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  reveals(); heroIntro(delay); statementWords(); stack(); hero(); teamBubbles(); slider(); faqAnim(); newsFilter(); onboarding()
-  requestAnimationFrame(() => ScrollTrigger.refresh())
+  reveals(); heroIntro(delay); onboarding(); newsFilter()
+  const later = () => { statementWords(); stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
+  'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
   if (art) openArticle(art, false)
 }
@@ -468,12 +469,12 @@ function intro() {
   if (!el || document.documentElement.classList.contains('visited') || reduce) { el?.remove(); return 0 }
   try { sessionStorage.setItem('geoloa-intro', '1') } catch {}
   const tl = gsap.timeline()
-  tl.from('.intro .mark', { rotate: -120, scale: .4, opacity: 0, duration: .9, ease: 'power4.out' })
-    .from('.intro__word span', { yPercent: 110, duration: .7, ease: 'power4.out' }, .25)
-    .to('.intro .mark', { rotate: 60, duration: .6, ease: 'power3.inOut' }, 1)
-    .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power4.inOut' }, 1.25)
+  tl.from('.intro .mark', { rotate: -120, scale: .4, opacity: 0, duration: .7, ease: 'power4.out' })
+    .from('.intro__word span', { yPercent: 110, duration: .55, ease: 'power4.out' }, .15)
+    .to('.intro .mark', { rotate: 60, duration: .5, ease: 'power3.inOut' }, .65)
+    .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .7, ease: 'power4.inOut' }, .8)
     .add(() => el.remove())
-  return 1.35
+  return .85
 }
 
 // shell (hlavička, menu, modal, opona) a obsah
