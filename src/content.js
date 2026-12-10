@@ -1,0 +1,293 @@
+// Geoloa: obsah webu. Fiktivní firma pro portfolio, data o stavu vod ČR jsou reálná a citovaná.
+
+export const site = {
+  name: 'Geoloa',
+  tagline: 'Hydrogeologie a ochrana vod',
+  email: 'ahoj@geoloa.cz',
+  phone: '+420 515 900 120',
+  emergency: '+420 515 900 199',
+  address: ['Údolní 53', '602 00 Brno'],
+  lab: ['Laboratoř Geoloa', 'Technologická 12, Brno'],
+}
+
+export const nav = [
+  { href: '', label: 'Úvod' },
+  { href: 'o-nas/', label: 'O nás' },
+  { href: 'novinky/', label: 'Novinky' },
+  { href: 'kontakt/', label: 'Kontakt' },
+]
+
+export const heroFacts = [
+  { value: '1 240', label: 'vzorků vody ročně' },
+  { value: '86', label: 'monitorovacích vrtů' },
+  { value: '11', label: 'krajů s projekty' },
+  { value: '24 h', label: 'reakce na havárii' },
+]
+
+export const goals = [
+  { title: 'Čisté zdroje pitné vody', text: 'Hlídáme studny, prameny a vrty, ze kterých pijí obce i domácnosti.' },
+  { title: 'Méně dusičnanů a pesticidů', text: 'S farmáři hledáme hospodaření, které vodu v krajině chrání.' },
+  { title: 'Otevřená data pro obce', text: 'Výsledky měření dáváme starostům v přehledné mapě, ne v šuplíku.' },
+]
+
+// Reálná data se zdroji
+export const facts = [
+  {
+    value: '82,4 %',
+    label: 'vzorků podzemní vody překročilo limit alespoň jednoho ukazatele',
+    source: 'Modrá zpráva MZe a MŽP, data za rok 2020',
+    href: 'https://www.estav.cz/cz/10064.kvalita-podzemnich-vod-se-loni-zlepsila-limity-prekracuje-82-4-procenta-vzorku',
+  },
+  {
+    value: '493 z 525',
+    label: 'sledovaných profilů povrchových vod obsahovalo pesticidy',
+    source: 'Státní podniky Povodí, data za rok 2020',
+    href: 'https://www.estav.cz/cz/10064.kvalita-podzemnich-vod-se-loni-zlepsila-limity-prekracuje-82-4-procenta-vzorku',
+  },
+  {
+    value: '727',
+    label: 'objektů, ve kterých ČHMÚ sleduje kvalitu podzemních vod',
+    source: 'Ročenka ČHMÚ 2025',
+    href: 'https://info.chmi.cz/rocniShrnuti/Rocenka_2025.pdf',
+  },
+]
+
+export const services = [
+  {
+    id: 'pruzkum',
+    title: 'Hydrogeologický průzkum',
+    text: 'Zjistíme, kolik vody v území je, odkud přitéká a jak je zranitelná. Podklady pro studny, odběry i stavby.',
+    items: ['Průzkumné a monitorovací vrty', 'Čerpací zkoušky', 'Posudky k povolení odběru', 'Ochranná pásma zdrojů'],
+    img: 'stones',
+    tone: 'paper',
+    widget: { label: 'Vydatnost nového vrtu', value: '2,1', unit: 'l/s', p: 70 },
+  },
+  {
+    id: 'monitoring',
+    title: 'Monitoring kvality vod',
+    text: 'Vzorkujeme, měříme a vyhodnocujeme. Výsledky z laboratoře i online sond máte v jednom přehledu.',
+    items: ['Vzorkování podzemních a povrchových vod', 'Laboratorní rozbory', 'Online sondy s alarmem', 'Roční zprávy pro úřady'],
+    img: 'texture',
+    tone: 'mint',
+    widget: { label: 'Online sondy v provozu', value: '40', unit: 'ks', p: 84 },
+  },
+  {
+    id: 'sanace',
+    title: 'Sanace a ochrana zdrojů',
+    text: 'Když je voda znečištěná, navrhneme a řídíme nápravu. Od analýzy rizika po kontrolní monitoring.',
+    items: ['Analýza rizika', 'Návrh a dozor sanace', 'Havarijní plány', 'Ekologické audity areálů'],
+    img: 'moss',
+    tone: 'deep',
+    widget: { label: 'Pokles znečištění po sanaci', value: '−76', unit: '%', p: 76 },
+  },
+  {
+    id: 'data',
+    title: 'Data, mapy a modely',
+    text: 'Z naměřených hodnot stavíme modely proudění a mapy, kterým rozumí i zastupitelstvo.',
+    items: ['GIS a mapové portály', 'Modely proudění podzemní vody', 'Scénáře sucha', 'Otevřená data pro obce'],
+    img: 'aerial',
+    tone: 'blue',
+    widget: { label: 'Zmapované území', value: '1 820', unit: 'km²', p: 58 },
+  },
+]
+
+export const team = [
+  { id: 'jan', name: 'Jan Kalina', role: 'Zakladatel, hydrogeolog', bubble: 'Navrtal přes 300 vrtů. Nejhlubší měl 212 metrů.', lead: true },
+  { id: 'klara', name: 'Klára Veselá', role: 'Vedoucí laboratoře', bubble: 'Ručí za každý výsledek, který od nás odejde.', lead: true },
+  { id: 'tomas', name: 'Tomáš Dvořák', role: 'Projektový manažer', bubble: 'Drží termíny, rozpočty i dobrou náladu na stavbě.' },
+  { id: 'ondrej', name: 'Ondřej Malý', role: 'Terénní technik', bubble: 'Zná každou studnu na Vysočině jménem.' },
+  { id: 'eliska', name: 'Eliška Horká', role: 'Specialistka GIS', bubble: 'Z tabulek dělá mapy, kterým rozumí každý.' },
+  { id: 'matej', name: 'Matěj Novák', role: 'Datový analytik', bubble: 'Píše modely proudění a hlídá alarmy sond.' },
+  { id: 'tereza', name: 'Tereza Šimková', role: 'Dotace a granty', bubble: 'Ví, která výzva se na váš projekt hodí.' },
+  { id: 'veronika', name: 'Veronika Říhová', role: 'Komunikace a sbírka', bubble: 'Stará se o sbírku Pramen a o vztahy s obcemi.' },
+]
+
+export const partners = [
+  { title: 'Obce a mikroregiony', text: 'Zdroje pitné vody, ochranná pásma, mapy pro zastupitelstvo.', count: '48 obcí' },
+  { title: 'Vodárenské společnosti', text: 'Monitoring jímacích území a včasné varování před znečištěním.', count: '6 vodáren' },
+  { title: 'Zemědělské podniky', text: 'Hospodaření, které šetří vodu i půdu. Měření dusičnanů na polích.', count: '21 farem' },
+  { title: 'Univerzity a výzkum', text: 'Společné projekty, studentské praxe a otevřená data pro vědu.', count: '4 fakulty' },
+]
+
+export const cases = [
+  { title: 'Nový zdroj vody pro obec na Vysočině', meta: 'Průzkum, vrt, povolení', text: 'Po dvou suchých letech obec potřebovala nový zdroj. Za sedm měsíců měla vrt s vydatností 2,1 l/s a čistou vodou.', img: 'stream', short: 'Zdroj pro obec', kpi: { label: 'Vydatnost vrtu', value: '2,1', unit: 'l/s', segs: 4 } },
+  { title: 'Dusičnany v povodí Jihlavy', meta: 'Monitoring, data', text: 'Síť 14 vrtů ukázala, odkud dusík přitéká. Tři farmy podle toho změnily hnojení u potoka.', img: 'aerial', short: 'Dusičnany v povodí', kpi: { label: 'Monitorovací vrty', value: '14', unit: 'ks', segs: 3 } },
+  { title: 'Mokřad místo meliorace', meta: 'Revitalizace, měření', text: 'Rozebrali jsme starou drenáž a vznikl mokřad. Voda z pole teď odtéká pomaleji a čistší.', img: 'a-wetland', short: 'Mokřad', kpi: { label: 'Plocha mokřadu', value: '1,4', unit: 'ha', segs: 5 } },
+  { title: 'Havárie nafty u potoka', meta: 'Krizová reakce, sanace', text: 'Na místě jsme byli do čtyř hodin. Norné stěny a sanační vrt zastavily únik dřív, než dorazil k prameništi.', img: 'cta', short: 'Havárie nafty', kpi: { label: 'Na místě do', value: '4', unit: 'h', segs: 2 } },
+]
+
+export const grants = [
+  { program: 'OP Životní prostředí 2021–2027', project: 'Monitoring mělkých vrtů v povodí Jihlavy', amount: '4,8 mil. Kč', years: '2024–2026', state: 'Běží' },
+  { program: 'TA ČR, Prostředí pro život 2', project: 'Síť online sond pro včasné varování', amount: '7,2 mil. Kč', years: '2023–2026', state: 'Běží' },
+  { program: 'Národní program Životní prostředí', project: 'Revitalizace mokřadu u Telče', amount: '1,9 mil. Kč', years: '2025', state: 'Dokončeno' },
+  { program: 'Jihomoravský kraj, Fond Voda', project: 'Studánky a prameny pro školy', amount: '0,6 mil. Kč', years: '2024', state: 'Dokončeno' },
+]
+
+export const fund = {
+  name: 'Pramen',
+  raised: 1384600,
+  goal: 1500000,
+  donors: 2318,
+  since: 'březen 2023',
+  funded: [
+    { value: '12', label: 'obnovených studánek a pramenů' },
+    { value: '5', label: 'školních sad na rozbor vody' },
+    { value: '38', label: 'rozborů studní pro rodiny zdarma' },
+  ],
+  next: 'Další cíl: online sonda u pramene, ze kterého pije 900 lidí.',
+}
+
+export const faq = [
+  { q: 'Jak dlouho trvá hydrogeologický průzkum?', a: 'Běžný průzkum pro studnu nebo vsakování zvládneme za 3 až 6 týdnů. Větší území s vrty a čerpacími zkouškami trvá 2 až 4 měsíce. Termín vždy řekneme předem.' },
+  { q: 'Kolik stojí rozbor vody ze studny?', a: 'Základní rozbor pro pitnou vodu začíná na 2 400 Kč. Rozšířený rozbor s pesticidy a kovy připravíme na míru podle toho, co je v okolí studny.' },
+  { q: 'Pracujete i pro domácnosti?', a: 'Ano. Děláme rozbory studní, posudky pro nové vrty i vsakování dešťové vody. Rodinám s nízkým příjmem hradí rozbor sbírka Pramen.' },
+  { q: 'Pomůžete nám s dotací?', a: 'Ano. Najdeme vhodnou výzvu, připravíme odbornou část žádosti a po schválení projekt odborně vedeme až do závěrečné zprávy.' },
+  { q: 'Co dělat, když najdu znečištění ve vodě nebo u potoka?', a: 'Volejte naši havarijní linku nebo hasiče na 150. Nesahejte na látku a vyfoťte místo. Pak vyplňte hlášení v kontaktním formuláři, ozveme se do hodiny.' },
+  { q: 'Jsou vaše výsledky použitelné pro úřady?', a: 'Ano. Laboratoř pracuje podle akreditovaných postupů a posudky podepisuje hydrogeolog s odbornou způsobilostí.' },
+  { q: 'Jak funguje sbírka Pramen?', a: 'Sbírka běží bez konce. Každý příspěvek jde na konkrétní pramen, studánku nebo rozbor a výsledky zveřejňujeme v novinkách.' },
+]
+
+export const intents = [
+  { id: 'projekt', title: 'Nový projekt', text: 'Průzkum, monitoring nebo sanace', icon: 'drop' },
+  { id: 'schuzka', title: 'Obchodní schůzka', text: 'Online nebo u nás v Brně', icon: 'calendar' },
+  { id: 'vedeni', title: 'Kontakt na vedení', text: 'Partnerství a strategické věci', icon: 'person' },
+  { id: 'problem', title: 'Nahlásit problém', text: 'Znečištění vody nebo havárie', icon: 'alert' },
+  { id: 'prace', title: 'Práce u nás', text: 'Pozice, stáže a praxe', icon: 'briefcase' },
+  { id: 'sbirka', title: 'Podpořit sbírku', text: 'Příspěvek nebo firemní dar', icon: 'heart' },
+]
+
+export const jobs = [
+  { title: 'Hydrogeolog / hydrogeoložka', place: 'Brno, plný úvazek' },
+  { title: 'Terénní technik', place: 'Vysočina, plný úvazek' },
+  { title: 'Stáž v laboratoři', place: 'Brno, pro studenty' },
+]
+
+export const timeline = [
+  { year: '2016', text: 'Jan Kalina zakládá Geoloa jako dvoučlennou kancelář pro posudky studní.' },
+  { year: '2019', text: 'Otevíráme vlastní laboratoř a první monitorovací síť pro vodárnu.' },
+  { year: '2023', text: 'Spouštíme veřejnou sbírku Pramen a síť online sond v povodí Jihlavy.' },
+  { year: '2026', text: 'Pracujeme v 11 krajích a s 48 obcemi. Tým má 19 lidí.' },
+]
+
+export const values = [
+  { title: 'Měříme, než radíme', text: 'Doporučení stavíme na datech z terénu, ne na odhadu.' },
+  { title: 'Mluvíme srozumitelně', text: 'Výsledky vysvětlíme tak, aby podle nich mohl rozhodnout každý.' },
+  { title: 'Voda nemá hranice', text: 'Spojujeme obce, farmy a vodárny, protože sdílí jedno povodí.' },
+]
+
+export const articles = [
+  {
+    slug: 'pesticidy-v-podzemni-vode',
+    cat: 'Výzkum',
+    date: '2026-11-24',
+    title: 'Proč pesticidy v podzemní vodě nezmizí přes noc',
+    excerpt: 'Látky zakázané před lety nacházíme ve vrtech dodnes. Vysvětlujeme, proč to tak je a co s tím jde dělat.',
+    img: 'a-lab',
+    read: 6,
+    body: [
+      'Podle ČHMÚ patří pesticidy a dusíkaté látky mezi nejčastější znečištění podzemních vod v Česku. Často nejde o samotné účinné látky, ale o jejich metabolity, tedy produkty rozkladu.',
+      'Podzemní voda se obměňuje pomalu. V mělkých kolektorech jde o roky, v hlubších o desítky let. Co se do půdy dostalo dřív, k nám teprve přitéká.',
+      'V povodí Jihlavy proto měříme ve 14 vrtech čtyřikrát ročně. Z výsledků skládáme mapu, kde je zatížení největší, a s farmáři ladíme ochranné pásy u vodotečí.',
+      'Pro majitele studní platí jednoduché pravidlo: nechat si udělat rozbor aspoň jednou ročně a při změně chuti nebo barvy vody hned.',
+    ],
+  },
+  {
+    slug: 'mokrad-misto-meliorace',
+    cat: 'Projekty',
+    date: '2026-10-30',
+    title: 'Mokřad místo meliorace: první rok měření',
+    excerpt: 'Rozebrali jsme starou drenáž u Telče. Po roce víme, kolik vody krajina zadrží a jak se změnila její kvalita.',
+    img: 'a-wetland',
+    read: 5,
+    body: [
+      'Meliorace odváděly vodu z polí co nejrychleji. Dnes, v době sucha, by se nám ta voda hodila. U Telče jsme proto s obcí a vlastníkem pozemku drenáž přerušili a vznikl mokřad o ploše 1,4 hektaru.',
+      'Za první rok mokřad zachytil většinu jarních srážek a odtok z pole se zpomalil. Koncentrace dusičnanů na výtoku byla v průměru nižší než na přítoku.',
+      'Projekt podpořil Národní program Životní prostředí. Měření pokračuje další dva roky a data zveřejňujeme v mapě pro obec.',
+    ],
+  },
+  {
+    slug: 'sit-online-sond',
+    cat: 'Technologie',
+    date: '2026-09-18',
+    title: 'Spustili jsme síť 40 online sond',
+    excerpt: 'Sondy měří hladinu, teplotu a vodivost každých 15 minut. Když se něco změní, víme to dřív než vodárna.',
+    img: 'texture',
+    read: 4,
+    body: [
+      'Ruční vzorkování ukáže stav vody jednou za čas. Online sonda ho ukazuje pořád. Ve spolupráci s vodárnou jsme osadili 40 sond v jímacím území a jeho okolí.',
+      'Každá sonda posílá data do našeho systému. Při náhlém skoku vodivosti nebo poklesu hladiny přijde upozornění technikovi i vodárně.',
+      'Projekt financuje TA ČR z programu Prostředí pro život 2. Software chystáme zveřejnit jako otevřený, aby ho mohly používat i další obce.',
+    ],
+  },
+  {
+    slug: 'je-vase-studna-v-poradku',
+    cat: 'Rady',
+    date: '2026-08-27',
+    title: 'Jak poznat, že je vaše studna v pořádku',
+    excerpt: 'Čirá voda ještě neznamená čistou vodu. Pět kroků, které by měl znát každý majitel studny.',
+    img: 'stream',
+    read: 4,
+    body: [
+      'Nechte si udělat rozbor aspoň jednou za rok, ideálně na jaře. Základní rozbor odhalí bakterie, dusičnany, železo i tvrdost.',
+      'Hlídejte okolí studny. Žumpa, hnojiště nebo parkování aut by neměly být blíž než pár desítek metrů.',
+      'Po povodni nebo dlouhém suchu vodu nepijte, dokud ji nezkontrolujete. Změna chuti, zápachu nebo barvy je vždy důvod k rozboru.',
+      'Studnu udržujte zakrytou a s neporušeným zhlavím. Do studny nemá co padat listí ani zatékat voda z povrchu.',
+    ],
+  },
+  {
+    slug: 'pramen-dvanacta-studanka',
+    cat: 'Sbírka',
+    date: '2026-07-15',
+    title: 'Sbírka Pramen obnovila dvanáctou studánku',
+    excerpt: 'Studánka pod Javořicí znovu teče. Díky dárcům má nové zhlaví, odtok a tabulku s výsledky rozboru.',
+    img: 'a-pond',
+    read: 3,
+    body: [
+      'Studánka byla léta zanesená a voda v ní stála. Dobrovolníci z obce ji vyčistili, my jsme udělali rozbor a navrhli nové zhlaví s odtokem.',
+      'Výsledky rozboru visí přímo u studánky. Kvalitu budeme kontrolovat dvakrát ročně a zveřejníme ji vždy tady v novinkách.',
+      'Sbírka Pramen běží bez konce. Díky 2 318 dárcům jsme zatím obnovili dvanáct studánek a pramenů.',
+    ],
+  },
+  {
+    slug: 'sucho-a-melke-vrty',
+    cat: 'Výzkum',
+    date: '2026-06-09',
+    title: 'Sucho a mělké vrty: co ukázala letošní sezona',
+    excerpt: 'Hladiny mělkých podzemních vod se regionálně liší. Ukazujeme, kde jsou studny nejvíc ohrožené.',
+    img: 'a-lake',
+    read: 5,
+    body: [
+      'Podle ČHMÚ byla hladina mělkých podzemních vod v roce 2025 celkově mírně podnormální, se znatelnými rozdíly mezi regiony.',
+      'V našich vrtech na Vysočině jsme letos viděli rychlejší pokles po suchém jaru. Obce, které mají jediný mělký zdroj, by měly myslet na záložní řešení.',
+      'Pomáháme s hledáním nových zdrojů i se zadržováním vody v krajině, aby se zásoby stihly doplnit.',
+    ],
+  },
+  {
+    slug: 'fosfor-a-sinice',
+    cat: 'Výzkum',
+    date: '2026-05-21',
+    title: 'Fosfor a sinice: kde se bere a jak ho zadržet',
+    excerpt: 'Sinice v rybnících nejsou jen letní nepříjemnost. Jejich příčinou je hlavně fosfor z krajiny i z odpadních vod.',
+    img: 'a-reeds',
+    read: 5,
+    body: [
+      'Ministerstvo zdravotnictví uvádí, že se sinice v našich vodách vyskytují hlavně kvůli vysokým koncentracím fosforu.',
+      'Fosfor se do vody dostává z erodované půdy, z hnojení i z nedostatečně čištěných odpadních vod. Část se ukládá v sedimentech rybníků a uvolňuje se v teple.',
+      'Pomáhají ochranné pásy, záchytné mokřady a lepší čištění odpadních vod v malých obcích. Pro obce navrhujeme kombinaci, která se vejde do rozpočtu.',
+    ],
+  },
+  {
+    slug: 'nove-metody-laboratore',
+    cat: 'Firma',
+    date: '2026-04-02',
+    title: 'Laboratoř rozšiřuje rozbory o nové metody',
+    excerpt: 'Nově měříme i vybrané metabolity pesticidů. Výsledky dostanete do pěti pracovních dnů.',
+    img: 'a-filter',
+    read: 3,
+    body: [
+      'Rozšířili jsme laboratoř o další přístroj a metody pro stanovení vybraných metabolitů pesticidů ve vodě.',
+      'Pro obce a vodárny to znamená kratší čekání a méně předávání vzorků mezi laboratořemi. Výsledky jsou do pěti pracovních dnů.',
+      'Ceník rozborů vám pošleme na vyžádání přes kontaktní formulář.',
+    ],
+  },
+]
