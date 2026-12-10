@@ -117,10 +117,22 @@ export const cases = [
 ]
 
 export const grants = [
-  { program: 'OP Životní prostředí 2021–2027', project: 'Monitoring mělkých vrtů v povodí Jihlavy', amount: '4,8 mil. Kč', years: '2024–2026', state: 'Běží' },
-  { program: 'TA ČR, Prostředí pro život 2', project: 'Síť online sond pro včasné varování', amount: '7,2 mil. Kč', years: '2023–2026', state: 'Běží' },
-  { program: 'Národní program Životní prostředí', project: 'Revitalizace mokřadu u Telče', amount: '1,9 mil. Kč', years: '2025', state: 'Dokončeno' },
-  { program: 'Jihomoravský kraj, Fond Voda', project: 'Studánky a prameny pro školy', amount: '0,6 mil. Kč', years: '2024', state: 'Dokončeno' },
+  { program: 'OP Životní prostředí 2021–2027', project: 'Monitoring mělkých vrtů v povodí Jihlavy', amount: '4,8 mil. Kč', years: '2024–2026', state: 'Běží',
+    by: 'Ministerstvo životního prostředí a Státní fond životního prostředí ČR, spolufinancováno Evropskou unií',
+    text: 'Budujeme síť 14 monitorovacích vrtů v zemědělské krajině kolem Jihlavy. Měříme hladinu, dusičnany a pesticidy, abychom zjistili, odkud znečištění přitéká a které úpravy hospodaření pomáhají nejvíc.',
+    outputs: ['14 nových monitorovacích vrtů', 'Čtvrtletní rozbory a otevřená data', 'Doporučení pro 12 zemědělských podniků'], imgs: ['autumn', 'hills'] },
+  { program: 'TA ČR, Prostředí pro život 2', project: 'Síť online sond pro včasné varování', amount: '7,2 mil. Kč', years: '2023–2026', state: 'Běží',
+    by: 'Technologická agentura České republiky, program Prostředí pro život 2',
+    text: 'Vyvíjíme síť online sond, která každých 15 minut měří hladinu, teplotu a vodivost v jímacím území. Při náhlé změně pošle upozornění vodárně i našemu technikovi.',
+    outputs: ['40 sond v provozu', 'Systém upozornění pro vodárny', 'Software s otevřeným kódem pro obce'], imgs: ['waterfall', 'alpine'] },
+  { program: 'Národní program Životní prostředí', project: 'Revitalizace mokřadu u Telče', amount: '1,9 mil. Kč', years: '2025', state: 'Dokončeno',
+    by: 'Státní fond životního prostředí ČR, Národní program Životní prostředí',
+    text: 'S obcí a vlastníkem pozemku jsme přerušili starou meliorační drenáž a obnovili mokřad o ploše 1,4 hektaru. Voda z pole teď odtéká pomaleji a čistší.',
+    outputs: ['Mokřad o ploše 1,4 ha', 'Tři roky měření na přítoku a výtoku', 'Naučná tabule pro veřejnost'], imgs: ['lakewhite', 'meander'] },
+  { program: 'Jihomoravský kraj, Fond Voda', project: 'Studánky a prameny pro školy', amount: '0,6 mil. Kč', years: '2024', state: 'Dokončeno',
+    by: 'Jihomoravský kraj, dotační program na podporu vodního hospodářství',
+    text: 'Se základními školami jsme obnovili pět studánek a vybavili třídy sadami na rozbor vody. Děti teď kvalitu vody měří samy a výsledky zveřejňují.',
+    outputs: ['5 obnovených studánek', '5 školních sad na rozbor vody', 'Výukové listy pro učitele'], imgs: ['faroe', 'valley'] },
 ]
 
 export const fund = {
@@ -134,7 +146,7 @@ export const fund = {
     { value: '5', label: 'školních sad na rozbor vody' },
     { value: '38', label: 'rozborů studní pro rodiny zdarma' },
   ],
-  next: 'Další cíl: online sonda u pramene, ze kterého pije 900 lidí.',
+  next: 'Aktuálně vybíráme na projekt Online sonda u pramene na Zelené Hoře.',
 }
 
 export const faq = [
@@ -253,7 +265,7 @@ export const articles = [
     slug: 'mokrad-misto-meliorace',
     cat: 'Projekty',
     date: '2026-10-30',
-    title: 'Mokřad místo meliorace: první rok měření',
+    title: 'Mokřad místo meliorace po prvním roce měření',
     excerpt: 'Rozebrali jsme starou drenáž u Telče. Po roce víme, kolik vody krajina zadrží a jak se změnila její kvalita.',
     img: 'lakewhite',
     read: 5,
@@ -310,7 +322,7 @@ export const articles = [
     slug: 'sucho-a-melke-vrty',
     cat: 'Výzkum',
     date: '2026-06-09',
-    title: 'Sucho a mělké vrty: co ukázala letošní sezona',
+    title: 'Co letošní sucho ukázalo v mělkých vrtech',
     excerpt: 'Hladiny mělkých podzemních vod se regionálně liší. Ukazujeme, kde jsou studny nejvíc ohrožené.',
     img: 'autumn',
     read: 5,
@@ -325,7 +337,7 @@ export const articles = [
     slug: 'fosfor-a-sinice',
     cat: 'Výzkum',
     date: '2026-05-21',
-    title: 'Fosfor a sinice: kde se bere a jak ho zadržet',
+    title: 'Odkud se bere fosfor a jak ho zadržet před sinicemi',
     excerpt: 'Sinice v rybnících nejsou jen letní nepříjemnost. Jejich příčinou je hlavně fosfor z krajiny i z odpadních vod.',
     img: 'alpine',
     read: 5,

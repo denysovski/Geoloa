@@ -218,6 +218,16 @@ function closeArticle(push = true) {
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-modal-close]')) closeArticle() })
 
+/* ---------------- dotace: rozbalení detailu ---------------- */
+function grantsAcc() {
+  $$('[data-grant]').forEach((b) => b.addEventListener('click', () => {
+    const li = b.closest('.grant'), on = !li.classList.contains('is-open')
+    $$('.grant.is-open').forEach((x) => { if (x !== li) { x.classList.remove('is-open'); $('[data-grant]', x).setAttribute('aria-expanded', 'false') } })
+    li.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on))
+    if (on && lenis) setTimeout(() => { const r = li.getBoundingClientRect(); if (r.bottom > innerHeight) lenis.scrollTo(li, { offset: -100, duration: 1 }) }, 350)
+  }))
+}
+
 /* ---------------- přepínač oblastí v misi ---------------- */
 function tabs() {
   const root = $('[data-tabs]')
@@ -488,7 +498,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  reveals(); onboarding(); newsFilter(); crew(); tabs()
+  reveals(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
