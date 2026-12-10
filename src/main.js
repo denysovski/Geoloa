@@ -50,6 +50,7 @@ function pageClass() {
   const k = keyOf(location.pathname)
   document.body.classList.toggle('has-hero', k === '')
   document.body.classList.toggle('page-about', k === 'o-nas/')
+  document.body.classList.toggle('has-chero', k === 'kontakt/')
 }
 
 async function go(url, { push = true } = {}) {
@@ -471,6 +472,7 @@ function onboarding() {
     step = s
     panes.forEach((p) => p.classList.toggle('is-active', Number(p.dataset.pane) === s))
     root.style.setProperty('--s', s)
+    $$('.onb__steps li', root).forEach((li, k) => { li.classList.toggle('is-on', k < s); li.classList.toggle('is-now', k === s - 1) })
     back.hidden = s === 1
     $('.btn__label', next).textContent = s === 2 ? 'Odeslat zprávu' : 'Pokračovat'
     if (s === 2 && focus) setTimeout(() => $('#f-name', root).focus({ preventScroll: true }), 80)

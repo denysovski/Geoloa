@@ -645,14 +645,17 @@ export function modalShell() {
 /* ---------- KONTAKT ---------- */
 export function contact() {
   return `
-<section class="phero phero--contact container" aria-labelledby="ct-h">
-  <h1 class="phero__title" id="ct-h"><span class="line"><span>Napište nám,</span></span><span class="line"><span><em>ozveme se</em></span></span></h1>
-  <p class="phero__lead">${t('Formulář se nejdřív zeptá, s čím přicházíte. Podle toho vás spojíme se správným člověkem, většinou do jednoho pracovního dne.')}</p>
+<section class="chero" aria-labelledby="ct-h">
+  <div class="chero__media">${img('bluelake', { alt: 'Modré horské jezero mezi skalami a mraky', eager: true, sizes: '100vw' })}</div>
+  <div class="chero__in container">
+    <h1 class="chero__title" id="ct-h"><span class="line"><span>Pojďme to probrat</span></span></h1>
+    <p class="chero__lead">${t('Vyberte, s čím přicházíte. Spojíme vás se správným člověkem, většinou do jednoho pracovního dne.')}</p>
+  </div>
 </section>
 
 <section class="container contact" aria-label="Kontaktní formulář a údaje">
   <div class="onb" data-onb>
-    <div class="onb__progress" aria-hidden="true"><span></span></div>
+    <ol class="onb__steps" aria-hidden="true"><li class="is-on">Téma</li><li>Zpráva</li></ol>
     <form class="onb__form" novalidate>
       <fieldset class="onb__pane is-active" data-pane="1">
         <legend class="onb__q">S čím přicházíte?</legend>
@@ -662,6 +665,7 @@ export function contact() {
             <input type="radio" name="typ" value="${i.id}" required>
             <span class="intent__ico">${icon(i.icon)}</span>
             <span class="intent__t">${t(i.title)}</span>
+            <span class="intent__check" aria-hidden="true">${icon('check')}</span>
           </label>`).join('')}
         </div>
         <p class="err" data-err="typ" hidden>Vyberte prosím, s čím přicházíte.</p>
@@ -670,15 +674,15 @@ export function contact() {
         <legend class="onb__q" data-q2>Napište nám</legend>
         <div data-warn></div>
         <div class="fgrid">
-          <div class="field"><label for="f-name">Jméno</label><input id="f-name" name="jmeno" autocomplete="name" required><p class="err" hidden>Vyplňte prosím jméno.</p></div>
-          <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err" hidden>Zadejte e-mail ve tvaru jmeno@domena.cz.</p></div>
-          <div class="field field--full"><label for="f-msg" data-msg-label>Vaše zpráva</label><textarea id="f-msg" name="zprava" required></textarea><p class="err" hidden>Napište nám prosím pár slov.</p></div>
+          <div class="field field--float"><input id="f-name" name="jmeno" autocomplete="name" placeholder=" " required><label for="f-name">Jméno a příjmení</label><p class="err" hidden>Vyplňte prosím jméno.</p></div>
+          <div class="field field--float"><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="f-mail">E-mail</label><p class="err" hidden>Zadejte e-mail ve tvaru jmeno@domena.cz.</p></div>
+          <div class="field field--full field--area"><label for="f-msg" data-msg-label>Vaše zpráva</label><textarea id="f-msg" name="zprava" rows="5" required></textarea><p class="err" hidden>Napište nám prosím pár slov.</p></div>
         </div>
         <p class="note">${t('Údaje použijeme jen k odpovědi na vaši zprávu.')}</p>
       </fieldset>
       <div class="onb__actions">
         <button class="btn btn--text" type="button" data-back hidden><span class="btn__label">Změnit téma</span></button>
-        ${btn('Pokračovat', '', { tag: 'button', attrs: 'type="submit" data-next' })}
+        ${btn('Pokračovat', '', { tag: 'button', v: 'green', ic: 'arrow', attrs: 'type="submit" data-next' })}
       </div>
     </form>
     <div class="onb__done" hidden tabindex="-1">
