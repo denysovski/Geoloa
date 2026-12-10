@@ -210,6 +210,68 @@ export function faqList(list = faq) {
   </details>`).join('')}</div>`
 }
 
+/* ---------- tým v bublinách ---------- */
+const SOC = {
+  ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',
+  in: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6S16 11.3 16 13v3"/>',
+}
+const soc = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SOC[n]}</svg>`
+const SPOTS = [[13, 24, 150], [31, 74, 124], [7, 70, 108], [71, 20, 134], [88, 56, 118], [69, 79, 144], [35, 15, 98], [93, 16, 94]]
+export function crew() {
+  return `
+<div class="crew" data-crew>
+  <div class="crew__center">
+    <h2 class="h2" id="tym-h">Náš tým</h2>
+    <p>${t('Hydrogeologové, chemici, technici a datoví analytici. Najeďte na člověka a poznejte ho blíž.')}</p>
+    ${btn('Celý tým', L('o-nas/#tym'), { v: 'ghost' })}
+  </div>
+  ${team.map((p, i) => { const [x, y, s] = SPOTS[i]; return `
+  <div class="pb" style="--x:${x}%;--y:${y}%;--sz:${s}px;--i:${i}">
+    <button class="pb__face" type="button" aria-label="${esc(p.name)}, ${esc(p.role)}" aria-expanded="false" data-pb>
+      <img src="${B}img/team/${p.id}-head.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+    </button>
+    <div class="pb__pop" role="group" aria-label="${esc(p.name)}">
+      <span class="pb__name"><b>${t(p.name)}</b>${t(p.role)}</span>
+      <span class="pb__soc">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram: ${esc(p.name)} (ukázka)">${soc('ig')}</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn: ${esc(p.name)} (ukázka)">${soc('in')}</a>
+        <a href="mailto:${p.mail}" aria-label="E-mail: ${p.mail}">${icon('mail')}</a>
+        <button type="button" data-person="${p.id}" aria-label="Profil: ${esc(p.name)}">${icon('person')}</button>
+      </span>
+    </div>
+  </div>`}).join('')}
+</div>`
+}
+
+export function personPanel(id) {
+  const p = team.find((x) => x.id === id)
+  if (!p) return ''
+  return `
+<div class="pp__head">
+  <img src="${B}img/team/${p.id}-head.webp" width="320" height="320" alt="">
+  <div><h2 class="pp__name" id="pp-title">${t(p.name)}</h2><p class="pp__role">${t(p.role)}</p></div>
+</div>
+<p class="pp__bio">${t(p.bio)}</p>
+<h3 class="pp__h">Na čem pracuje</h3>
+<ul class="pp__focus" role="list">${p.focus.map((f) => `<li>${t(f)}</li>`).join('')}</ul>
+<div class="pp__links">
+  <a href="mailto:${p.mail}">${icon('mail')}<span>${p.mail}</span></a>
+  <a href="https://www.linkedin.com/" target="_blank" rel="noopener">${soc('in')}<span>LinkedIn (ukázka)</span></a>
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener">${soc('ig')}<span>Instagram (ukázka)</span></a>
+</div>`
+}
+
+export function personShell() {
+  return `
+<div class="pp" id="person" role="dialog" aria-modal="true" aria-labelledby="pp-title" hidden>
+  <div class="pp__scrim" data-pp-close></div>
+  <aside class="pp__card" tabindex="-1">
+    <button class="iconbtn pp__close" type="button" data-pp-close aria-label="Zavřít profil">${icon('close')}</button>
+    <div class="pp__content"></div>
+  </aside>
+</div>`
+}
+
 /* ---------- ÚVOD ---------- */
 const MEASURE = {'ph': `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="74" width="84" height="14" rx="7" fill="#E2EFE7"/><rect x="18" y="74" width="28" height="14" rx="7" fill="#9FD9B9"/><rect x="74" y="74" width="28" height="14" rx="7" fill="#7DB8DA"/><path d="M60 18c10 12 16 21 16 29a16 16 0 0 1-32 0c0-8 6-17 16-29z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><path d="M60 58v20" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="81" r="4" fill="#0E1D1A"/></svg>`, 'no3': `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#0E1D1A" stroke-width="2.5"><path d="M60 60L60 26M60 60L31 77M60 60L89 77"/></g><circle cx="60" cy="24" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="29" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="91" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="16" fill="#1E6A4C" stroke="#0E1D1A" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="17" font-weight="500" fill="#fff">N</text></svg>`, 'pest': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 92C26 52 52 28 94 26c0 42-24 68-64 68" fill="#9FD9B9" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 92C46 70 62 56 80 42" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M88 66c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="50" cy="58" r="3" fill="#0E1D1A"/><circle cx="62" cy="70" r="3" fill="#0E1D1A"/></svg>`, 'metal': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16l38 22v44L60 104 22 82V38z" fill="#E3EDF4" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 16v22M98 38L79 49M98 82L79 71M60 104V82M22 82l19-11M22 38l19 11" stroke="#0E1D1A" stroke-width="2.5"/><rect x="41" y="40" width="38" height="40" rx="8" fill="#18496B"/><text x="60" y="67" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="500" fill="#fff">Pb</text></svg>`, 'micro': `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#E2EFE7" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="32" fill="none" stroke="#0E1D1A" stroke-width="1.5" stroke-dasharray="3 5"/><ellipse cx="48" cy="50" rx="9" ry="5" transform="rotate(-25 48 50)" fill="#1E6A4C"/><ellipse cx="72" cy="66" rx="10" ry="5.5" transform="rotate(20 72 66)" fill="#1E6A4C"/><circle cx="66" cy="44" r="4" fill="#7DB8DA"/><circle cx="46" cy="72" r="5" fill="#7DB8DA"/><circle cx="80" cy="52" r="3" fill="#18496B"/></svg>`}
 
@@ -228,7 +290,7 @@ export function home() {
     <div class="hero__left">
       <p class="hero__claim">${t('Voda, které můžeme věřit.')}</p>
       <p class="hero__text">${t('Mapujeme, měříme a chráníme podzemní i povrchové vody v Česku. Od prvního vrtu po dlouhodobý monitoring.')}</p>
-      <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Co děláme', '#sluzby', { v: 'glass', ic: 'down', attrs: 'data-scrollto' })}</div>
+      <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Naše mise', '#mise', { v: 'glass', attrs: 'data-scrollto' })}</div>
     </div>
     <a class="proof" href="${L('o-nas/#tym')}">
       <span class="proof__media">${img('stream', { alt: '', sizes: '160px' })}</span>
@@ -251,7 +313,7 @@ export function home() {
 <section class="mission container" id="mise" aria-labelledby="mise-h">
   <div class="mission__top">
     <p class="mission__year">Od roku 2016</p>
-    <h2 class="statement" id="mise-h" data-words>${t('Každý litr vody má svůj příběh. My ho umíme přečíst a pomáháme, aby pokračoval čistý i pro další generace.')}</h2>
+    <h2 class="statement" id="mise-h">${t('Každý litr vody má svůj příběh. My ho umíme přečíst a pomáháme, aby pokračoval čistý i pro další generace.')}</h2>
   </div>
   <div class="mission__grid">
     <div class="mission__side">
@@ -317,8 +379,7 @@ export function home() {
 </section>
 
 <section class="container section" id="tym" aria-labelledby="tym-h">
-  ${head('Lidé, kteří vodu <em>znají</em>', 'Najeďte na člověka a uvidíte, čím do týmu přispívá.').replace('class="h2"', 'class="h2" id="tym-h"')}
-  ${teamGrid(team.slice(0, 6), { more: true })}
+  ${crew()}
 </section>
 
 <section class="container section" aria-labelledby="part-h">
@@ -344,7 +405,7 @@ export function home() {
 </section>
 
 <section class="container section measures" aria-labelledby="mer-h">
-  <h2 class="statement statement--center" id="mer-h" data-words>${t('Měříme to, na čem záleží: od pH a vodivosti přes dusičnany až po stopy pesticidů a kovů.')}</h2>
+  <h2 class="statement statement--center" id="mer-h">${t('Měříme to, na čem záleží: od pH a vodivosti přes dusičnany až po stopy pesticidů a kovů.')}</h2>
   <ul class="thumbs" role="list">
     ${[['ph', 'pH a vodivost'], ['no3', 'Dusičnany'], ['pest', 'Pesticidy'], ['metal', 'Kovy'], ['micro', 'Mikrobiologie']].map(([k, l]) => `<li><div class="thumbs__img">${MEASURE[k]}</div><span>${l}</span></li>`).join('')}
   </ul>

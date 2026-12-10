@@ -2,7 +2,7 @@ import './styles.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
-  setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, articles, icon, nb,
+  setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, articles, icon, nb, personShell, personPanel,
 } from './views.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -160,8 +160,9 @@ function trap(e, root) {
   else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus() }
 }
 document.addEventListener('keydown', (e) => {
-  const m = $('#menu'), md = $('#modal')
-  if (!md.hidden) { if (e.key === 'Escape') closeArticle(); else trap(e, md) }
+  const m = $('#menu'), md = $('#modal'), pp = $('#person')
+  if (!pp.hidden) { if (e.key === 'Escape') closePerson(); else trap(e, pp) }
+  else if (!md.hidden) { if (e.key === 'Escape') closeArticle(); else trap(e, md) }
   else if (!m.hidden) { if (e.key === 'Escape') closeMenu(); else trap(e, m) }
 })
 
@@ -201,6 +202,53 @@ function closeArticle(push = true) {
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-modal-close]')) closeArticle() })
 
+/* ---------------- tým v bublinách ---------------- */
+function crew() {
+  const root = $('[data-crew]')
+  if (!root) return
+  const bubbles = $$('.pb', root)
+  const close = (b) => { b.classList.remove('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'false') }
+  const open = (b) => { bubbles.forEach((x) => x !== b && close(x)); b.classList.add('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'true') }
+  bubbles.forEach((b) => {
+    let t = null
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); open(b) } })
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = setTimeout(() => close(b), 120) })
+    b.addEventListener('focusin', () => open(b))
+    b.addEventListener('focusout', (e) => { if (!b.contains(e.relatedTarget)) close(b) })
+    $('[data-pb]', b).addEventListener('click', (e) => (e.pointerType !== 'mouse' && b.classList.contains('is-open') ? close(b) : open(b)))
+  })
+  const outside = (e) => { if (!e.target.closest('.pb')) bubbles.forEach(close) }
+  document.addEventListener('click', outside)
+  cleanups.push(() => document.removeEventListener('click', outside))
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { root.classList.add('is-in'); io.disconnect() } }, { threshold: .2 })
+  io.observe(root)
+  cleanups.push(() => io.disconnect())
+}
+
+let personFrom = null
+function openPerson(id) {
+  const pp = $('#person')
+  personFrom = document.activeElement
+  $('.pp__content', pp).innerHTML = personPanel(id)
+  pp.hidden = false
+  document.body.classList.add('is-locked')
+  requestAnimationFrame(() => requestAnimationFrame(() => pp.classList.add('is-open')))
+  setTimeout(() => $('.pp__card', pp).focus({ preventScroll: true }), 60)
+}
+function closePerson() {
+  const pp = $('#person')
+  if (pp.hidden) return
+  pp.classList.remove('is-open')
+  document.body.classList.remove('is-locked')
+  setTimeout(() => { pp.hidden = true }, 320)
+  personFrom?.focus?.({ preventScroll: true })
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-person]')
+  if (b) { openPerson(b.dataset.person); return }
+  if (e.target.closest('[data-pp-close]')) closePerson()
+})
+
 /* ---------------- animace stránky ---------------- */
 function reveals() {
   const io = new IntersectionObserver((ents) => {
@@ -223,18 +271,6 @@ function heroIntro(delay = 0) {
   if (notch) tl.from(notch, { yPercent: 100, duration: .9, ease: 'power3.out' }, .5)
 }
 
-function statementWords() {
-  $$('[data-words]').forEach((el) => {
-    const words = el.textContent.split(/(\s+)/)
-    el.innerHTML = words.map((w) => (/\s+/.test(w) ? w : `<span class="w">${w}</span>`)).join('')
-    const ws = $$('.w', el)
-    if (reduce) return
-    ScrollTrigger.create({
-      trigger: el, start: 'top 85%', end: 'bottom 50%', scrub: true,
-      onUpdate: (s) => { const n = Math.round(s.progress * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n)) },
-    })
-  })
-}
 
 // 3D vrstvení: předchozí sekce odjede do pozadí, další přijede do popředí
 function stack() {
@@ -417,18 +453,26 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  reveals(); heroIntro(delay); onboarding(); newsFilter()
-  const later = () => { statementWords(); stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
+  reveals(); heroIntro(delay); onboarding(); newsFilter(); crew()
+  const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
   if (art) openArticle(art, false)
 }
+
+// ochrana obsahu: bez kopírování textu a přetahování obrázků (pole formuláře zůstávají použitelná)
+const editable = (el) => el?.closest?.('input, textarea, [contenteditable]')
+document.addEventListener('copy', (e) => { if (!editable(e.target)) e.preventDefault() })
+document.addEventListener('cut', (e) => { if (!editable(e.target)) e.preventDefault() })
+document.addEventListener('dragstart', (e) => { if (e.target.closest?.('img, a, svg')) e.preventDefault() })
+document.addEventListener('contextmenu', (e) => { if (e.target.closest?.('img')) e.preventDefault() })
 
 // shell (hlavička, menu, modal, opona) a obsah
 document.documentElement.classList.add('js')
 const shell = $('#shell')
 if (shell && !shell.children.length) shell.innerHTML = header()
 if (!$('#modal')) document.body.insertAdjacentHTML('beforeend', modalShell())
+if (!$('#person')) document.body.insertAdjacentHTML('beforeend', personShell())
 if (!$('.curtain')) document.body.insertAdjacentHTML('beforeend', `<div class="curtain" aria-hidden="true">${$('.nav__logo .mark').outerHTML}</div>`)
 const ft = $('#foot')
 if (ft && !ft.children.length) ft.innerHTML = footer()

@@ -92,14 +92,14 @@ export const services = [
 ]
 
 export const team = [
-  { id: 'jan', name: 'Jan Kalina', role: 'Zakladatel, hydrogeolog', bubble: 'Navrtal přes 300 vrtů. Nejhlubší měl 212 metrů.', lead: true },
-  { id: 'klara', name: 'Klára Veselá', role: 'Vedoucí laboratoře', bubble: 'Ručí za každý výsledek, který od nás odejde.', lead: true },
-  { id: 'tomas', name: 'Tomáš Dvořák', role: 'Projektový manažer', bubble: 'Drží termíny, rozpočty i dobrou náladu na stavbě.' },
-  { id: 'ondrej', name: 'Ondřej Malý', role: 'Terénní technik', bubble: 'Zná každou studnu na Vysočině jménem.' },
-  { id: 'eliska', name: 'Eliška Horká', role: 'Specialistka GIS', bubble: 'Z tabulek dělá mapy, kterým rozumí každý.' },
-  { id: 'matej', name: 'Matěj Novák', role: 'Datový analytik', bubble: 'Píše modely proudění a hlídá alarmy sond.' },
-  { id: 'tereza', name: 'Tereza Šimková', role: 'Dotace a granty', bubble: 'Ví, která výzva se na váš projekt hodí.' },
-  { id: 'veronika', name: 'Veronika Říhová', role: 'Komunikace a sbírka', bubble: 'Stará se o sbírku Pramen a o vztahy s obcemi.' },
+  { id: 'jan', name: 'Jan Kalina', role: 'Zakladatel, hydrogeolog', bubble: 'Navrtal přes 300 vrtů. Nejhlubší měl 212 metrů.', lead: true , bio: 'Hydrogeologii vystudoval na Masarykově univerzitě a dvacet let vrtá po celé republice. Geoloa založil, aby obce měly k vodě data, ne dohady.', focus: ['Hydrogeologické průzkumy', 'Posudky k odběru vody', 'Strategie a partnerství'], mail: 'jan.kalina@geoloa.cz' },
+  { id: 'klara', name: 'Klára Veselá', role: 'Vedoucí laboratoře', bubble: 'Ručí za každý výsledek, který od nás odejde.', lead: true , bio: 'Analytická chemička, která laboratoř Geoloa postavila od prvního přístroje. Hlídá metodiky, kalibrace i termíny.', focus: ['Rozbory pitné a podzemní vody', 'Pesticidy a jejich metabolity', 'Kontrola kvality'], mail: 'klara.vesela@geoloa.cz' },
+  { id: 'tomas', name: 'Tomáš Dvořák', role: 'Projektový manažer', bubble: 'Drží termíny, rozpočty i dobrou náladu na stavbě.' , bio: 'Vede projekty od první schůzky po předání zprávy. Pomáhá obcím s rozpočtem i harmonogramem.', focus: ['Řízení zakázek', 'Komunikace s obcemi', 'Rozpočty a termíny'], mail: 'tomas.dvorak@geoloa.cz' },
+  { id: 'ondrej', name: 'Ondřej Malý', role: 'Terénní technik', bubble: 'Zná každou studnu na Vysočině jménem.' , bio: 'V terénu je čtyři dny v týdnu. Odebírá vzorky, osazuje sondy a ví, kde se na Vysočině dá zaparkovat u každé studny.', focus: ['Vzorkování', 'Osazování online sond', 'Čerpací zkoušky'], mail: 'ondrej.maly@geoloa.cz' },
+  { id: 'eliska', name: 'Eliška Horká', role: 'Specialistka GIS', bubble: 'Z tabulek dělá mapy, kterým rozumí každý.' , bio: 'Kartografka a GIS specialistka. Z výsledků měření skládá mapy, kterým rozumí zastupitelstvo i hasiči.', focus: ['GIS a mapové portály', 'Ochranná pásma', 'Vizualizace dat'], mail: 'eliska.horka@geoloa.cz' },
+  { id: 'matej', name: 'Matěj Novák', role: 'Datový analytik', bubble: 'Píše modely proudění a hlídá alarmy sond.' , bio: 'Programuje modely proudění podzemní vody a systém, který hlídá alarmy online sond.', focus: ['Modely proudění', 'Datová infrastruktura', 'Scénáře sucha'], mail: 'matej.novak@geoloa.cz' },
+  { id: 'tereza', name: 'Tereza Šimková', role: 'Dotace a granty', bubble: 'Ví, která výzva se na váš projekt hodí.' , bio: 'Zná dotační výzvy zpaměti. Pomáhá obcím připravit žádosti a hlídá, aby projekt splnil všechny podmínky.', focus: ['OPŽP a NPŽP', 'TA ČR', 'Monitorovací zprávy'], mail: 'tereza.simkova@geoloa.cz' },
+  { id: 'veronika', name: 'Veronika Říhová', role: 'Komunikace a sbírka', bubble: 'Stará se o sbírku Pramen a o vztahy s obcemi.' , bio: 'Stará se o veřejnou sbírku Pramen, komunikaci s dárci a o to, aby se výsledky měření dostaly k lidem.', focus: ['Sbírka Pramen', 'Komunikace a média', 'Vzdělávání ve školách'], mail: 'veronika.rihova@geoloa.cz' },
 ]
 
 export const partners = [
