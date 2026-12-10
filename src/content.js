@@ -58,7 +58,7 @@ export const services = [
     title: 'Hydrogeologický průzkum',
     text: 'Zjistíme, kolik vody v území je, odkud přitéká a jak je zranitelná. Podklady pro studny, odběry i stavby.',
     items: ['Průzkumné a monitorovací vrty', 'Čerpací zkoušky', 'Posudky k povolení odběru', 'Ochranná pásma zdrojů'],
-    img: 'stones',
+    img: 'faroe',
     tone: 'paper',
     widget: { label: 'Vydatnost nového vrtu', value: '2,1', unit: 'l/s', p: 70 },
   },
@@ -76,7 +76,7 @@ export const services = [
     title: 'Sanace a ochrana zdrojů',
     text: 'Když je voda znečištěná, navrhneme a řídíme nápravu. Od analýzy rizika po kontrolní monitoring.',
     items: ['Analýza rizika', 'Návrh a dozor sanace', 'Havarijní plány', 'Ekologické audity areálů'],
-    img: 'moss',
+    img: 'valley',
     tone: 'deep',
     widget: { label: 'Pokles znečištění po sanaci', value: '−76', unit: '%', p: 76 },
   },
@@ -85,7 +85,7 @@ export const services = [
     title: 'Data, mapy a modely',
     text: 'Z naměřených hodnot stavíme modely proudění a mapy, kterým rozumí i zastupitelstvo.',
     items: ['GIS a mapové portály', 'Modely proudění podzemní vody', 'Scénáře sucha', 'Otevřená data pro obce'],
-    img: 'aerial',
+    img: 'meander',
     tone: 'blue',
     widget: { label: 'Zmapované území', value: '1 820', unit: 'km²', p: 58 },
   },
@@ -110,10 +110,10 @@ export const partners = [
 ]
 
 export const cases = [
-  { title: 'Nový zdroj vody pro obec na Vysočině', meta: 'Průzkum, vrt, povolení', text: 'Po dvou suchých letech obec potřebovala nový zdroj. Za sedm měsíců měla vrt s vydatností 2,1 l/s a čistou vodou.', img: 'stream', short: 'Zdroj pro obec', kpi: { label: 'Vydatnost vrtu', value: '2,1', unit: 'l/s', segs: 4 } },
+  { title: 'Nový zdroj vody pro obec na Vysočině', meta: 'Průzkum, vrt, povolení', text: 'Po dvou suchých letech obec potřebovala nový zdroj. Za sedm měsíců měla vrt s vydatností 2,1 l/s a čistou vodou.', img: 'alpine', short: 'Zdroj pro obec', kpi: { label: 'Vydatnost vrtu', value: '2,1', unit: 'l/s', segs: 4 } },
   { title: 'Dusičnany v povodí Jihlavy', meta: 'Monitoring, data', text: 'Síť 14 vrtů ukázala, odkud dusík přitéká. Tři farmy podle toho změnily hnojení u potoka.', img: 'autumn', short: 'Dusičnany v povodí', kpi: { label: 'Monitorovací vrty', value: '14', unit: 'ks', segs: 3 } },
-  { title: 'Mokřad místo meliorace', meta: 'Revitalizace, měření', text: 'Rozebrali jsme starou drenáž a vznikl mokřad. Voda z pole teď odtéká pomaleji a čistší.', img: 'a-wetland', short: 'Mokřad', kpi: { label: 'Plocha mokřadu', value: '1,4', unit: 'ha', segs: 5 } },
-  { title: 'Havárie nafty u potoka', meta: 'Krizová reakce, sanace', text: 'Na místě jsme byli do čtyř hodin. Norné stěny a sanační vrt zastavily únik dřív, než dorazil k prameništi.', img: 'cta', short: 'Havárie nafty', kpi: { label: 'Na místě do', value: '4', unit: 'h', segs: 2 } },
+  { title: 'Mokřad místo meliorace', meta: 'Revitalizace, měření', text: 'Rozebrali jsme starou drenáž a vznikl mokřad. Voda z pole teď odtéká pomaleji a čistší.', img: 'lakewhite', short: 'Mokřad', kpi: { label: 'Plocha mokřadu', value: '1,4', unit: 'ha', segs: 5 } },
+  { title: 'Havárie nafty u potoka', meta: 'Krizová reakce, sanace', text: 'Na místě jsme byli do čtyř hodin. Norné stěny a sanační vrt zastavily únik dřív, než dorazil k prameništi.', img: 'ridges', short: 'Havárie nafty', kpi: { label: 'Na místě do', value: '4', unit: 'h', segs: 2 } },
 ]
 
 export const grants = [
@@ -182,7 +182,7 @@ export const articles = [
     date: '2026-12-02',
     title: 'Pesticidy najdeme téměř v každém potoce',
     excerpt: 'V 493 z 525 sledovaných profilů povrchových vod se našly pesticidy nebo jejich metabolity. Co to číslo znamená a co s ním dělat.',
-    img: 'texture',
+    img: 'meander',
     read: 5,
     body: [
       'Státní podniky Povodí sledují pesticidy a jejich metabolity ve stovkách profilů na řekách a potocích. Podle Modré zprávy za rok 2020 je našly v 493 z 525 měřených profilů, tedy v 93,9 %.',
@@ -201,7 +201,7 @@ export const articles = [
     date: '2026-11-28',
     title: 'Proč čtyři z pěti vzorků podzemní vody překročí limit',
     excerpt: '82,4 % vzorků podzemní vody překročilo limit alespoň jednoho ukazatele. U mělkých vrtů je to ještě víc.',
-    img: 'a-lake',
+    img: 'alpine',
     read: 5,
     body: [
       'Podle Modré zprávy za rok 2020 překročilo limit alespoň jednoho ukazatele 82,4 % vzorků podzemní vody. U mělkých vrtů to bylo dokonce 95,5 % případů.',
@@ -221,7 +221,7 @@ export const articles = [
     date: '2026-11-20',
     title: 'Jak stát sleduje kvalitu podzemních vod',
     excerpt: 'ČHMÚ měří kvalitu podzemních vod v 727 objektech. Vysvětlujeme, jak síť funguje a kde ji doplňují obce a firmy.',
-    img: 'aerial',
+    img: 'ridges',
     read: 4,
     body: [
       'Český hydrometeorologický ústav podle své ročenky za rok 2025 sleduje kvalitu podzemních vod v 727 objektech monitorování. Jde o vrty a prameny po celé republice s ručním i automatickým programem.',
@@ -239,7 +239,7 @@ export const articles = [
     date: '2026-11-24',
     title: 'Proč pesticidy v podzemní vodě nezmizí přes noc',
     excerpt: 'Látky zakázané před lety nacházíme ve vrtech dodnes. Vysvětlujeme, proč to tak je a co s tím jde dělat.',
-    img: 'a-lab',
+    img: 'hills',
     read: 6,
     body: [
       'Podle ČHMÚ patří pesticidy a dusíkaté látky mezi nejčastější znečištění podzemních vod v Česku. Často nejde o samotné účinné látky, ale o jejich metabolity, tedy produkty rozkladu.',
@@ -255,7 +255,7 @@ export const articles = [
     date: '2026-10-30',
     title: 'Mokřad místo meliorace: první rok měření',
     excerpt: 'Rozebrali jsme starou drenáž u Telče. Po roce víme, kolik vody krajina zadrží a jak se změnila její kvalita.',
-    img: 'a-wetland',
+    img: 'lakewhite',
     read: 5,
     body: [
       'Meliorace odváděly vodu z polí co nejrychleji. Dnes, v době sucha, by se nám ta voda hodila. U Telče jsme proto s obcí a vlastníkem pozemku drenáž přerušili a vznikl mokřad o ploše 1,4 hektaru.',
@@ -269,7 +269,7 @@ export const articles = [
     date: '2026-09-18',
     title: 'Spustili jsme síť 40 online sond',
     excerpt: 'Sondy měří hladinu, teplotu a vodivost každých 15 minut. Když se něco změní, víme to dřív než vodárna.',
-    img: 'texture',
+    img: 'waterfall',
     read: 4,
     body: [
       'Ruční vzorkování ukáže stav vody jednou za čas. Online sonda ho ukazuje pořád. Ve spolupráci s vodárnou jsme osadili 40 sond v jímacím území a jeho okolí.',
@@ -283,7 +283,7 @@ export const articles = [
     date: '2026-08-27',
     title: 'Jak poznat, že je vaše studna v pořádku',
     excerpt: 'Čirá voda ještě neznamená čistou vodu. Pět kroků, které by měl znát každý majitel studny.',
-    img: 'stream',
+    img: 'faroe',
     read: 4,
     body: [
       'Nechte si udělat rozbor aspoň jednou za rok, ideálně na jaře. Základní rozbor odhalí bakterie, dusičnany, železo i tvrdost.',
@@ -298,7 +298,7 @@ export const articles = [
     date: '2026-07-15',
     title: 'Sbírka Pramen obnovila dvanáctou studánku',
     excerpt: 'Studánka pod Javořicí znovu teče. Díky dárcům má nové zhlaví, odtok a tabulku s výsledky rozboru.',
-    img: 'a-pond',
+    img: 'valley',
     read: 3,
     body: [
       'Studánka byla léta zanesená a voda v ní stála. Dobrovolníci z obce ji vyčistili, my jsme udělali rozbor a navrhli nové zhlaví s odtokem.',
@@ -312,7 +312,7 @@ export const articles = [
     date: '2026-06-09',
     title: 'Sucho a mělké vrty: co ukázala letošní sezona',
     excerpt: 'Hladiny mělkých podzemních vod se regionálně liší. Ukazujeme, kde jsou studny nejvíc ohrožené.',
-    img: 'a-lake',
+    img: 'autumn',
     read: 5,
     body: [
       'Podle ČHMÚ byla hladina mělkých podzemních vod v roce 2025 celkově mírně podnormální, se znatelnými rozdíly mezi regiony.',
@@ -327,7 +327,7 @@ export const articles = [
     date: '2026-05-21',
     title: 'Fosfor a sinice: kde se bere a jak ho zadržet',
     excerpt: 'Sinice v rybnících nejsou jen letní nepříjemnost. Jejich příčinou je hlavně fosfor z krajiny i z odpadních vod.',
-    img: 'a-reeds',
+    img: 'alpine',
     read: 5,
     body: [
       'Ministerstvo zdravotnictví uvádí, že se sinice v našich vodách vyskytují hlavně kvůli vysokým koncentracím fosforu.',
@@ -342,7 +342,7 @@ export const articles = [
     date: '2026-04-02',
     title: 'Laboratoř rozšiřuje rozbory o nové metody',
     excerpt: 'Nově měříme i vybrané metabolity pesticidů. Výsledky dostanete do pěti pracovních dnů.',
-    img: 'a-filter',
+    img: 'sunrays',
     read: 3,
     body: [
       'Rozšířili jsme laboratoř o další přístroj a metody pro stanovení vybraných metabolitů pesticidů ve vodě.',

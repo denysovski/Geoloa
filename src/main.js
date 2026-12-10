@@ -1,6 +1,7 @@
 import './styles.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 import {
   setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, articles, icon, nb, personShell, personPanel,
 } from './views.js'
@@ -12,6 +13,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const app = $('#app')
+
+// Lenis: plynulý scroll na celém webu
+const lenis = reduce ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true })
+if (lenis) {
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((time) => lenis.raf(time * 1000))
+  gsap.ticker.lagSmoothing(0)
+}
+const scrollLock = (on) => { document.body.classList.toggle('is-locked', on); if (lenis) on ? lenis.stop() : lenis.start() }
 let cleanups = []
 
 /* ---------------- router ---------------- */
@@ -51,14 +61,14 @@ async function go(url, { push = true } = {}) {
     return
   }
   if (samePage && !u.searchParams.has('clanek') && push && u.search === location.search) {
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return
+    lenis ? lenis.scrollTo(0, { duration: 1.2 }) : window.scrollTo(0, 0); return
   }
   closeMenu(true)
   const curtain = $('.curtain')
   if (!reduce) await gsap.fromTo(curtain, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .55, ease: 'power3.inOut' })
   if (push) history.pushState({}, '', u)
   render()
-  window.scrollTo(0, 0)
+  lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0)
   if (u.hash) requestAnimationFrame(() => scrollToHash(u.hash, true))
   if (!reduce) {
     gsap.fromTo(curtain.querySelector('.mark'), { rotate: 0 }, { rotate: 60, duration: .6, ease: 'power3.out' })
@@ -71,7 +81,8 @@ async function go(url, { push = true } = {}) {
 function scrollToHash(hash, instant = false) {
   const el = document.getElementById(decodeURIComponent(hash.slice(1)))
   if (!el) return
-  el.scrollIntoView({ behavior: reduce || instant ? 'auto' : 'smooth', block: 'start' })
+  if (lenis) lenis.scrollTo(el, { offset: -90, immediate: instant, duration: 1.2 })
+  else el.scrollIntoView({ behavior: 'auto', block: 'start' })
 }
 
 function render() {
@@ -137,7 +148,7 @@ function openMenu() {
   $$('.menu__link', m).forEach((l, i) => l.style.setProperty('--i', i))
   requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('is-open')))
   btn.setAttribute('aria-expanded', 'true')
-  document.body.classList.add('is-locked')
+  scrollLock(true)
   setTimeout(() => $('.menu__panel [data-menu-close]', m).focus(), 60)
 }
 function closeMenu(instant = false) {
@@ -145,7 +156,7 @@ function closeMenu(instant = false) {
   if (!m || m.hidden) return
   m.classList.remove('is-open')
   $('[data-menu-open]').setAttribute('aria-expanded', 'false')
-  document.body.classList.remove('is-locked')
+  scrollLock(false)
   const done = () => { m.hidden = true }
   instant ? done() : setTimeout(done, 650)
   if (!instant) lastFocus?.focus?.()
@@ -186,7 +197,7 @@ function openArticle(slug, push = true) {
   }
   if (md.hidden) {
     md.hidden = false
-    document.body.classList.add('is-locked')
+    scrollLock(true)
     requestAnimationFrame(() => requestAnimationFrame(() => md.classList.add('is-open')))
   }
   document.title = `${a.title} · Geoloa`
@@ -196,7 +207,7 @@ function closeArticle(push = true) {
   const md = $('#modal')
   if (md.hidden) return
   md.classList.remove('is-open')
-  document.body.classList.remove('is-locked')
+  scrollLock(false)
   setTimeout(() => { md.hidden = true }, 500)
   if (push) {
     const u = new URL(location.href); u.searchParams.delete('clanek')
@@ -207,13 +218,35 @@ function closeArticle(push = true) {
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-modal-close]')) closeArticle() })
 
+/* ---------------- přepínač oblastí v misi ---------------- */
+function tabs() {
+  const root = $('[data-tabs]')
+  if (!root) return
+  const list = $('.tabs', root), btns = $$('.tab', root), panels = $$('.tabpanel', root), ink = $('.tabs__ink', root)
+  const place = (b) => { ink.style.width = b.offsetWidth + 'px'; ink.style.transform = `translateX(${b.offsetLeft}px)` }
+  const select = (i, focus = false) => {
+    btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1 })
+    panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-on', k === i) })
+    place(btns[i]); if (focus) btns[i].focus()
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => select(i)))
+  list.addEventListener('keydown', (e) => {
+    const i = btns.findIndex((b) => b.getAttribute('aria-selected') === 'true')
+    if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % btns.length, true) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + btns.length) % btns.length, true) }
+  })
+  requestAnimationFrame(() => place(btns[0]))
+  const ro = new ResizeObserver(() => place(btns.find((b) => b.getAttribute('aria-selected') === 'true')))
+  ro.observe(list); cleanups.push(() => ro.disconnect())
+}
+
 /* ---------------- tým v bublinách ---------------- */
 function crew() {
   const root = $('[data-crew]')
   if (!root) return
   const bubbles = $$('.pb', root)
-  const close = (b) => { b.classList.remove('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'false') }
-  const open = (b) => { bubbles.forEach((x) => x !== b && close(x)); b.classList.add('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'true') }
+  const close = (b) => { b.classList.remove('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'false'); $$('.pb__s', b).forEach((s) => (s.tabIndex = -1)) }
+  const open = (b) => { bubbles.forEach((x) => x !== b && close(x)); b.classList.add('is-open'); $('[data-pb]', b).setAttribute('aria-expanded', 'true'); $$('.pb__s', b).forEach((s) => (s.tabIndex = 0)) }
   bubbles.forEach((b) => {
     b.addEventListener('focusout', (e) => { if (e.relatedTarget && !b.contains(e.relatedTarget)) close(b) })
     $('[data-pb]', b).addEventListener('click', () => (b.classList.contains('is-open') ? close(b) : open(b)))
@@ -232,7 +265,7 @@ function openPerson(id) {
   personFrom = document.activeElement
   $('.pp__content', pp).innerHTML = personPanel(id)
   pp.hidden = false
-  document.body.classList.add('is-locked')
+  scrollLock(true)
   requestAnimationFrame(() => requestAnimationFrame(() => pp.classList.add('is-open')))
   setTimeout(() => $('.pp__card', pp).focus({ preventScroll: true }), 60)
 }
@@ -240,7 +273,7 @@ function closePerson() {
   const pp = $('#person')
   if (pp.hidden) return
   pp.classList.remove('is-open')
-  document.body.classList.remove('is-locked')
+  scrollLock(false)
   setTimeout(() => { pp.hidden = true }, 320)
   personFrom?.focus?.({ preventScroll: true })
 }
@@ -251,11 +284,26 @@ document.addEventListener('click', (e) => {
 })
 
 /* ---------------- animace stránky ---------------- */
+const REVEAL = '.sec-head > *, .mission__top > *, .mission__side > *, .mfig, .widget, .pcard, .acard, .grant, .thumbs li, .faq__item, .faqsec__head > *, .fund__card, .cta__body > *, .vrow, .step, .tline li, .story__text > *, .job, .row, .feature, .ccard, .onb, .slider, .crew__center > *, .measures .statement, .center, .jobs__head > *, .cside__fig, .stack__card, .foot__top > *'
 function reveals() {
+  let batch = [], raf = 0
+  const flush = () => {
+    raf = 0
+    batch.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+    batch.forEach((el, i) => { el.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`); el.classList.add('is-in') })
+    batch = []
+  }
   const io = new IntersectionObserver((ents) => {
-    ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target) } })
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-  $$('[data-clip], .meter__bar, .bars').forEach((el) => io.observe(el))
+    ents.forEach((en) => {
+      if (!en.isIntersecting) return
+      const el = en.target
+      io.unobserve(el)
+      if (el.matches('.stats, .widget__value')) { el.classList.add('is-counted'); return }
+      if (el.matches('[data-clip], .meter__bar, .bars, .mini')) { el.classList.add('is-in'); return }
+      batch.push(el); if (!raf) raf = requestAnimationFrame(flush)
+    })
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 })
+  $$(`${REVEAL}, [data-clip], .meter__bar, .bars, .mini, .stats, .widget__value`).forEach((el) => io.observe(el))
   cleanups.push(() => io.disconnect())
 }
 
@@ -271,7 +319,7 @@ function stack() {
     const card = $('.stack__card', it)
     gsap.to(card, {
       scale: .9, rotateX: 8, yPercent: -3, '--dim': .32, ease: 'none',
-      scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
+      scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: 0.8 },
     })
   })
 }
@@ -319,8 +367,6 @@ function slider() {
   const pause = () => { if (root.classList.contains('is-paused')) return; root.classList.add('is-paused'); clearTimeout(timer); left -= Date.now() - started }
   const resume = () => { root.classList.remove('is-paused'); run() }
   tabs.forEach((t, k) => t.addEventListener('click', () => show(k)))
-  root.addEventListener('pointerenter', pause); root.addEventListener('pointerleave', resume)
-  root.addEventListener('focusin', pause); root.addEventListener('focusout', resume)
   const io = new IntersectionObserver(([e]) => (e.isIntersecting ? resume() : pause()))
   io.observe(root)
   cleanups.push(() => { clearTimeout(timer); io.disconnect() })
@@ -442,7 +488,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  reveals(); onboarding(); newsFilter(); crew()
+  reveals(); onboarding(); newsFilter(); crew(); tabs()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')

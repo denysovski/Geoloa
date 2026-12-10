@@ -16,11 +16,8 @@ const t = (s) => nb(esc(s))
 
 /* ---------- obrázky ---------- */
 const IMG = {
-  hero: [2600, 1733, 1920], sunrays: [2400, 1594, 1920], autumn: [2400, 1797, 1920], hills: [2400, 1500, 1920], waterfall: [2400, 1600, 1920], lakewhite: [2400, 1349, 1920], about: [2400, 1600, 1920], cta: [2400, 3000, 1920], contact: [2000, 1600, 1920],
-  mission: [1800, 1201], texture: [1800, 1350], fund: [1800, 2400], stones: [1600, 2400], moss: [1600, 1067],
-  dew: [1600, 1067], aerial: [1600, 900], stream: [1600, 1067], grants: [1600, 1067],
-  'a-cov': [1600, 900], 'a-filter': [1600, 1067], 'a-lab': [1600, 1004], 'a-lake': [1600, 1067], 'a-plastic': [1600, 1200],
-  'a-pond': [1600, 1067], 'a-reeds': [1600, 2400], 'a-wetland': [1600, 1069],
+  sunrays: [2400, 1594, 1920], autumn: [2400, 1797, 1920], hills: [2400, 1500, 1920], waterfall: [2400, 1600, 1920], lakewhite: [2400, 1349, 1920],
+  ridges: [2400, 1429, 1920], faroe: [2400, 1600, 1920], alpine: [2400, 1799, 1920], valley: [2400, 1600, 1920], meander: [2400, 4262, 1920],
 }
 export const src = (k, w = 1280) => `${B}img/${k}-${w}.webp`
 export function img(k, { alt = '', sizes = '100vw', cls = '', eager = false } = {}) {
@@ -84,7 +81,7 @@ export function header() {
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu__scrim" data-menu-close></div>
-  <aside class="menu__panel">
+  <aside class="menu__panel" data-lenis-prevent>
     <div class="menu__top">
       <a class="menu__logo" href="${L('')}">${mark('mark')}<span>Geoloa</span></a>
       <button class="iconbtn" type="button" data-menu-close aria-label="Zavřít menu">${icon('close')}</button>
@@ -96,7 +93,7 @@ export function header() {
       <a href="${L('#sluzby')}">Služby</a><a href="${L('#tym')}">Tým</a><a href="${L('#sbirka')}">Sbírka Pramen</a><a href="${L('#faq')}">Časté dotazy</a>
     </div>
     <div class="menu__card">
-      ${img('dew', { alt: '', sizes: '400px', cls: 'menu__img' })}
+      ${img('ridges', { alt: '', sizes: '400px', cls: 'menu__img' })}
       <div class="menu__card-body">
         <p>Havarijní linka, nonstop</p>
         <a href="tel:${site.emergency.replace(/\s/g, '')}">${site.emergency}</a>
@@ -175,7 +172,7 @@ export function ctaBlock() {
   return `
 <section class="cta container" aria-labelledby="cta-h">
   <div class="cta__card">
-    <div class="cta__media">${img('sunrays', { alt: '', sizes: '100vw' })}</div>
+    <div class="cta__media">${img('ridges', { alt: '', sizes: '100vw' })}</div>
     <div class="cta__body">
       <h2 class="h2" id="cta-h">S čím vám <em>pomůžeme?</em></h2>
       <p class="lead">${t('Vyberte, co potřebujete. Formulář se zeptá jen na to podstatné a ozveme se do jednoho pracovního dne.')}</p>
@@ -216,29 +213,31 @@ const SOC = {
   in: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6S16 11.3 16 13v3"/>',
 }
 const soc = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SOC[n]}</svg>`
-const SPOTS = [[13, 24, 150], [31, 74, 124], [7, 70, 108], [71, 20, 134], [88, 56, 118], [69, 79, 144], [35, 15, 98], [93, 16, 94]]
+const SPOTS = [[12, 20, 148], [33, 80, 122], [8, 68, 108], [70, 15, 132], [90, 52, 116], [68, 80, 140], [36, 14, 96], [92, 15, 92]]
+const SOCPOS = [[-145, 44], [-40, 54], [200, 36], [20, 46]]
 export function crew() {
+  const order = [5, 1, 7, 3, 0, 6, 2, 4]
   return `
 <div class="crew" data-crew>
   <div class="crew__center">
     <h2 class="h2" id="tym-h">Náš tým</h2>
     <p>${t('Hydrogeologové, chemici, technici a datoví analytici. Klikněte na člověka a poznejte ho blíž.')}</p>
-    ${btn('Celý tým', L('o-nas/#tym'), { v: 'ghost' })}
+    ${btn('Více o týmu', L('o-nas/#tym'), { v: 'green' })}
   </div>
   ${team.map((p, i) => { const [x, y, s] = SPOTS[i]; return `
-  <div class="pb" style="--x:${x}%;--y:${y}%;--sz:${s}px;--i:${i}">
-    <button class="pb__face" type="button" aria-label="${esc(p.name)}, ${esc(p.role)}" aria-expanded="false" data-pb>
+  <div class="pb" style="--x:${x}%;--y:${y}%;--sz:${s}px;--o:${order[i]}">
+    <button class="pb__face" type="button" aria-label="${esc(p.name)}, ${esc(p.role)}. Zobrazit kontakty" aria-expanded="false" data-pb>
       <img src="${B}img/team/${p.id}-head.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
     </button>
-    <div class="pb__pop" role="group" aria-label="${esc(p.name)}">
-      <span class="pb__name"><b>${t(p.name)}</b>${t(p.role)}</span>
-      <span class="pb__soc">
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram: ${esc(p.name)} (ukázka)">${soc('ig')}</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn: ${esc(p.name)} (ukázka)">${soc('in')}</a>
-        <a href="mailto:${p.mail}" aria-label="E-mail: ${p.mail}">${icon('mail')}</a>
-        <button type="button" data-person="${p.id}" aria-label="Profil: ${esc(p.name)}">${icon('person')}</button>
-      </span>
-    </div>
+    <span class="pb__name" aria-hidden="true"><b>${t(p.name)}</b>${t(p.role)}</span>
+    <span class="pb__soc" role="group" aria-label="Kontakty: ${esc(p.name)}">
+      ${[
+        `<a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram: ${esc(p.name)} (ukázka)" tabindex="-1">${soc('ig')}</a>`,
+        `<a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn: ${esc(p.name)} (ukázka)" tabindex="-1">${soc('in')}</a>`,
+        `<a href="mailto:${p.mail}" aria-label="E-mail: ${p.mail}" tabindex="-1">${icon('mail')}</a>`,
+        `<button type="button" data-person="${p.id}" aria-label="Profil: ${esc(p.name)}" tabindex="-1">${icon('person')}</button>`,
+      ].map((h, k) => h.replace(/^<(a|button) /, `<$1 class="pb__s" style="--a:${SOCPOS[k][0]}deg;--s:${SOCPOS[k][1]}px;--k:${k}" `)).join('')}
+    </span>
   </div>`}).join('')}
 </div>`
 }
@@ -265,7 +264,7 @@ export function personShell() {
   return `
 <div class="pp" id="person" role="dialog" aria-modal="true" aria-labelledby="pp-title" hidden>
   <div class="pp__scrim" data-pp-close></div>
-  <aside class="pp__card" tabindex="-1">
+  <aside class="pp__card" tabindex="-1" data-lenis-prevent>
     <button class="iconbtn pp__close" type="button" data-pp-close aria-label="Zavřít profil">${icon('close')}</button>
     <div class="pp__content"></div>
   </aside>
@@ -273,17 +272,28 @@ export function personShell() {
 }
 
 /* ---------- ÚVOD ---------- */
+const MISSION = [
+  { id: 'podzemni', tab: 'Podzemní vody', title: 'Chráníme vodu, kterou pijeme ze studní a vrtů.', cards: [['Čisté zdroje pitné vody', 'Hlídáme studny, prameny a vrty, ze kterých pijí obce i domácnosti.'], ['Monitoring vrtů a pramenů', 'Měříme hladinu i kvalitu, ručně i online sondami.'], ['Ochranná pásma', 'Navrhujeme pásma, která zdroj ochrání před znečištěním.']] },
+  { id: 'povrchove', tab: 'Povrchové vody', title: 'Hlídáme řeky, potoky a rybníky.', cards: [['Méně dusičnanů a pesticidů', 'S farmáři hledáme hospodaření, které vodu v krajině chrání.'], ['Fosfor a sinice', 'Zjistíme, odkud živiny přitékají, a navrhneme, jak je zadržet.'], ['Havarijní služba', 'Při úniku znečištění jsme na místě do čtyř hodin.']] },
+  { id: 'krajina', tab: 'Krajina a půda', title: 'Vracíme vodu do krajiny, aby ji udržela.', cards: [['Mokřady a tůně', 'Obnovujeme místa, která vodu zadrží a přirozeně vyčistí.'], ['Voda na polích', 'Meze, průlehy a pásy zpomalí odtok i erozi.'], ['Otevřená data pro obce', 'Výsledky měření dáváme starostům v přehledné mapě.']] },
+]
+const info = (text, pos) => `<span class="info info--${pos}"><button class="info__btn" type="button" aria-label="Zajímavost">${icon('plus')}</button><span class="info__bubble" role="tooltip">${t(text)}</span></span>`
+
 const MEASURE = {'ph': `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="74" width="84" height="14" rx="7" fill="#E2EFE7"/><rect x="18" y="74" width="28" height="14" rx="7" fill="#9FD9B9"/><rect x="74" y="74" width="28" height="14" rx="7" fill="#7DB8DA"/><path d="M60 18c10 12 16 21 16 29a16 16 0 0 1-32 0c0-8 6-17 16-29z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><path d="M60 58v20" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="81" r="4" fill="#0E1D1A"/></svg>`, 'no3': `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#0E1D1A" stroke-width="2.5"><path d="M60 60L60 26M60 60L31 77M60 60L89 77"/></g><circle cx="60" cy="24" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="29" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="91" cy="79" r="13" fill="#7DB8DA" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="16" fill="#1E6A4C" stroke="#0E1D1A" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="17" font-weight="500" fill="#fff">N</text></svg>`, 'pest': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 92C26 52 52 28 94 26c0 42-24 68-64 68" fill="#9FD9B9" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 92C46 70 62 56 80 42" stroke="#0E1D1A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M88 66c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#D7E8F2" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="50" cy="58" r="3" fill="#0E1D1A"/><circle cx="62" cy="70" r="3" fill="#0E1D1A"/></svg>`, 'metal': `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16l38 22v44L60 104 22 82V38z" fill="#E3EDF4" stroke="#0E1D1A" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 16v22M98 38L79 49M98 82L79 71M60 104V82M22 82l19-11M22 38l19 11" stroke="#0E1D1A" stroke-width="2.5"/><rect x="41" y="40" width="38" height="40" rx="8" fill="#18496B"/><text x="60" y="67" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="500" fill="#fff">Pb</text></svg>`, 'micro': `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#E2EFE7" stroke="#0E1D1A" stroke-width="2.5"/><circle cx="60" cy="60" r="32" fill="none" stroke="#0E1D1A" stroke-width="1.5" stroke-dasharray="3 5"/><ellipse cx="48" cy="50" rx="9" ry="5" transform="rotate(-25 48 50)" fill="#1E6A4C"/><ellipse cx="72" cy="66" rx="10" ry="5.5" transform="rotate(20 72 66)" fill="#1E6A4C"/><circle cx="66" cy="44" r="4" fill="#7DB8DA"/><circle cx="46" cy="72" r="5" fill="#7DB8DA"/><circle cx="80" cy="52" r="3" fill="#18496B"/></svg>`}
 
 const avatars = (ids) => `<span class="avatars">${ids.map((id) => `<img src="${B}img/team/${id}-av.webp" width="48" height="48" alt="" loading="lazy">`).join('')}</span>`
 const wbtn = (slug) => `<a class="widget__btn" href="${L('novinky/?clanek=' + slug)}" data-article="${slug}" aria-label="Číst článek">${icon('arrow')}</a>`
+// počítadlo: každá číslice je válec, který plynule vyjede na svou hodnotu, šířka se nemění
+export const odo = (val) => `<span class="sr">${esc(val)}</span><span class="odo" aria-hidden="true">${[...String(val)].map((ch, i) => /\d/.test(ch)
+  ? `<span class="odo__d" style="--n:${ch};--i:${i}"><span class="odo__reel">${'0123456789'.split('').map((d) => `<span>${d}</span>`).join('')}</span></span>`
+  : `<span class="odo__c">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('')}</span>`
 const num = (v, unit = '') => `${v}${unit ? `<span class="unit">${unit}</span>` : ''}`
 
 export function home() {
   const pct = Math.round((fund.raised / fund.goal) * 100)
   return `
 <section class="hero" aria-labelledby="hero-h">
-  <div class="hero__media">${img('hero', { alt: 'Mlha nad zalesněnými břehy klidného jezera', eager: true, cls: 'hero__img' })}</div>
+  <div class="hero__media">${img('sunrays', { alt: 'Horská krajina, do které dopadají sluneční paprsky', eager: true, cls: 'hero__img' })}</div>
   <div class="hero__shade" aria-hidden="true"></div>
   <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
   <div class="hero__bottom container">
@@ -293,10 +303,10 @@ export function home() {
       <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Naše mise', '#mise', { v: 'glass', attrs: 'data-scrollto' })}</div>
     </div>
     <a class="proof" href="${L('o-nas/#tym')}">
-      <span class="proof__media">${img('stream', { alt: '', sizes: '160px' })}</span>
+      <span class="proof__media">${img('valley', { alt: '', sizes: '160px' })}</span>
       <span class="proof__body">
-        <span class="proof__top">${avatars(['jan', 'klara', 'tomas'])}<strong>48</strong></span>
-        <span class="proof__text">${t('obcí nám svěřilo péči o své zdroje vody')}</span>
+        <strong class="proof__num">48 obcí</strong>
+        <span class="proof__text">${t('nám svěřilo péči o své zdroje vody')}</span>
       </span>
     </a>
   </div>
@@ -307,7 +317,7 @@ export function home() {
 </section>
 
 <ul class="stats container" role="list" aria-label="Geoloa v číslech">
-  ${heroFacts.map((f, i) => `<li><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}
+  ${heroFacts.map((f) => `<li><strong>${odo(f.value)}</strong><span>${t(f.label)}</span></li>`).join('')}
 </ul>
 
 <section class="mission container" id="mise" aria-labelledby="mise-h">
@@ -316,18 +326,30 @@ export function home() {
     <h2 class="statement" id="mise-h">${t('Každý litr vody má svůj příběh. My ho umíme přečíst a pomáháme, aby pokračoval čistý i pro další generace.')}</h2>
   </div>
   <div class="mission__grid">
-    <div class="mission__side">
-      <ul class="tags" role="list"><li>Podzemní vody</li><li>Povrchové vody</li><li>Krajina a půda</li></ul>
-      <h3 class="h3">Pracujeme pro obce, vodárny, farmy i rodiny se studnou.</h3>
-      <ol class="goals" role="list">
-        ${goals.map((g, i) => `<li class="goal"><div><h4>${t(g.title)}</h4><p>${t(g.text)}</p></div></li>`).join('')}
-      </ol>
-      <div>${btn('Více o nás', L('o-nas/'), { v: 'primary' })}</div>
+    <div class="mission__side" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Oblasti naší práce">
+        ${MISSION.map((m, i) => `<button class="tab" type="button" role="tab" id="tab-${m.id}" aria-controls="panel-${m.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${m.tab}</button>`).join('')}
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+      ${MISSION.map((m, i) => `
+      <div class="tabpanel ${i === 0 ? 'is-on' : ''}" role="tabpanel" id="panel-${m.id}" aria-labelledby="tab-${m.id}" ${i ? 'hidden' : ''}>
+        <h3 class="h3">${t(m.title)}</h3>
+        <ul class="mcards" role="list">${m.cards.map(([h, p]) => `<li class="mcard"><h4>${t(h)}</h4><p>${t(p)}</p></li>`).join('')}</ul>
+      </div>`).join('')}
+      <div class="mission__btn">${btn('Více o nás', L('o-nas/'), { ic: 'arrow' })}</div>
     </div>
     <div class="mission__imgs">
-      <figure class="mission__fig" data-clip>${img('hills', { alt: 'Zelené kopce s lesy pod zataženou oblohou', sizes: '(max-width: 900px) 100vw, 50vw' })}</figure>
-      <figure class="mission__fig mission__fig--b" data-clip>${img('dew', { alt: 'Rosa na stéblech trávy', sizes: '(max-width: 900px) 50vw, 20vw' })}</figure>
-      <figure class="mission__fig mission__fig--c" data-clip>${img('a-lake', { alt: 'Zelené jezero pod zalesněným svahem', sizes: '(max-width: 900px) 50vw, 20vw' })}</figure>
+      <figure class="mfig mfig--main">${img('hills', { alt: 'Zelené kopce s lesy pod zataženou oblohou', sizes: '(max-width: 900px) 100vw, 50vw' })}
+        <div class="mfig__stat"><strong>1 240</strong><span>vzorků vody ročně</span></div>
+        ${info('Louky, meze a remízky zpomalují odtok vody z krajiny a pomáhají jí vsakovat do půdy.', 'tr')}
+      </figure>
+      <figure class="mfig">${img('alpine', { alt: 'Horské jezero obklopené lesem', sizes: '(max-width: 900px) 50vw, 25vw' })}
+        ${info('Jezera a nádrže sledujeme kvůli živinám. Fosfor z krajiny je hlavní příčinou sinic.', 'bl')}
+      </figure>
+      <figure class="mfig">${img('ridges', { alt: 'Zvlněné zelené hřebeny hor', sizes: '(max-width: 900px) 50vw, 25vw' })}
+        <div class="mfig__stat mfig__stat--sm"><strong>11</strong><span>krajů s projekty</span></div>
+        ${info('Podzemní voda se v hlubších vrstvách obměňuje i desítky let. Proto je ochrana zdrojů běh na dlouhou trať.', 'tr')}
+      </figure>
     </div>
   </div>
 </section>
@@ -338,21 +360,21 @@ export function home() {
     <article class="widget widget--green">
       <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Povrchové vody</span></div>
       <p class="widget__label">${t('Profily povrchových vod s nálezem pesticidů')}</p>
-      <p class="widget__value">${num('93,9', '%')}</p>
+      <p class="widget__value">${odo('93,9')}<span class="unit">%</span></p>
       <div class="widget__foot"><p class="widget__src">${t('493 z 525 profilů · Povodí, 2020')}</p>${wbtn('pesticidy-v-povrchovych-vodach')}</div>
     </article>
     <article class="widget widget--sky" style="--d:90ms">
       <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Podzemní vody</span></div>
       <p class="widget__label">${t('Vzorky nad limitem alespoň jednoho ukazatele')}</p>
       <svg class="widget__wave" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 50 20, 100 60, 150 40 S 250 20, 300 42 S 370 56, 400 38 L400 80 L0 80Z"/></svg>
-      <p class="widget__value">${num('82,4', '%')}</p>
+      <p class="widget__value">${odo('82,4')}<span class="unit">%</span></p>
       <div class="widget__foot"><p class="widget__src">${t('Modrá zpráva MZe a MŽP, data 2020')}</p>${wbtn('podzemni-vody-nad-limitem')}</div>
     </article>
     <article class="widget widget--blue" style="--d:180ms">
       <div class="widget__top"><span class="widget__ico">${icon('pin')}</span><span class="widget__tag">Monitoring ČHMÚ</span></div>
       <p class="widget__label">${t('Objekty, ve kterých stát sleduje kvalitu podzemních vod')}</p>
       <div class="bars" aria-hidden="true">${[46, 62, 38, 80, 58, 70, 92].map((h, i) => `<span style="--h:${h}%;--i:${i}"></span>`).join('')}</div>
-      <p class="widget__value">${num('727')}</p>
+      <p class="widget__value">${odo('727')}</p>
       <div class="widget__foot"><p class="widget__src">${t('Ročenka ČHMÚ 2025')}</p>${wbtn('jak-stat-sleduje-podzemni-vody')}</div>
     </article>
   </div>
@@ -392,7 +414,6 @@ export function home() {
     <div class="slide ${i === 0 ? 'is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} z ${cases.length}" ${i ? 'aria-hidden="true"' : ''}>
       ${img(c.img, { alt: '', sizes: '100vw' })}
       <div class="slide__cap">
-        <span class="slide__meta">${t(c.meta)}</span>
         <h3 class="slide__title">${t(c.title)}</h3>
         <p>${t(c.text)}</p>
       </div>
@@ -418,7 +439,7 @@ export function home() {
 
 <section class="fund container section" id="sbirka" aria-labelledby="fund-h">
   <div class="fund__card">
-    <div class="fund__media">${img('fund', { alt: 'Stébla trávy nad klidnou hladinou v ranní mlze', sizes: '(max-width: 900px) 100vw, 45vw' })}
+    <div class="fund__media">${img('lakewhite', { alt: 'Stébla trávy nad klidnou hladinou v ranní mlze', sizes: '(max-width: 900px) 100vw, 45vw' })}
       <div class="fund__badge">Sbírka běží bez konce</div>
     </div>
     <div class="fund__body">
@@ -571,7 +592,7 @@ export function modalShell() {
   return `
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
   <div class="modal__scrim" data-modal-close></div>
-  <div class="modal__wrap">
+  <div class="modal__wrap" data-lenis-prevent>
     <article class="modal__card" tabindex="-1">
       <button class="iconbtn modal__close" type="button" data-modal-close aria-label="Zavřít článek">${icon('close')}</button>
       <div class="modal__content"></div>
@@ -643,7 +664,7 @@ export function contact() {
       <h2>Příjem vzorků</h2>
       <p>${t(site.lab.join(', '))}<br>Po–Čt 7:00–15:00</p>
     </div>
-    <figure class="cside__fig">${img('contact', { alt: 'Ostrůvek se stromy v husté mlze', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
+    <figure class="cside__fig">${img('valley', { alt: 'Zelené horské údolí', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
   </aside>
 </section>
 

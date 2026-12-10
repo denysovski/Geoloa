@@ -12,7 +12,7 @@ Koncept webu pro českou firmu, která se stará o čistotu podzemních i povrch
 
 - SPA s plynulými přechody mezi stránkami (Úvod, O nás, Novinky, Kontakt)
 - 3D vrstvení sekcí při scrollu: jedna sekce odjede do pozadí, další přijede do popředí
-- Animace při načtení a scrollu bez parallaxu, bez zoomu při najetí myší
+- Lenis smooth scroll, nástupní animace komponent při scrollu, bez parallaxu
 - Datové karty se skutečnými daty o stavu vod v ČR, každá vede na vlastní článek s citacemi
 - Slider projektů s widgetem a průběhem
 - Tým jako rozházené bubliny: po najetí sociální sítě, po kliknutí profil člověka
