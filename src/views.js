@@ -31,11 +31,11 @@ const person = (p, sizes = '(max-width: 700px) 50vw, 25vw', eager = false) =>
 
 /* ---------- ikony ---------- */
 const I = {
-  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  arrow: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+  down: '<path d="M5.5 9.5L12 16l6.5-6.5"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  left: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  left: '<path d="M14.5 5.5L8 12l6.5 6.5"/>',
   ext: '<path d="M8 16L16 8M9 8h7v7"/>',
   drop: '<path d="M12 3.5c3.5 4.3 6 7.6 6 10.6a6 6 0 0 1-12 0c0-3 2.5-6.3 6-10.6z"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/>',
@@ -345,11 +345,13 @@ export function home() {
         ${MISSION.map((m, i) => `<button class="tab" type="button" role="tab" id="tab-${m.id}" aria-controls="panel-${m.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${m.tab}</button>`).join('')}
         <span class="tabs__ink" aria-hidden="true"></span>
       </div>
+      <div class="tabpanels">
       ${MISSION.map((m, i) => `
-      <div class="tabpanel ${i === 0 ? 'is-on' : ''}" role="tabpanel" id="panel-${m.id}" aria-labelledby="tab-${m.id}" ${i ? 'hidden' : ''}>
+      <div class="tabpanel ${i === 0 ? 'is-on' : ''}" role="tabpanel" id="panel-${m.id}" aria-labelledby="tab-${m.id}" ${i ? 'inert aria-hidden="true"' : ''}>
         <h3 class="h3">${t(m.title)}</h3>
         <ul class="mcards" role="list">${m.cards.map(([h, p]) => `<li class="mcard"><h4>${t(h)}</h4><p>${t(p)}</p></li>`).join('')}</ul>
       </div>`).join('')}
+      </div>
       <div class="mission__btn">${btn('Více o nás', L('o-nas/'), { ic: 'arrow' })}</div>
     </div>
     <div class="mission__imgs">

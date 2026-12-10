@@ -59,7 +59,7 @@ p { text-wrap: pretty; }
 .source:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 button svg, a svg { pointer-events: none; }
-.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .mark { width: 28px; height: auto; color: var(--green); }
 
 /* ===== tlačítka: primary / ghost / text (+ glass, light pro tmavé plochy) ===== */
@@ -947,7 +947,9 @@ html.lenis, html.lenis body { height: auto; }
 .tab[aria-selected="true"] { color: #fff; }
 .tabs__ink { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--green); transition: transform .55s var(--out), width .55s var(--out); }
 .tabpanel { display: grid; gap: 22px; }
-.tabpanel.is-on { animation: panelIn .6s var(--out); }
+.tabpanels { display: grid; }
+.tabpanel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.tabpanel.is-on { opacity: 1; visibility: visible; transition: opacity .5s ease .22s, visibility 0s 0s; }
 @keyframes panelIn { from { opacity: 0; translate: 0 16px; } }
 .tabpanel .h3 { font-size: clamp(24px, 2.2vw, 32px); max-width: 20ch; }
 .mcards { display: grid; gap: 10px; }
@@ -956,8 +958,6 @@ html.lenis, html.lenis body { height: auto; }
 .mcard p { color: var(--muted); font-size: 15px; margin-top: 4px; transition: color .5s var(--ease); }
 .mcard:hover { background: #134733; color: #fff; }
 .mcard:hover p { color: rgba(255,255,255,.84); }
-.tabpanel.is-on .mcard { animation: panelIn .6s var(--out) both; }
-.tabpanel.is-on .mcard:nth-child(2) { animation-delay: .06s; } .tabpanel.is-on .mcard:nth-child(3) { animation-delay: .12s; }
 .mission__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .mfig { position: relative; border-radius: var(--r-lg); overflow: visible; aspect-ratio: 4 / 3; isolation: isolate; }
 .mfig > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-lg); }

@@ -252,7 +252,7 @@ function tabs() {
   const place = (b) => { ink.style.width = b.offsetWidth + 'px'; ink.style.transform = `translateX(${b.offsetLeft}px)` }
   const select = (i, focus = false) => {
     btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1 })
-    panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-on', k === i) })
+    panels.forEach((p, k) => { const on = k === i; p.classList.toggle('is-on', on); p.inert = !on; on ? p.removeAttribute('aria-hidden') : p.setAttribute('aria-hidden', 'true') })
     place(btns[i]); if (focus) btns[i].focus()
   }
   btns.forEach((b, i) => b.addEventListener('click', () => select(i)))
