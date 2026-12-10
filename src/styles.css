@@ -1338,3 +1338,4 @@ html:not(.js) .hero__veil { display: none; }
 .by time { color: #fff !important; }
 .by img { width: 34px; height: 34px; }
 @media (max-width: 700px) { .row__date .by { font-size: 14px; } .row__date .by img { width: 30px; height: 30px; } }
+.js .hero__word .line > span { animation: rise 1.4s cubic-bezier(.22,1,.36,1) 1.5s both; }
