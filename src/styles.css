@@ -1296,3 +1296,30 @@ html.lenis, html.lenis body { height: auto; }
 .grant__inner { padding-inline: 20px; } .grant__body, .grant__imgs { margin-top: 26px; } .grant__imgs { margin-bottom: 26px; }
 .grant.is-open .grant__row .pill.pill--on, .grant.is-open .grant__row .pill { background: rgba(255,255,255,.18); color: #fff; border-color: transparent; }
 .mtile__more p { max-width: 24ch; }
+/* dárkyně: čisté kolečko */
+.fund__quote img { border: 0; box-shadow: 0 16px 32px -16px rgba(0,0,0,.55); clip-path: circle(50%); background: transparent; }
+/* hero: čitelnost nahoře a dole */
+.hero::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 190px; z-index: 4; pointer-events: none; background: linear-gradient(180deg, rgba(6,18,18,.55), rgba(6,18,18,.22) 55%, transparent); }
+.hero__shade, .hero__hillshade { background: linear-gradient(180deg, rgba(6,18,18,.5) 0%, rgba(6,18,18,.22) 22%, rgba(6,18,18,.08) 40%, rgba(6,18,18,.3) 62%, rgba(6,18,18,.78) 100%); }
+.has-hero .nav:not(.is-solid) :is(.nav__link, .nav__logo) { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+/* novinky: menší karty, větší mezery */
+.agrid { gap: 56px 40px; }
+/* autor v zeleném štítku */
+.by { padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--green); color: rgba(255,255,255,.82) !important; }
+.by .by__name, .acard__meta .by .by__name, .by span { color: #fff !important; }
+.by time { color: rgba(255,255,255,.78); }
+.by img { width: 28px; height: 28px; }
+.hero::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 3; pointer-events: none; background: linear-gradient(0deg, rgba(6,18,18,.7), rgba(6,18,18,.36) 45%, transparent); }
+
+/* info bublina: plus zůstává, jen bílé pozadí */
+.info:hover .info__btn .ico { rotate: 0deg; }
+/* mini karty služeb: bílé, počítání bez cukání */
+.mini { background: #fff; color: var(--ink); border: 0; box-shadow: 0 22px 44px -24px rgba(6,20,20,.55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.mini .mini__label { color: var(--ink); }
+.mini .mini__value { color: var(--green); display: inline-flex; align-items: baseline; gap: 2px; }
+.mini .mini__value .unit { color: var(--ink); }
+.mini .mini__bar { background: var(--line); }
+.mini .mini__bar i { background: var(--green); transition: transform 1.9s var(--out) .25s; }
+.cnt { display: inline-grid; font-variant-numeric: tabular-nums; }
+.cnt > * { grid-area: 1 / 1; white-space: nowrap; }
+.cnt__ghost { visibility: hidden; }

@@ -348,6 +348,7 @@ function reveals() {
       const el = en.target
       io.unobserve(el)
       if (el.matches('.stats, .widget__value')) { el.classList.add('is-counted'); return }
+      if (el.matches('.mini')) { el.classList.add('is-in'); countUp(el); return }
       if (el.matches('[data-clip], .meter__bar, .bars, .mini')) { el.classList.add('is-in'); return }
       batch.push(el); if (!raf) raf = requestAnimationFrame(flush)
     })
@@ -564,3 +565,27 @@ if (ft && !ft.children.length) ft.innerHTML = footer()
 if (!app.children.length) { const r = routeOf(location.pathname); app.innerHTML = r.view(); setMeta(r) }
 pageClass(); markNav(); initNav()
 enter(0)
+
+function countUp(root) {
+  $$('.cnt', root).forEach((c) => {
+    if (c.dataset.done) return
+    c.dataset.done = '1'
+    const raw = c.dataset.to.replace(/\s/g, '')
+    const neg = /^[−-]/.test(raw)
+    const num = parseFloat(raw.replace(/^[−-]/, '').replace(',', '.'))
+    const dec = (raw.split(',')[1] || '').length
+    const fmt = (x) => (neg ? '−' : '') + x.toLocaleString('cs-CZ', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/\u00a0|\u202f/g, '\u00a0')
+    const live = $('.cnt__live', c), ghost = $('.cnt__ghost', c)
+    ghost.textContent = fmt(num)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { live.textContent = fmt(num); return }
+    const from = num * 0.28, dur = 1700, t0 = performance.now() + 250
+    live.textContent = fmt(from)
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur))
+      const e = 1 - Math.pow(1 - p, 3)
+      live.textContent = fmt(from + (num - from) * e)
+      if (p < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+  })
+}

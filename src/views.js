@@ -414,7 +414,7 @@ export function home() {
           ${btn('Poptat službu', L('kontakt/?typ=projekt&sluzba=' + s.id), { v: s.tone === 'deep' || s.tone === 'blue' ? 'light' : 'primary' })}
         </div>
         <div class="stack__media">${img(s.img, { alt: '', sizes: '(max-width: 900px) 100vw, 45vw' })}
-          <div class="mini"><span class="mini__label">${t(s.widget.label)}</span><span class="mini__value">${num(s.widget.value, s.widget.unit)}</span><span class="mini__bar"><i style="--w:${s.widget.p}%"></i></span></div>
+          <div class="mini"><span class="mini__label">${t(s.widget.label)}</span><span class="mini__value"><span class="cnt" data-to="${s.widget.value}"><span class="cnt__ghost" aria-hidden="true">${s.widget.value}</span><span class="cnt__live">${s.widget.value}</span></span>${s.widget.unit ? `<span class="unit">${s.widget.unit}</span>` : ''}</span><span class="mini__bar"><i style="--w:${s.widget.p}%"></i></span></div>
         </div>
       </div>
     </article>`).join('')}
