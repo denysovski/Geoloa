@@ -474,6 +474,8 @@ function intro() {
     .to('.intro .mark', { rotate: 60, duration: .5, ease: 'power3.inOut' }, .65)
     .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .7, ease: 'power4.inOut' }, .8)
     .add(() => el.remove())
+  // pojistka: když prohlížeč pozastaví animace (skrytá karta), intro po chvíli zmizí samo
+  setTimeout(() => { if (el.isConnected) { el.remove(); gsap.set('.hero__word .line > span, .hero__left > *, .proof, .notch', { clearProps: 'all' }) } }, 2600)
   return .85
 }
 
