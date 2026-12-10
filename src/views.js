@@ -318,6 +318,7 @@ export function home() {
   <div class="hero__shade" aria-hidden="true"></div>
   <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
   <div class="hero__hill" aria-hidden="true">${heroLayer('herohill', '', 'hero__img')}<span class="hero__hillshade"></span></div>
+  <div class="hero__veil" aria-hidden="true"></div>
   <div class="hero__bottom container">
     <div class="hero__left">
       <p class="hero__claim">${t('Voda, které můžeme věřit.')}</p>
