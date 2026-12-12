@@ -348,14 +348,23 @@ function reveals() {
       const el = en.target
       io.unobserve(el)
       if (el.matches('.stats, .widget__value')) { el.classList.add('is-counted'); return }
-      if (el.matches('.mini')) { el.classList.add('is-in'); countUp(el); return }
       if (el.matches('.meter__bar')) { el.classList.add('is-in'); countUp(el.closest('.meter')); return }
-      if (el.matches('[data-clip], .meter__bar, .bars, .mini')) { el.classList.add('is-in'); return }
+      if (el.matches('[data-clip], .meter__bar, .bars')) { el.classList.add('is-in'); return }
       batch.push(el); if (!raf) raf = requestAnimationFrame(flush)
     })
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 })
-  $$(`${REVEAL}, [data-clip], .meter__bar, .bars, .mini, .stats, .widget__value`).forEach((el) => io.observe(el))
-  cleanups.push(() => io.disconnect())
+  $$(`${REVEAL}, [data-clip], .meter__bar, .bars, .stats, .widget__value`).forEach((el) => io.observe(el))
+  // malé karty: nejdřív plynule přijedou, teprve pak se rozběhne počítání
+  const mio = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return
+    const el = en.target
+    mio.unobserve(el)
+    el.classList.add('is-in')
+    setTimeout(() => countUp(el), reduce ? 0 : 750)
+  }), { rootMargin: '0px 0px -12% 0px', threshold: 0.6 })
+  $$('.mini').forEach((el) => { primeCnt(el); mio.observe(el) })
+  $$('.meter').forEach(primeCnt)
+  cleanups.push(() => { io.disconnect(); mio.disconnect() })
 }
 
 
@@ -426,6 +435,7 @@ function slider() {
 
 function faqAnim() {
   $$('.faq__item').forEach((d) => {
+    if (!reduce) d.removeAttribute('name')
     const s = $('summary', d), body = $('.faq__a', d)
     s.addEventListener('click', (e) => {
       if (reduce) return
@@ -433,6 +443,7 @@ function faqAnim() {
       if (d.open) {
         gsap.to(body, { height: 0, duration: .45, ease: 'power3.inOut', onComplete: () => { d.open = false; body.style.height = '' } })
       } else {
+        $$('.faq__item[open]', d.parentElement).forEach((o) => { if (o === d) return; const ob = $('.faq__a', o); gsap.to(ob, { height: 0, duration: .45, ease: 'power3.inOut', onComplete: () => { o.open = false; ob.style.height = '' } }) })
         d.open = true
         gsap.fromTo(body, { height: 0 }, { height: 'auto', duration: .55, ease: 'power3.out', onComplete: () => { body.style.height = '' } })
       }
@@ -540,7 +551,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc()
+  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); pins()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
@@ -567,20 +578,36 @@ if (!app.children.length) { const r = routeOf(location.pathname); app.innerHTML 
 pageClass(); markNav(); initNav()
 enter(0)
 
+function pins() {
+  const ps = $$('.czpin')
+  if (!ps.length) return
+  const off = (e) => { if (!e.target.closest('.czpin')) ps.forEach((p) => p.classList.remove('is-on')) }
+  ps.forEach((p) => p.addEventListener('click', () => { const on = !p.classList.contains('is-on'); ps.forEach((q) => q.classList.remove('is-on')); p.classList.toggle('is-on', on) }))
+  document.addEventListener('click', off)
+  cleanups.push(() => document.removeEventListener('click', off))
+}
+function cntParse(c) {
+  const raw = c.dataset.to.replace(/\s/g, '')
+  const neg = /^[−-]/.test(raw)
+  const num = parseFloat(raw.replace(/^[−-]/, '').replace(',', '.'))
+  const dec = (raw.split(',')[1] || '').length
+  const fmt = (x) => (neg ? '−' : '') + x.toLocaleString('cs-CZ', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/ | /g, ' ')
+  const from = c.dataset.from != null ? +c.dataset.from : num * 0.28
+  return { num, fmt, from }
+}
+function primeCnt(root) {
+  if (reduce) return
+  $$('.cnt', root).forEach((c) => { const { num, fmt, from } = cntParse(c); $('.cnt__ghost', c).textContent = fmt(num); $('.cnt__live', c).textContent = fmt(from) })
+}
 function countUp(root) {
   $$('.cnt', root).forEach((c) => {
     if (c.dataset.done) return
     c.dataset.done = '1'
-    const raw = c.dataset.to.replace(/\s/g, '')
-    const neg = /^[−-]/.test(raw)
-    const num = parseFloat(raw.replace(/^[−-]/, '').replace(',', '.'))
-    const dec = (raw.split(',')[1] || '').length
-    const fmt = (x) => (neg ? '−' : '') + x.toLocaleString('cs-CZ', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/\u00a0|\u202f/g, '\u00a0')
-    const live = $('.cnt__live', c), ghost = $('.cnt__ghost', c)
-    ghost.textContent = fmt(num)
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { live.textContent = fmt(num); return }
-    const from = c.dataset.from != null ? +c.dataset.from : num * 0.28, dur = 1700, t0 = performance.now() + 250
-    live.textContent = fmt(from)
+    const { num, fmt, from } = cntParse(c)
+    const live = $('.cnt__live', c)
+    $('.cnt__ghost', c).textContent = fmt(num)
+    if (reduce) { live.textContent = fmt(num); return }
+    const dur = 1600, t0 = performance.now()
     const step = (now) => {
       const p = Math.min(1, Math.max(0, (now - t0) / dur))
       const e = 1 - Math.pow(1 - p, 3)

@@ -60,6 +60,22 @@ export const services = [
     items: ['Průzkumné a monitorovací vrty', 'Čerpací zkoušky', 'Posudky k povolení odběru', 'Ochranná pásma zdrojů'],
     img: 'road',
     tone: 'paper',
+    page: {
+      lead: 'Než se začne vrtat nebo stavět, potřebujete vědět, co je pod zemí. Zjistíme, kolik vody v území je, jak rychle se doplňuje a co ji ohrožuje.',
+      img: 'valleyhero',
+      steps: [
+        ['Rešerše a obhlídka', 'Projdeme geologické mapy, archivní vrty a data ČHMÚ. Pak se podíváme přímo na místo.'],
+        ['Průzkumný vrt', 'Navrhneme hloubku a umístění vrtu a dohlížíme na jeho provedení i vystrojení.'],
+        ['Čerpací zkouška', 'Několik dní čerpáme a měříme hladinu. Tak zjistíme skutečnou vydatnost zdroje.'],
+        ['Posudek', 'Sepíšeme hydrogeologický posudek, který obstojí na vodoprávním úřadě.'],
+      ],
+      get: ['Hydrogeologický posudek k povolení odběru', 'Návrh ochranných pásem zdroje', 'Doporučení pro údržbu vrtu', 'Podklady pro dotační žádost'],
+      faq: [
+        { q: 'Jak dlouho průzkum trvá?', a: 'U běžného zdroje pro obec počítejte se třemi až sedmi měsíci od rešerše po posudek. Nejdéle trvá povolování vrtu.' },
+        { q: 'Potřebuji posudek i pro domácí studnu?', a: 'Pro nový odběr podzemní vody ano, vodoprávní úřad ho obvykle vyžaduje. Rádi poradíme, jaký rozsah stačí.' },
+        { q: 'Co když vrt vodu nenajde?', a: 'Riziko snižujeme rešerší a geofyzikou předem. Pokud je vydatnost nízká, navrhneme jiné místo nebo jiný zdroj.' },
+      ],
+    },
     widget: { label: 'Vydatnost nového vrtu', value: '2,1', unit: 'l/s', p: 70 },
   },
   {
@@ -69,6 +85,22 @@ export const services = [
     items: ['Vzorkování podzemních a povrchových vod', 'Laboratorní rozbory', 'Online sondy s alarmem', 'Roční zprávy pro úřady'],
     img: 'forestwater',
     tone: 'mint',
+    page: {
+      lead: 'Pravidelně vzorkujeme podzemní i povrchové vody, rozbory děláme ve vlastní laboratoři a online sondy hlásí změny hned, jak nastanou.',
+      img: 'forestwater',
+      steps: [
+        ['Plán monitoringu', 'Navrhneme místa, četnost a ukazatele tak, aby odpovídaly riziku i požadavkům úřadu.'],
+        ['Vzorkování', 'Odběry provádí náš terénní tým podle norem, se záznamem o každém vzorku.'],
+        ['Laboratoř', 'Rozbory od základních ukazatelů po pesticidy a jejich metabolity.'],
+        ['Přehled a zprávy', 'Výsledky vidíte online a jednou ročně dostanete zprávu pro úřady.'],
+      ],
+      get: ['Online přehled všech měření', 'Upozornění při překročení limitu', 'Roční zprávu pro vodoprávní úřad', 'Doporučení, co s výsledky dělat'],
+      faq: [
+        { q: 'Jak často vzorkujete?', a: 'Nejčastěji čtvrtletně. U rizikových míst doplníme online sondu, která měří nepřetržitě.' },
+        { q: 'Co když výsledek překročí limit?', a: 'Ozveme se ještě ten den, doporučíme kontrolní odběr a navrhneme další postup.' },
+        { q: 'Můžete převzít stávající monitoring?', a: 'Ano. Navážeme na dosavadní data, aby šlo sledovat dlouhodobé trendy.' },
+      ],
+    },
     widget: { label: 'Online sondy v provozu', value: '40', unit: 'ks', p: 84 },
   },
   {
@@ -78,6 +110,22 @@ export const services = [
     items: ['Analýza rizika', 'Návrh a dozor sanace', 'Havarijní plány', 'Ekologické audity areálů'],
     img: 'cattle',
     tone: 'deep',
+    page: {
+      lead: 'Když se do vody dostane znečištění, rozhoduje čas i správný postup. Zhodnotíme riziko, navrhneme nápravu a dohlédneme na ni až do posledního měření.',
+      img: 'cattle',
+      steps: [
+        ['Průzkum znečištění', 'Zjistíme, co se kam dostalo, v jakém množství a kudy se šíří.'],
+        ['Analýza rizika', 'Posoudíme, koho a co znečištění ohrožuje, a navrhneme cílové hodnoty sanace.'],
+        ['Sanace', 'Navrhneme vhodnou technologii a dohlížíme na její provoz.'],
+        ['Kontrolní monitoring', 'Po sanaci měříme dál, aby bylo jisté, že se znečištění nevrací.'],
+      ],
+      get: ['Analýzu rizika podle metodiky MŽP', 'Projekt sanace a technický dozor', 'Havarijní plán areálu', 'Závěrečnou zprávu pro úřady'],
+      faq: [
+        { q: 'Co dělat hned po havárii?', a: 'Zastavit únik, zavolat hasiče a nahlásit to vodoprávnímu úřadu. Pak volejte nás, pomůžeme s dalšími kroky.' },
+        { q: 'Jak dlouho sanace trvá?', a: 'Od několika týdnů u menších úniků po roky u starých ekologických zátěží. Odhad dáme po průzkumu.' },
+        { q: 'Kdo sanaci platí?', a: 'Obvykle ten, kdo znečištění způsobil. U starých zátěží lze často využít dotace, s žádostí pomůžeme.' },
+      ],
+    },
     widget: { label: 'Pokles znečištění po sanaci', value: '−76', unit: '%', p: 76 },
   },
   {
@@ -87,6 +135,22 @@ export const services = [
     items: ['GIS a mapové portály', 'Modely proudění podzemní vody', 'Scénáře sucha', 'Otevřená data pro obce'],
     img: 'valleyroad',
     tone: 'blue',
+    page: {
+      lead: 'Naměřené hodnoty proměníme v mapy a modely, které ukážou, odkud voda přitéká, kam teče a co se s ní stane v suchém roce.',
+      img: 'valleyroad',
+      steps: [
+        ['Sběr dat', 'Spojíme vlastní měření s daty ČHMÚ, geologickými mapami a archivy.'],
+        ['Model proudění', 'Sestavíme model podzemní vody a ověříme ho na skutečných měřeních.'],
+        ['Scénáře', 'Spočítáme, co udělá sucho, nový odběr nebo změna hospodaření.'],
+        ['Mapy pro lidi', 'Výsledky převedeme do map, kterým rozumí zastupitelstvo i veřejnost.'],
+      ],
+      get: ['Mapový portál pro obec nebo vodárnu', 'Model proudění podzemní vody', 'Scénáře sucha a odběrů', 'Otevřená data ve standardních formátech'],
+      faq: [
+        { q: 'Potřebujeme vlastní GIS?', a: 'Ne. Mapy dostanete jako webový portál, který funguje v prohlížeči.' },
+        { q: 'Jak přesný je model?', a: 'Tak přesný, jak dobrá jsou data. Model vždy ověřujeme na měřeních a nejistoty uvádíme otevřeně.' },
+        { q: 'Komu data patří?', a: 'Vám. Na přání je zveřejníme jako otevřená data.' },
+      ],
+    },
     widget: { label: 'Zmapované území', value: '1 820', unit: 'km²', p: 58 },
   },
 ]
@@ -378,6 +442,8 @@ export const photoCredits = [
   { name: 'Elena Golubeva', user: 'elenagolubeva', what: 'Portrét (Matěj Novák)' },
   { name: 'Vitaliy Shevchenko', user: 'vitaliyshev89', what: 'Portrét (Tereza Šimková)' },
   { name: 'Ionela Mat', user: 'ionelaaaaa', what: 'Portrét (Veronika Říhová)' },
+  { name: 'Portraits of Modern Dairy', user: 'portraitsofmoderndairy', what: 'Rodina na farmě (karta v úvodu)' },
+  { name: 'dan carlson', user: 'dan_carl5on', what: 'Kapky na listu (služba Průzkum)' },
   { name: 'Portraits of Modern Dairy', user: 'portraitsofmoderndairy', what: 'Rodina na farmě (karta v úvodu)' },
   { name: 'Evgeny Bauder', user: 'evgeny19780103', what: 'Portrét dárkyně ve sbírce' },
   { name: 'kids&me Germany', user: 'kidsandme', what: 'Ikona dárce' },

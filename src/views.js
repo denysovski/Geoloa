@@ -217,9 +217,11 @@ export function articleCard(a, i = 0) {
 </li>`
 }
 
+let faqN = 0
 export function faqList(list = faq) {
+  const faqName = 'faq-' + (++faqN)
   return `<div class="faq">${list.map((f, i) => `
-  <details class="faq__item" ${i === 0 ? 'open' : ''}>
+  <details class="faq__item" name="${faqName}" ${i === 0 ? 'open' : ''}>
     <summary><span>${t(f.q)}</span><span class="faq__ico">${icon('plus')}</span></summary>
     <div class="faq__a"><p>${t(f.a)}</p></div>
   </details>`).join('')}</div>`
@@ -411,11 +413,11 @@ export function home() {
         <div class="stack__body">
                     <h3 class="h3">${t(s.title)}</h3>
           <p>${t(s.text)}</p>
-          <ul class="ticks" role="list">${s.items.map((x) => `<li>${icon('check')}${t(x)}</li>`).join('')}</ul>
-          ${btn('Poptat službu', L('kontakt/?typ=projekt&sluzba=' + s.id), { v: s.tone === 'deep' || s.tone === 'blue' ? 'light' : 'primary' })}
+          ${svcExtra(s)}
+          ${btn('Více o službě', L('sluzby/' + s.id + '/'), { v: s.tone === 'deep' || s.tone === 'blue' ? 'light' : 'primary', ic: 'arrow' })}
         </div>
         <div class="stack__media">${img(s.img, { alt: '', sizes: '(max-width: 900px) 100vw, 45vw' })}
-          <div class="mini"><span class="mini__label">${t(s.widget.label)}</span><span class="mini__value"><span class="cnt" data-to="${s.widget.value}"><span class="cnt__ghost" aria-hidden="true">${s.widget.value}</span><span class="cnt__live">${s.widget.value}</span></span>${s.widget.unit ? `<span class="unit">${s.widget.unit}</span>` : ''}</span><span class="mini__bar"><i style="--w:${s.widget.p}%"></i></span></div>
+          <div class="mini mini--${MINIPOS[i]}"><span class="mini__label">${t(s.widget.label)}</span><span class="mini__value"><span class="cnt" data-to="${s.widget.value}"><span class="cnt__ghost" aria-hidden="true">${s.widget.value}</span><span class="cnt__live">${s.widget.value}</span></span>${s.widget.unit ? `<span class="unit">${s.widget.unit}</span>` : ''}</span><span class="mini__bar"><i style="--w:${s.widget.p}%"></i></span></div>
         </div>
       </div>
     </article>`).join('')}
@@ -439,7 +441,7 @@ export function home() {
         <h3 class="slide__title">${t(c.title)}</h3>
         <p>${t(c.text)}</p>
       </div>
-      <div class="slide__widget" aria-hidden="true"><span class="mini__label">${t(c.kpi.label)}</span><span class="mini__value">${num(c.kpi.value, c.kpi.unit)}</span><span class="segs">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= c.kpi.segs ? 'on' : ''}"></i>`).join('')}</span></div>
+      <div class="slide__widget" aria-hidden="true"><span class="mini__label">${t(c.kpi.label)}</span><span class="mini__value">${num(c.kpi.value, c.kpi.unit)}</span></div>
     </div>`).join('')}
     <div class="slider__tabs" role="tablist" aria-label="Vyberte projekt">
       ${cases.map((c, i) => `<button class="slider__tab" type="button" role="tab" aria-selected="${i === 0}" data-go="${i}"><span class="slider__bar"><i></i></span><span class="slider__lbl">${t(c.short)}</span></button>`).join('')}
@@ -734,10 +736,97 @@ export function notFound() {
 }
 
 /* ---------- trasy a meta ---------- */
+
+/* ---------- doplňky karet služeb ---------- */
+const MINIPOS = ['tr', 'bl', 'br', 'bl']
+const QUOTE = '<svg class="say__q" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M0 24V14C0 5.8 4.6 1.1 12 0l1.4 3.3C9 4.6 6.9 7.2 6.6 11H12v13H0zm18 0V14c0-8.2 4.6-12.9 12-14l1.4 3.3C27 4.6 24.9 7.2 24.6 11H30v13H18z" fill="currentColor"/></svg>'
+const CZ = [[12.09,50.25],[12.3,50.4],[12.95,50.48],[13.5,50.66],[14.0,50.85],[14.3,50.88],[14.63,51.0],[14.82,50.87],[15.0,51.0],[15.2,50.98],[15.4,50.79],[15.85,50.67],[16.1,50.66],[16.3,50.66],[16.45,50.52],[16.2,50.42],[16.6,50.22],[16.85,50.35],[17.0,50.22],[17.15,50.35],[17.65,50.27],[17.75,50.08],[18.05,50.06],[18.3,49.95],[18.55,49.9],[18.85,49.52],[18.4,49.33],[18.1,49.07],[17.85,48.92],[17.5,48.81],[17.18,48.87],[16.95,48.62],[16.6,48.78],[16.3,48.75],[16.0,48.75],[15.55,48.92],[15.25,49.0],[15.0,49.0],[14.95,48.78],[14.7,48.59],[14.4,48.6],[14.05,48.6],[13.8,48.78],[13.4,49.05],[12.95,49.35],[12.55,49.65],[12.45,49.98],[12.2,50.1]]
+const PX = ([lo, la]) => [+((lo - 12) * 64.5 + 6).toFixed(1), +((51.1 - la) * 100 + 6).toFixed(1)]
+const MW = 460, MH = 272
+const SITES = [
+  { lo: 16.61, la: 49.19, name: 'Brno', what: 'Sídlo firmy a laboratoř', addr: 'Studničná 18 a Pramenná 4' },
+  { lo: 14.42, la: 50.08, name: 'Praha', what: 'Kancelář pro vodárny a úřady', addr: 'Na Výtoni 7' },
+  { lo: 15.59, la: 49.40, name: 'Jihlava', what: 'Terénní základna Vysočina', addr: 'Pod Studánkou 3' },
+  { lo: 17.25, la: 49.59, name: 'Olomouc', what: 'Terénní tým pro Moravu', addr: 'U Mlýnského potoka 12' },
+  { lo: 14.47, la: 48.97, name: 'České Budějovice', what: 'Monitoring jižních Čech', addr: 'Rybniční 21' },
+]
+function czMap() {
+  const d = 'M' + CZ.map((p) => PX(p).join(' ')).join('L') + 'Z'
+  return `<div class="czmap">
+    <svg viewBox="0 0 ${MW} ${MH}" aria-hidden="true" focusable="false"><path d="${d}"/></svg>
+    ${SITES.map((s, i) => { const [x, y] = PX([s.lo, s.la]); return `<button type="button" class="czpin ${x / MW > .6 ? 'czpin--l' : ''}" style="--x:${(x / MW * 100).toFixed(2)}%;--y:${(y / MH * 100).toFixed(2)}%" aria-label="${s.name}: ${s.what}, ${s.addr}">
+      <span class="czpin__dot"></span>${['Praha', 'Brno'].includes(s.name) ? `<span class="czpin__city" aria-hidden="true">${s.name}</span>` : ''}
+      <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b>${s.name}, ${t(s.addr)}</span>
+    </button>` }).join('')}
+  </div>`
+}
+const SANACE = [
+  { img: 'tlake1', h: 'Analýza rizika', p: 'Kdo a co je ohrožené.', more: 'Analýza rizika často ukáže, že stačí cílené opatření v menší části areálu, a ne sanace všeho.' },
+  { h: 'Havarijní plány', p: 'Připravení dřív, než se něco stane.', more: 'Kdo zachází se závadnými látkami ve větším množství, musí mít podle vodního zákona schválený havarijní plán.' },
+  { h: 'Návrh a dozor sanace', p: 'Od projektu po poslední měření.', more: 'Po skončení sanace ještě několik let měříme, aby bylo jisté, že se znečištění nevrací.', wide: true },
+]
+function svcExtra(s) {
+  if (s.id === 'pruzkum') return `<div class="flowr">
+    <div class="flowr__mark" style="--m:url(${B}brand/mark.svg)" role="img" aria-label="Logo Geoloa s fotkou kapek na listu"><img src="${B}img/leafdrop.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div>
+    <ul class="flowr__list" role="list">${s.items.map((x) => `<li><span class="flowr__dot" style="--m:url(${B}brand/mark.svg)" aria-hidden="true"></span>${t(x)}</li>`).join('')}</ul>
+  </div>`
+  if (s.id === 'monitoring') return `<figure class="say">
+    <figcaption class="say__who"><img src="${B}img/team/ondrej-av.webp" width="48" height="48" alt="" loading="lazy"><span><b>Ondřej Malý</b>Terénní technik</span></figcaption>
+    <blockquote class="say__bubble">${QUOTE}<p>${t('Sonda nám pošle zprávu dřív, než si změny všimne kdokoli jiný. Do terénu pak jedeme s jasným cílem.')}</p></blockquote>
+  </figure>
+  <ul class="ticks" role="list">${s.items.slice(0, 3).map((x) => `<li>${icon('check')}${t(x)}</li>`).join('')}</ul>`
+  if (s.id === 'sanace') return `<ul class="sgrid" role="list">${SANACE.map((c) => `<li class="scard ${c.img ? 'scard--img' : ''} ${c.wide ? 'scard--wide' : ''}" tabindex="0">
+      ${c.img ? img(c.img, { alt: '', sizes: '240px' }) : ''}
+      <div class="scard__front"><h4>${t(c.h)}</h4><p>${t(c.p)}</p></div>
+      <div class="scard__more"><b>Víte, že…</b><p>${t(c.more)}</p></div>
+    </li>`).join('')}</ul>`
+  if (s.id === 'data') return czMap()
+  return ''
+}
+
+/* ---------- podstránky služeb ---------- */
+export function svcPage(s) {
+  const P = s.page
+  return `
+<section class="phero container" aria-labelledby="sv-h">
+  <h1 class="phero__title" id="sv-h"><span class="line"><span>${t(s.title)}</span></span></h1>
+  <p class="phero__lead">${t(P.lead)}</p>
+  <div class="btns">${btn('Poptat službu', L('kontakt/?typ=projekt&sluzba=' + s.id), { ic: 'arrow' })}${btn('Všechny služby', L('') + '#sluzby', { v: 'ghost' })}</div>
+  <figure class="phero__fig" data-clip>${img(P.img, { alt: '', eager: true, sizes: '100vw' })}</figure>
+</section>
+
+<section class="process section" aria-labelledby="svp-h">
+  <div class="container">
+    ${head('Jak <em>postupujeme</em>', 'Čtyři kroky. U každého víte, co se děje a proč.').replace('class="h2"', 'class="h2" id="svp-h"')}
+    <ol class="steps" role="list">${P.steps.map((x) => `<li class="step"><h3>${t(x[0])}</h3><p>${t(x[1])}</p></li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="container section svget" aria-labelledby="svg-h">
+  <div class="svget__text">
+    <h2 class="h2" id="svg-h">Co <em>dostanete</em></h2>
+    <ul class="ticks" role="list">${P.get.map((x) => `<li>${icon('check')}${t(x)}</li>`).join('')}</ul>
+  </div>
+  <div class="svget__stat">
+    <span class="svget__label">${t(s.widget.label)}</span>
+    <strong>${s.widget.value}<span class="unit">${s.widget.unit}</span></strong>
+    <p>${t(s.text)}</p>
+  </div>
+</section>
+
+<section class="container section faqsec" aria-labelledby="svf-h">
+  <div class="faqsec__head"><h2 class="h2" id="svf-h">Časté <em>dotazy</em></h2></div>
+  ${faqList(P.faq)}
+</section>
+
+${ctaBlock()}`
+}
+
 export const routes = {
   '': { view: home, title: 'Geoloa · Hydrogeologie a ochrana vod', desc: 'Geoloa mapuje, měří a chrání podzemní i povrchové vody v Česku. Hydrogeologický průzkum, monitoring kvality vod, sanace a data pro obce.' },
   'o-nas/': { view: about, title: 'O nás · Geoloa', desc: 'Tým hydrogeologů, chemiků a datových analytiků z Brna. Náš příběh, hodnoty, lidé, dotace a volné pozice.' },
   'novinky/': { view: news, title: 'Novinky · Geoloa', desc: 'Výsledky měření, projekty, rady pro majitele studní a zprávy ze sbírky Pramen.' },
+  ...Object.fromEntries(services.map((s) => [`sluzby/${s.id}/`, { view: () => svcPage(s), title: `${s.title} · Geoloa`, desc: s.page.lead }])),
   'kontakt/': { view: contact, title: 'Kontakt · Geoloa', desc: 'Nový projekt, schůzka, nahlášení znečištění nebo práce u nás. Ozveme se do jednoho pracovního dne.' },
 }
 export const notFoundRoute = { view: notFound, title: 'Stránka nenalezena · Geoloa', desc: 'Stránka neexistuje.' }

@@ -1343,3 +1343,97 @@ html:not(.js) .hero__veil { display: none; }
 .hero__media img { filter: brightness(.72) saturate(.95); }
 .widget--sky .widget__value { position: relative; z-index: 1; display: inline-block; justify-self: start; align-self: start; width: max-content; padding: .1em .32em .14em; margin-left: -.22em; border-radius: 999px; background: #fff; box-shadow: 0 18px 40px -22px rgba(24,73,107,.45); }
 .widget--sky .widget__value { margin-left: -.12em; padding: .08em .28em .12em; }
+
+/* ===== karty služeb v2 ===== */
+/* malé karty: pozice a plynulý příjezd */
+.stack__media .mini { left: auto; right: auto; top: auto; bottom: auto; width: 250px; }
+.mini--tr { top: 18px; right: 18px; }
+.mini--bl { bottom: 18px; left: 18px; }
+.mini--br { bottom: 18px; right: 18px; }
+.js .mini { opacity: 0; translate: 0 26px; transition: opacity .8s var(--ease), translate .9s var(--out); }
+.js .mini--tr { translate: 0 -22px; }
+.js .mini.is-in { opacity: 1; translate: 0 0; }
+.mini .mini__bar i { transition: transform 1.6s var(--out) .75s; }
+@media (max-width: 900px) { .stack__media .mini { width: auto; left: 14px; right: 14px; } .mini--tr { top: 14px; } .mini--bl, .mini--br { bottom: 14px; } }
+
+/* průzkum: kytka se skrytou fotkou */
+.flowr { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); }
+.flowr__mark { flex: none; width: clamp(110px, 10vw, 150px); aspect-ratio: 90.63 / 100; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.flowr__mark img { width: 100%; height: 100%; object-fit: cover; }
+.flowr__list { display: grid; gap: 10px; font-size: 15px; }
+.flowr__list li { display: flex; align-items: center; gap: 12px; }
+.flowr__dot { flex: none; width: 15px; height: 16px; background: var(--green); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+/* monitoring: citace technika */
+.say { display: grid; gap: 12px; margin: 0; }
+.say__who { display: flex; align-items: center; gap: 12px; }
+.say__who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.say__who span { display: grid; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.say__who b { font-weight: 500; font-size: 15px; color: var(--ink); }
+.say__bubble { position: relative; margin: 0; max-width: 420px; padding: 18px 20px 18px 58px; border-radius: 6px 22px 22px 22px; background: #fff; box-shadow: 0 16px 34px -24px rgba(8,28,28,.35); }
+.say__bubble::before { content: ''; position: absolute; left: 14px; top: -9px; border: 10px solid transparent; border-bottom-color: #fff; border-top: 0; }
+.say__q { position: absolute; left: 18px; top: 20px; width: 26px; height: 20px; color: var(--green); }
+.say__bubble p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+
+/* sanace: mřížka karet s překrytím */
+.sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 460px; }
+.scard { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 128px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.08); color: #fff; outline-offset: 3px; cursor: default; }
+.scard--wide { grid-column: 1 / -1; min-height: 96px; }
+.scard--img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scard--img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,20,.78), rgba(6,20,20,.1) 70%); }
+.scard__front { position: relative; z-index: 1; transition: opacity .45s var(--ease), translate .6s var(--out); }
+.scard h4 { margin: 0 0 4px; font-size: 16px; font-weight: 500; }
+.scard p { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.8); }
+.scard__more { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 16px; text-align: center; background: var(--green); clip-path: inset(100% 0 0 0); transition: clip-path .7s cubic-bezier(.65,0,.35,1); }
+.scard__more b { font-weight: 500; font-size: 16px; }
+.scard__more :is(b, p) { opacity: 0; translate: 0 10px; transition: opacity .45s var(--ease), translate .6s var(--out); }
+.scard__more p { color: rgba(255,255,255,.9); }
+.scard:is(:hover, :focus) .scard__more { clip-path: inset(0 0 0 0); }
+.scard:is(:hover, :focus) .scard__more :is(b, p) { opacity: 1; translate: 0 0; transition-delay: .22s; }
+.scard:is(:hover, :focus) .scard__front { opacity: 0; translate: 0 -8px; }
+@media (prefers-reduced-motion: reduce) { .scard__more { clip-path: none; opacity: 0; transition: opacity .3s; } .scard:is(:hover, :focus) .scard__more { opacity: 1; } }
+
+/* data: mapa ČR s pobočkami */
+.czmap { position: relative; width: 100%; max-width: 440px; }
+.czmap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.czmap path { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.75); stroke-width: 1.5; stroke-linejoin: round; }
+.czpin { position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; cursor: pointer; z-index: 1; }
+.czpin__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(159,217,185,.25); transition: box-shadow .4s var(--ease), background-color .4s var(--ease); }
+.czpin__city { position: absolute; left: calc(100% - 2px); top: 50%; translate: 0 -50%; font-size: 13px; font-weight: 500; color: #fff; white-space: nowrap; pointer-events: none; }
+.czpin--l .czpin__city { left: auto; right: calc(100% - 2px); }
+.czpin__tip { position: absolute; left: 50%; bottom: calc(100% + 10px); display: grid; gap: 2px; width: max-content; max-width: 220px; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: #fff; color: var(--muted); font-size: 13px; line-height: 1.4; text-align: left; box-shadow: 0 18px 36px -20px rgba(0,0,0,.5); translate: -14px 6px; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), translate .5s var(--out), visibility 0s .35s; pointer-events: none; }
+.czpin__tip b { font-weight: 500; font-size: 14px; color: var(--ink); }
+.czpin--l .czpin__tip { left: auto; right: 50%; border-radius: 14px 14px 4px 14px; translate: 14px 6px; }
+.czpin:is(:hover, :focus-visible, .is-on) { z-index: 3; }
+.czpin:is(:hover, :focus-visible, .is-on) .czpin__dot { background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.22); }
+.czpin:is(:hover, :focus-visible, .is-on) .czpin__tip { opacity: 1; visibility: visible; translate: -14px 0; transition-delay: 0s; }
+.czpin--l:is(:hover, :focus-visible, .is-on) .czpin__tip { translate: 14px 0; }
+
+/* podstránka služby */
+.svget { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.svget__text { display: grid; gap: 22px; }
+.svget__stat { display: grid; gap: 10px; padding: clamp(24px, 3vw, 40px); border-radius: var(--r-xl); background: var(--green); color: #fff; }
+.svget__label { font-size: 15px; color: rgba(255,255,255,.85); }
+.svget__stat strong { font-size: clamp(48px, 6vw, 84px); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+.svget__stat .unit { margin-left: .18em; font-size: .5em; }
+.svget__stat p { margin: 6px 0 0; color: rgba(255,255,255,.85); max-width: 40ch; }
+@media (max-width: 800px) { .svget { grid-template-columns: 1fr; } }
+
+/* tým: jména bez bublin, velikost podle fotky */
+.pb__face { box-shadow: 0 14px 30px -24px rgba(8,28,28,.22); }
+.pb__name { top: calc(100% + 12px); padding: 0; background: none; box-shadow: none; gap: 2px; font-size: max(12px, calc(var(--sz) * .1)); color: var(--muted); }
+.pb__name b { font-size: calc(var(--sz) * .15); line-height: 1.15; }
+@media (max-width: 700px) { .pb__name { padding: 0; font-size: max(11px, calc(var(--sz) * .1)); max-width: none; white-space: nowrap; } .pb__name b { font-size: calc(var(--sz) * .15); } }
+@media (max-width: 900px) and (min-width: 701px) { .pb__name { font-size: max(11px, calc(var(--sz) * .075)); } .pb__name b { font-size: calc(var(--sz) * .11); } }
+/* oprava pozic malých karet */
+.stack__media .mini--tr { top: 18px; right: 18px; }
+.stack__media .mini--bl { bottom: 18px; left: 18px; }
+.stack__media .mini--br { bottom: 18px; right: 18px; }
+@media (max-width: 900px) { .stack__media .mini { left: 14px; right: 14px; } .stack__media .mini--tr { top: 14px; } .stack__media :is(.mini--bl, .mini--br) { bottom: 14px; } }
+.czpin__tip { max-width: 260px; }
+/* slider: kartička plynule vyroste při změně */
+.slide .slide__widget { opacity: 0; scale: .82; transform-origin: 100% 0; transition: opacity .5s var(--ease), scale .9s cubic-bezier(.22,1,.36,1); backface-visibility: hidden; }
+.slide.is-on .slide__widget { opacity: 1; scale: 1; transition-delay: .35s; }
+@media (max-width: 700px) { .slide .slide__widget { transform-origin: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .slide .slide__widget { scale: 1; } }
+.phero .btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
