@@ -761,9 +761,9 @@ function czMap() {
   </div>`
 }
 const SANACE = [
-  { img: 'tlake1', h: 'Analýza rizika', p: 'Kdo a co je ohrožené.', more: 'Analýza rizika často ukáže, že stačí cílené opatření v menší části areálu, a ne sanace všeho.' },
+  { img: 'tlake1', h: 'Analýza rizika', p: 'Kdo a co je ohrožené.' },
   { h: 'Havarijní plány', p: 'Připravení dřív, než se něco stane.', more: 'Kdo zachází se závadnými látkami ve větším množství, musí mít podle vodního zákona schválený havarijní plán.' },
-  { h: 'Návrh a dozor sanace', p: 'Od projektu po poslední měření.', more: 'Po skončení sanace ještě několik let měříme, aby bylo jisté, že se znečištění nevrací.', wide: true },
+  { h: 'Návrh a dozor sanace', p: 'Vybereme vhodnou technologii, dohlížíme na stavbu i provoz a po skončení ověříme výsledek kontrolním monitoringem. Úřadům dodáme závěrečnou zprávu.', wide: true },
 ]
 function svcExtra(s) {
   if (s.id === 'pruzkum') return `<div class="flowr">
@@ -775,10 +775,10 @@ function svcExtra(s) {
     <figcaption class="say__who"><img src="${B}img/team/ondrej-av.webp" width="48" height="48" alt="" loading="lazy"><span><b>Ondřej Malý</b>Terénní technik</span></figcaption>
     <blockquote class="say__bubble">${QUOTE}<p>${t('Sonda nám pošle zprávu dřív, než si změny všimne kdokoli jiný. Do terénu pak jedeme s jasným cílem.')}</p>${QUOTE.replace('say__q', 'say__q say__q--end')}</blockquote>
   </figure>`
-  if (s.id === 'sanace') return `<ul class="sgrid" role="list">${SANACE.map((c) => `<li class="scard ${c.img ? 'scard--img' : ''} ${c.wide ? 'scard--wide' : ''}" tabindex="0">
+  if (s.id === 'sanace') return `<ul class="sgrid" role="list">${SANACE.map((c) => `<li class="scard ${c.img ? 'scard--img' : ''} ${c.wide ? 'scard--wide' : ''} ${c.more ? 'scard--more' : ''}" ${c.more ? 'tabindex="0"' : ''}>${c.more ? `<span class="scard__hint" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></span>` : ''}
       ${c.img ? img(c.img, { alt: '', sizes: '240px' }) : ''}
       <div class="scard__front"><h4>${t(c.h)}</h4><p>${t(c.p)}</p></div>
-      <div class="scard__more"><b>Víte, že…</b><p>${t(c.more)}</p></div>
+      ${c.more ? `<div class="scard__more"><b>Víte, že…</b><p>${t(c.more)}</p></div>` : ''}
     </li>`).join('')}</ul>`
   if (s.id === 'data') return czMap()
   return ''
