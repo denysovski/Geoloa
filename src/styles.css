@@ -1519,3 +1519,9 @@ html:not(.js) .hero__veil { display: none; }
 }
 @media (max-width: 700px) { .btns--fund .btn__icon { display: none; } .btns--fund .btn, .btns--fund .btn--primary { justify-content: center; padding: 6px 12px; white-space: nowrap; font-size: 14px; } }
 .mfig > img[src*="cow"] { object-position: 50% 84% !important; }
+/* průzkum: obyčejné odrážky a svislá čára */
+.flowr { gap: 0; }
+.flowr__mark { margin-right: clamp(26px, 3vw, 40px); }
+.flowr__list { padding-left: clamp(26px, 3vw, 40px); border-left: 1px solid var(--line); gap: 12px; }
+.flowr__dot { width: 6px; height: 6px; border-radius: 50%; -webkit-mask: none; mask: none; background: var(--green); }
+@media (max-width: 600px) { .flowr__mark { width: 76px; margin-right: 18px; } .flowr__list { padding-left: 18px; gap: 8px; font-size: 14px; } .flowr__list li { gap: 10px; line-height: 1.35; } }
