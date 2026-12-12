@@ -39,23 +39,7 @@ Hero, data cards, the team arranged around the heading, and the full screen menu
 - Content protection against text copying and image dragging
 - Responsive from 360 px, tested at 360, 390, 768, 1024, 1440 and 1920 px
 - Accessibility checked with axe-core with zero violations, respects reduced motion
-
-## Colours and type
-
-![Palette](docs/palette.png)
-
-- Paper `#F4F6F3`, Ink `#0E1D1A`, Green `#1E6A4C`, Blue `#18496B`, Deep `#0B2A2B`, Mint `#9FD9B9`
-- Hanken Grotesk in weights 300, 400 and 500, self hosted
-
-## Getting started
-
-```
-npm install
-npm run dev
-npm run build
-```
-
-The build creates a `dist` folder with prerendered pages, a sitemap, robots.txt and llms.txt. It deploys to GitHub Pages automatically through GitHub Actions.
+- Colours `#F4F6F3` `#0E1D1A` `#1E6A4C` `#18496B` `#0B2A2B` `#9FD9B9`, typeface Hanken Grotesk
 
 ## Credits
 
