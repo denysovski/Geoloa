@@ -1,105 +1,105 @@
 <p align="center"><img src="docs/logo.png" alt="Geoloa" width="600"></p>
 
 <p align="center">
-  Koncept prémiového webu pro českou firmu, která mapuje, měří a chrání podzemní i povrchové vody.
+  A premium website concept for a Czech company that maps, measures and protects groundwater and surface water.
   <br>
-  <a href="https://denysovski.github.io/Geoloa/"><b>Živá ukázka</b></a>
+  <a href="https://denysovski.github.io/Geoloa/"><b>Live demo</b></a>
 </p>
 
-## O projektu
+## About
 
-Geoloa je smyšlená firma z Brna: hydrogeologové, chemici, terénní technici a datoví analytici. Web má během pár vteřin ukázat, kdo za firmou stojí, co umí a jak ji oslovit. Je to portfolio projekt, firma, lidé i kontakty jsou vymyšlené, údaje o stavu vod v Česku jsou citované ze skutečných zdrojů.
+Geoloa is a fictional company from Brno: hydrogeologists, chemists, field technicians and data analysts. Within a few seconds, the website shows who is behind the company, what it does and how to get in touch. This is a portfolio project. The company, people and contacts are made up, while the figures about water quality in Czechia are cited from real sources. The site itself is in Czech.
 
-Jednostránková aplikace ve Vite a vanilla JavaScriptu, s předrenderovanými stránkami pro rychlé první načtení a SEO. Plynulý scroll přes Lenis, animace přes GSAP a IntersectionObserver.
+It is a single page application built with Vite and vanilla JavaScript, with prerendered pages for a fast first load and SEO. Smooth scrolling comes from Lenis, animations from GSAP and IntersectionObserver.
 
-## Ukázky z desktopu
+## Desktop showcase
 
-Úvodní obrazovka. Nápis Geoloa vyjede zpoza kopce, stránka se ukáže až po načtení obou vrstev fotky.
+The hero. The Geoloa wordmark rises from behind the hill, and the page appears only once both photo layers have loaded.
 
-![Úvodní obrazovka](docs/01-hero.jpg)
+![Hero](docs/01-hero.jpg)
 
-Mise firmy s přepínačem oblastí a mozaikou fotek s informačními bublinami.
+The company mission with a topic switcher and a photo mosaic with info bubbles.
 
-![Mise](docs/02-mise.jpg)
+![Mission](docs/02-mise.jpg)
 
-Proč na tom záleží. Tři datové karty se skutečnými čísly, každá vede na článek se zdroji.
+Why it matters. Three data cards with real figures, each linking to an article with sources.
 
-![Datové karty](docs/03-data.jpg)
+![Data cards](docs/03-data.jpg)
 
-Co v laboratoři měříme. Mozaika ukazatelů s texturami, karta pesticidů po najetí odkryje text Víte, že.
+What the lab measures. A mosaic of indicators with textures. The pesticides card reveals a "Did you know" fact on hover.
 
-![Rozbory](docs/04-rozbory.jpg)
+![Lab analyses](docs/04-rozbory.jpg)
 
-Služby jako karty, které se při scrollu vrství. Monitoring s citací terénního technika a počítadlem sond.
+Services as cards that stack while scrolling. Water quality monitoring with a quote from a field technician and a probe counter.
 
-![Monitoring kvality vod](docs/05-monitoring.jpg)
+![Water quality monitoring](docs/05-monitoring.jpg)
 
-Data, mapy a modely. Skutečný obrys Česka s řekami a pobočkami, které po najetí ukážou adresu a fotku.
+Data, maps and models. A real outline of Czechia with rivers and branch offices that show an address and a photo on hover.
 
-![Mapa poboček](docs/06-mapa.jpg)
+![Branch map](docs/06-mapa.jpg)
 
-Tým v bublinách. Po kliknutí se kolem člověka objeví kontakty a odkaz na jeho profil.
+The team in bubbles. Clicking a person reveals their contacts and a link to their profile.
 
-![Tým](docs/07-tym.jpg)
+![Team](docs/07-tym.jpg)
 
-Vybrané projekty ve slideru s rostoucí kartičkou výsledku.
+Selected projects in a slider with a growing result card.
 
-![Projekty](docs/08-projekty.jpg)
+![Projects](docs/08-projekty.jpg)
 
-Veřejná sbírka Pramen s počítadlem částky, lištou podle skutečného stavu a citací dárkyně.
+The Pramen public fundraiser with an animated amount, a progress bar matching the real total and a donor quote.
 
-![Sbírka](docs/09-sbirka.jpg)
+![Fundraiser](docs/09-sbirka.jpg)
 
-Časté dotazy, vždy otevřená jen jedna odpověď.
+FAQ, with only one answer open at a time.
 
-![Časté dotazy](docs/10-faq.jpg)
+![FAQ](docs/10-faq.jpg)
 
-Články se otevírají v okně nad stránkou, s autorem, datem a zdroji.
+Articles open in a dialog over the page, with author, date and sources.
 
-![Článek](docs/11-clanek.jpg)
+![Article](docs/11-clanek.jpg)
 
-Dotace a granty na stránce O nás. Otevřený projekt má zelený řádek, popis, výstupy a fotky.
+Grants on the About page. The open project has a green row, a description, outputs and photos.
 
-![Dotace](docs/12-dotace.jpg)
+![Grants](docs/12-dotace.jpg)
 
-Každá služba má vlastní podstránku s postupem, výstupy, dotazy a výzvou ke kontaktu.
+Each service has its own subpage with the process, deliverables, questions and a call to action.
 
-![Podstránka služby](docs/13-sluzba.jpg)
+![Service subpage](docs/13-sluzba.jpg)
 
-Kontakt s fotkou nahoře a nouzovou linkou hned vedle formuláře.
+Contact page with a photo header and an emergency line right next to the form.
 
-![Kontakt](docs/14-kontakt.jpg)
+![Contact](docs/14-kontakt.jpg)
 
-Formulář se ptá jen na to, co se hodí k vybranému tématu, s plovoucími popisky polí.
+The form asks only what fits the chosen topic, with floating field labels.
 
-![Formulář](docs/15-formular.jpg)
+![Form](docs/15-formular.jpg)
 
-## Mobil
+## Mobile
 
-Úvod, datové karty, tým kolem nadpisu a menu přes celou obrazovku.
+Hero, data cards, the team arranged around the heading, and the full screen menu.
 
-![Mobilní verze](docs/16-mobil.jpg)
+![Mobile](docs/16-mobil.jpg)
 
-## Co web umí
+## Features
 
-- Předrenderované stránky Úvod, O nás, Novinky, Kontakt a čtyři podstránky služeb
-- Plynulé přechody mezi stránkami bez znovunačtení
-- Navigace, která se při scrollu dolů schová a nahoru vrátí, nahoře průhledná přes fotku
-- Vrstvení karet služeb při scrollu, počítadla čísel, která se rozběhnou až po zobrazení karty
-- Mapa Česka z otevřených dat s řekami a pobočkami
-- Formulář s výběrem tématu, nahlášení havárie s nonstop linkou
-- Ochrana obsahu proti kopírování textu a přetahování obrázků
-- Responzivní od 360 px, testováno na 360, 390, 768, 1024, 1440 a 1920 px
-- Přístupnost ověřená přes axe-core bez chyb, respektuje omezení pohybu
+- Prerendered pages: Home, About, News, Contact and four service subpages
+- Smooth page transitions without reloads
+- Navigation that hides when scrolling down and returns when scrolling up, transparent over the hero photo
+- Stacking service cards, counters that start only after their card has appeared
+- A map of Czechia from open data with rivers and branch offices
+- A topic based contact form, including pollution reporting with a 24/7 line
+- Content protection against text copying and image dragging
+- Responsive from 360 px, tested at 360, 390, 768, 1024, 1440 and 1920 px
+- Accessibility checked with axe-core with zero violations, respects reduced motion
 
-## Barvy a písmo
+## Colours and type
 
-![Paleta](docs/palette.png)
+![Palette](docs/palette.png)
 
 - Paper `#F4F6F3`, Ink `#0E1D1A`, Green `#1E6A4C`, Blue `#18496B`, Deep `#0B2A2B`, Mint `#9FD9B9`
-- Písmo Hanken Grotesk v řezech 300, 400 a 500, hostované přímo na webu
+- Hanken Grotesk in weights 300, 400 and 500, self hosted
 
-## Spuštění
+## Getting started
 
 ```
 npm install
@@ -107,14 +107,14 @@ npm run dev
 npm run build
 ```
 
-Build vytvoří složku `dist` s předrenderovanými stránkami, sitemapou, robots.txt a llms.txt. Na GitHub Pages se nasazuje automaticky přes GitHub Actions.
+The build creates a `dist` folder with prerendered pages, a sitemap, robots.txt and llms.txt. It deploys to GitHub Pages automatically through GitHub Actions.
 
-## Zdroje
+## Credits
 
-- Fotografie z Unsplash, autoři jsou uvedení na webu v patičce pod odkazem Autoři fotek
-- Obrys Česka z [Natural Earth](https://www.naturalearthdata.com/), řeky z [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers) (WWF)
-- Údaje o stavu vod z veřejných zpráv ČHMÚ a MŽP, zdroje jsou u každého článku
+- Photos from Unsplash, the authors are listed on the site under "Autoři fotek" in the footer
+- Outline of Czechia from [Natural Earth](https://www.naturalearthdata.com/), rivers from [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers) (WWF)
+- Water quality figures from public reports by ČHMÚ and the Czech Ministry of the Environment, sources are listed with each article
 
-## Postaveno s ProUI
+## Built with ProUI
 
-Web vznikl podle mého playbooku [ProUI](https://github.com/denysovski/proui): pravidla pro typografii, barvy, pohyb, přístupnost a výkon.
+The site follows my playbook [ProUI](https://github.com/denysovski/proui): rules for typography, colour, motion, accessibility and performance.
