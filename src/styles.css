@@ -1338,7 +1338,7 @@ html:not(.js) .hero__veil { display: none; }
 .by time { color: #fff !important; }
 .by img { width: 34px; height: 34px; }
 @media (max-width: 700px) { .row__date .by { font-size: 14px; } .row__date .by img { width: 30px; height: 30px; } }
-.js .hero__word .line > span { animation: rise 1.4s cubic-bezier(.22,1,.36,1) 1.5s both; }
+.js .hero__word .line > span { animation: rise 1.4s cubic-bezier(.22,1,.36,1) .8s both; }
 /* pozadí za kopcem tmavší, kopec a nápis vyniknou */
 .hero__media img { filter: brightness(.72) saturate(.95); }
 .widget--sky .widget__value { position: relative; z-index: 1; display: inline-block; justify-self: start; align-self: start; width: max-content; padding: .1em .32em .14em; margin-left: -.22em; border-radius: 999px; background: #fff; box-shadow: 0 18px 40px -22px rgba(24,73,107,.45); }
@@ -1612,7 +1612,7 @@ html:not(.js) .hero__veil { display: none; }
 }
 @media (max-width: 600px) { .hero__bottom { grid-template-columns: 1fr 140px; } .proof { margin-bottom: -6px; } }
 @keyframes riseM { from { translate: 0 calc(105% + 200px); } to { translate: 0 0; } }
-@media (max-width: 700px) { .js .hero__word .line > span { animation: riseM 1s cubic-bezier(.22,1,.36,1) 1.5s both; } }
+@media (max-width: 700px) { .js .hero__word .line > span { animation: riseM 1s cubic-bezier(.22,1,.36,1) .8s both; } }
 /* mobil: kompaktní karty služeb */
 @media (max-width: 600px) {
   .stack__media { min-height: 0; height: 150px; margin: 8px 8px 0; }
