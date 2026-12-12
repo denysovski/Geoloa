@@ -758,7 +758,7 @@ function czMap() {
       <path class="czmap__r1" d="${M.rivers[1]}"/><path class="czmap__r2" d="${M.rivers[2]}"/><path class="czmap__r3" d="${M.rivers[3]}"/>
       <path class="czmap__edge" d="${M.border}"/>
     </svg>
-    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" tabindex="0" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%" aria-label="${s.name}: ${s.what}, ${s.addr}">
+    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%"><span class="sr-only">${s.name}: ${t(s.what)}, ${t(s.addr)}</span>
       <span class="czpin__dot"></span>${['Praha', 'Brno'].includes(s.name) ? `<span class="czpin__city" aria-hidden="true">${s.name}</span>` : ''}
       <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b><span>${s.name}, ${t(s.addr)}</span><span class="czpin__img">${img(s.img, { alt: '', sizes: '160px' })}</span></span>
     </span>` }).join('')}
