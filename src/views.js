@@ -489,7 +489,7 @@ export function home() {
       </div>
       <ul class="funded" role="list">${fund.funded.map((f) => `<li><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}</ul>
       <p class="fund__next">${t(fund.next)}</p>
-      <div class="btns btns--fund">${btn('Přispět do sbírky', L('kontakt/?typ=sbirka'), { ic: 'arrow' })}${btn('Co jsme už postavili', L('novinky/?clanek=pramen-dvanacta-studanka'), { v: 'ghost', attrs: 'data-article="pramen-dvanacta-studanka"' })}</div>
+      <div class="btns btns--fund">${btn('Přispět do sbírky', L('kontakt/?typ=sbirka'), { ic: 'arrow' })}${btn('Jiné projekty', L('novinky/?clanek=pramen-dvanacta-studanka'), { v: 'ghost', attrs: 'data-article="pramen-dvanacta-studanka"' })}</div>
     </div>
   </div>
 </section>
