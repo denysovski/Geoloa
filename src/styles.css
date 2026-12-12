@@ -1657,3 +1657,13 @@ html:not(.js) .hero__veil { display: none; }
   .crew .pb:nth-child(even) { margin-top: 0; }
 }
 @media (max-width: 700px) { .crew { height: 740px; } .crew__center { top: 47%; width: 48%; } }
+@media (max-width: 600px) {
+  .stack__media { height: 140px; margin: 10px 10px 0; }
+  .stack__body { padding: 24px 24px 26px; gap: 14px; }
+  .stack__body > p { margin-bottom: 2px; }
+  .mchips { margin-bottom: 6px; }
+  .tone-ink .say { margin: 6px 0 10px; }
+  .say__bubble { padding: 14px 36px 14px 42px; }
+  .stack__body .btn { margin-top: 6px; }
+}
+@media (max-width: 600px) { .mchips li { padding: 6px 11px; font-size: 12px; } .stack__body .btn { margin-top: 2px; } }
