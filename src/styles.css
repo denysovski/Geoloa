@@ -1613,3 +1613,35 @@ html:not(.js) .hero__veil { display: none; }
 @media (max-width: 600px) { .hero__bottom { grid-template-columns: 1fr 140px; } .proof { margin-bottom: -6px; } }
 @keyframes riseM { from { translate: 0 calc(105% + 200px); } to { translate: 0 0; } }
 @media (max-width: 700px) { .js .hero__word .line > span { animation: riseM 1s cubic-bezier(.22,1,.36,1) 1.5s both; } }
+/* mobil: kompaktní karty služeb */
+@media (max-width: 600px) {
+  .stack__media { min-height: 0; height: 150px; margin: 8px 8px 0; }
+  .stack__body { padding: 18px 18px 20px; gap: 12px; }
+  .stack__body .h3 { font-size: 22px; }
+  .stack__body > p { font-size: 14.5px; line-height: 1.5; }
+  .stack__body .btn { min-height: 42px; font-size: 14px; padding-left: 18px; gap: 10px; }
+  .stack__body .btn .btn__icon { width: 30px; height: 30px; }
+  .stack__media .mini, .stack__media :is(.mini--tr, .mini--bl, .mini--br) { min-width: 128px; padding: 8px 10px; right: 8px; bottom: 8px; }
+  .stack__media .mini .mini__value { font-size: 18px; }
+  .stack__media .mini .mini__label { font-size: 10.5px; }
+  .mchips { gap: 6px; }
+  .mchips li { padding: 7px 12px; font-size: 12.5px; border-radius: 999px; }
+  .tone-ink .say { margin: 4px 0 6px; gap: 8px; }
+  .say__who img { width: 34px; height: 34px; }
+  .say__who b { font-size: 13.5px; }
+  .say__who span { font-size: 12px; }
+  .say__bubble { padding: 12px 34px 12px 40px; border-radius: 6px 16px 16px 16px; }
+  .say__bubble p { font-size: 13px; line-height: 1.45; }
+  .say__q { width: 16px; height: 12px; left: 14px; top: 15px; }
+  .say__q--end { left: auto; top: auto; right: 12px; bottom: 13px; }
+  .flowr__mark { width: 64px; margin-right: 14px; }
+  .flowr__list { padding-left: 14px; font-size: 13px; gap: 6px; }
+  .sgrid { gap: 8px; }
+  .scard { min-height: 96px; padding: 12px; border-radius: 14px; }
+  .scard--wide { min-height: 0; }
+  .scard h4 { font-size: 14px; }
+  .scard p { font-size: 12px; }
+  .scard__hint { width: 24px; height: 24px; top: 8px; right: 8px; }
+  .czmap { margin: 0; }
+  .czpin__city { font-size: 11px; }
+}
