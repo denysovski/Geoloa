@@ -18,7 +18,7 @@ const t = (s) => nb(esc(s))
 /* ---------- obrázky ---------- */
 const IMG = {
   valleyhero: [2400, 1600, 1920], bluelake: [2400, 1600, 1920], cattle: [2400, 1600, 1920], tlake3: [2400, 1600, 1920],
-  family: [1280, 854], cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
+  family: [1280, 854], alpine: [1344, 767, 1344], cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
   tlake1: [2400, 3600, 1920], tlake2: [2400, 3600, 1920], valleyroad: [2400, 4267, 1920],
 }
 const FOCUS = { family: '50% 30%', cow: '50% 72%', rockpeople: '68% 66%', forestwater: '55% 62%', road: '50% 62%', tlake1: '50% 70%', tlake2: '50% 62%', valleyroad: '50% 72%', cattle: '50% 62%', bluelake: '50% 60%', tlake3: '50% 60%' }
@@ -297,7 +297,7 @@ export function personShell() {
 
 /* ---------- ÚVOD ---------- */
 export const daysLeft = (end) => Math.max(0, Math.ceil((new Date(end + 'T00:00:00') - new Date()) / 864e5))
-const heroLayer = (k, alt, cls) => `<img class="${cls}" src="${B}img/${k}-1920.webp" srcset="${[640, 1280, 1920, 2352].map((w) => `${B}img/${k}-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="2400" height="1600" alt="${esc(alt)}" fetchpriority="high" decoding="async">`
+const heroLayer = (k, alt, cls) => `<img class="${cls}" src="${B}img/${k}-1344.webp" srcset="${[640, 1280, 1344].map((w) => `${B}img/${k}-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1344" height="756" alt="${esc(alt)}" fetchpriority="high" decoding="async">`
 const MISSION = [
   { id: 'podzemni', tab: 'Podzemní vody', title: 'Chráníme vodu, kterou pijeme ze studní a vrtů.', cards: [['Čisté zdroje pitné vody', 'Hlídáme studny, prameny a vrty, ze kterých pijí obce i domácnosti.'], ['Monitoring vrtů a pramenů', 'Měříme hladinu i kvalitu, ručně i online sondami.'], ['Ochranná pásma', 'Navrhujeme pásma, která zdroj ochrání před znečištěním.']] },
   { id: 'povrchove', tab: 'Povrchové vody', title: 'Hlídáme řeky, potoky a rybníky.', cards: [['Méně dusičnanů a pesticidů', 'S farmáři hledáme hospodaření, které vodu v krajině chrání.'], ['Fosfor a sinice', 'Zjistíme, odkud živiny přitékají, a navrhneme, jak je zadržet.'], ['Havarijní služba', 'Při úniku znečištění jsme na místě do čtyř hodin.']] },
@@ -319,7 +319,7 @@ export function home() {
   const pct = Math.round((fund.raised / fund.goal) * 100)
   return `
 <section class="hero" aria-labelledby="hero-h">
-  <div class="hero__media">${heroLayer('heroful', 'Zelené horské údolí pod zataženými vrcholy', 'hero__img')}</div>
+  <div class="hero__media">${heroLayer('heroful', 'Zasněžené horské štíty nad jezerem a travnatým hřbetem', 'hero__img')}</div>
   <div class="hero__shade" aria-hidden="true"></div>
   <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
   <div class="hero__hill" aria-hidden="true">${heroLayer('herohill', '', 'hero__img')}<span class="hero__hillshade"></span></div>

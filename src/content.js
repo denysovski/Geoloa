@@ -58,11 +58,11 @@ export const services = [
     title: 'Hydrogeologický průzkum',
     text: 'Zjistíme, kolik vody v území je, odkud přitéká a jak je zranitelná. Podklady pro studny, odběry i stavby.',
     items: ['Průzkumné a monitorovací vrty', 'Čerpací zkoušky', 'Posudky k povolení odběru', 'Ochranná pásma zdrojů'],
-    img: 'road',
+    img: 'alpine',
     tone: 'paper',
     page: {
       lead: 'Než se začne vrtat nebo stavět, potřebujete vědět, co je pod zemí. Zjistíme, kolik vody v území je, jak rychle se doplňuje a co ji ohrožuje.',
-      img: 'valleyhero',
+      img: 'alpine',
       steps: [
         ['Rešerše a obhlídka', 'Projdeme geologické mapy, archivní vrty a data ČHMÚ. Pak se podíváme přímo na místo.'],
         ['Průzkumný vrt', 'Navrhneme hloubku a umístění vrtu a dohlížíme na jeho provedení i vystrojení.'],

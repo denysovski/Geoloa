@@ -135,9 +135,9 @@ function heroHill() {
   const hs = $('.hero__hillshade', hero)
   if (hs) hs.style.setProperty('--hillmask', `url(${$('.hero__hill img', hero).currentSrc || $('.hero__hill img', hero).src})`)
   const set = () => {
-    const w = hero.clientWidth, h = hero.clientHeight, s = Math.max(w / 2400, h / 1600), r = w / h
+    const w = hero.clientWidth, h = hero.clientHeight, s = Math.max(w / 1344, h / 756), r = w / h
     const bt = $('.hero__bottom', hero).offsetTop + ($('.hero__claim', hero)?.offsetTop || 0) - 12
-    hero.style.setProperty('--hill', `${Math.round(Math.min(1600 * s * (r < 0.8 ? 0.45 : r < 1.2 ? 0.48 : 0.52), bt))}px`)
+    hero.style.setProperty('--hill', `${Math.round(Math.min(756 * s * (r < 0.8 ? 0.535 : r < 1.2 ? 0.575 : 0.63), bt))}px`)
   }
   set()
   const ro = new ResizeObserver(set); ro.observe(hero); cleanups.push(() => ro.disconnect())
@@ -607,10 +607,10 @@ function countUp(root) {
     const live = $('.cnt__live', c)
     $('.cnt__ghost', c).textContent = fmt(num)
     if (reduce) { live.textContent = fmt(num); return }
-    const dur = 1600, t0 = performance.now()
+    const dur = num > 10000 ? 2600 : 1800, t0 = performance.now()
     const step = (now) => {
       const p = Math.min(1, Math.max(0, (now - t0) / dur))
-      const e = 1 - Math.pow(1 - p, 3)
+      const e = 1 - Math.pow(1 - p, 5)
       live.textContent = fmt(from + (num - from) * e)
       if (p < 1) requestAnimationFrame(step)
     }
