@@ -414,7 +414,7 @@ export function home() {
                     <h3 class="h3">${t(s.title)}</h3>
           <p>${t(s.text)}</p>
           ${svcExtra(s)}
-          ${btn('Více o službě', L('sluzby/' + s.id + '/'), { v: s.tone === 'deep' || s.tone === 'blue' ? 'light' : 'primary', ic: 'arrow' })}
+          ${btn('Více o službě', L('sluzby/' + s.id + '/'), { v: ['deep', 'blue', 'ink'].includes(s.tone) ? 'light' : 'primary', ic: 'arrow' })}
         </div>
         <div class="stack__media">${img(s.img, { alt: '', sizes: '(max-width: 900px) 100vw, 45vw' })}
           <div class="mini mini--${MINIPOS[i]}"><span class="mini__label">${t(s.widget.label)}</span><span class="mini__value"><span class="cnt" data-to="${s.widget.value}"><span class="cnt__ghost" aria-hidden="true">${s.widget.value}</span><span class="cnt__live">${s.widget.value}</span></span>${s.widget.unit ? `<span class="unit">${s.widget.unit}</span>` : ''}</span><span class="mini__bar"><i style="--w:${s.widget.p}%"></i></span></div>
@@ -770,11 +770,11 @@ function svcExtra(s) {
     <div class="flowr__mark" style="--m:url(${B}brand/mark.svg)" role="img" aria-label="Logo Geoloa s fotkou kapek na listu"><img src="${B}img/leafdrop.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div>
     <ul class="flowr__list" role="list">${s.items.map((x) => `<li><span class="flowr__dot" style="--m:url(${B}brand/mark.svg)" aria-hidden="true"></span>${t(x)}</li>`).join('')}</ul>
   </div>`
-  if (s.id === 'monitoring') return `<figure class="say">
+  if (s.id === 'monitoring') return `<ul class="mchips" role="list">${s.items.slice(0, 3).map((x) => `<li>${t(x)}</li>`).join('')}</ul>
+  <figure class="say">
     <figcaption class="say__who"><img src="${B}img/team/ondrej-av.webp" width="48" height="48" alt="" loading="lazy"><span><b>Ondřej Malý</b>Terénní technik</span></figcaption>
-    <blockquote class="say__bubble">${QUOTE}<p>${t('Sonda nám pošle zprávu dřív, než si změny všimne kdokoli jiný. Do terénu pak jedeme s jasným cílem.')}</p></blockquote>
-  </figure>
-  <ul class="ticks" role="list">${s.items.slice(0, 3).map((x) => `<li>${icon('check')}${t(x)}</li>`).join('')}</ul>`
+    <blockquote class="say__bubble">${QUOTE}<p>${t('Sonda nám pošle zprávu dřív, než si změny všimne kdokoli jiný. Do terénu pak jedeme s jasným cílem.')}</p>${QUOTE.replace('say__q', 'say__q say__q--end')}</blockquote>
+  </figure>`
   if (s.id === 'sanace') return `<ul class="sgrid" role="list">${SANACE.map((c) => `<li class="scard ${c.img ? 'scard--img' : ''} ${c.wide ? 'scard--wide' : ''}" tabindex="0">
       ${c.img ? img(c.img, { alt: '', sizes: '240px' }) : ''}
       <div class="scard__front"><h4>${t(c.h)}</h4><p>${t(c.p)}</p></div>

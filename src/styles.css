@@ -1525,3 +1525,17 @@ html:not(.js) .hero__veil { display: none; }
 .flowr__list { padding-left: clamp(26px, 3vw, 40px); border-left: 1px solid var(--line); gap: 12px; }
 .flowr__dot { width: 6px; height: 6px; border-radius: 50%; -webkit-mask: none; mask: none; background: var(--green); }
 @media (max-width: 600px) { .flowr__mark { width: 76px; margin-right: 18px; } .flowr__list { padding-left: 18px; gap: 8px; font-size: 14px; } .flowr__list li { gap: 10px; line-height: 1.35; } }
+/* monitoring: tmavá karta, štítky, citace */
+.tone-ink .stack__card { background: var(--ink); color: #fff; }
+.tone-ink .stack__body > p { color: rgba(255,255,255,.86); opacity: 1; }
+.mchips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 460px; }
+.mchips li { padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 14.5px; line-height: 1.35; color: #fff; }
+.mchips li:nth-child(3) { grid-column: 1 / -1; }
+.tone-ink .say { margin-top: 14px; }
+.tone-ink .say__who b { color: #fff; }
+.tone-ink .say__who span { color: rgba(255,255,255,.7); }
+.say__bubble { padding: 18px 58px 18px 58px; }
+.say__q--end { left: auto; top: auto; right: 18px; bottom: 18px; rotate: 180deg; }
+.tone-ink .say { margin-bottom: 18px; }
+.tone-ink .say__bubble { background: #fff; }
+@media (max-width: 600px) { .say__bubble { padding: 16px 40px 16px 48px; } .say__q { width: 20px; height: 15px; left: 16px; top: 18px; } .say__q--end { left: auto; top: auto; right: 14px; bottom: 16px; } .mchips li { padding: 10px 12px; font-size: 13.5px; } }

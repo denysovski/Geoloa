@@ -84,7 +84,7 @@ export const services = [
     text: 'Vzorkujeme, měříme a vyhodnocujeme. Výsledky z laboratoře i online sond máte v jednom přehledu.',
     items: ['Vzorkování podzemních a povrchových vod', 'Laboratorní rozbory', 'Online sondy s alarmem', 'Roční zprávy pro úřady'],
     img: 'forestwater',
-    tone: 'mint',
+    tone: 'ink',
     page: {
       lead: 'Pravidelně vzorkujeme podzemní i povrchové vody, rozbory děláme ve vlastní laboratoři a online sondy hlásí změny hned, jak nastanou.',
       img: 'forestwater',
