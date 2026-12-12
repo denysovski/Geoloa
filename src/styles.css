@@ -1645,3 +1645,15 @@ html:not(.js) .hero__veil { display: none; }
   .czmap { margin: 0; }
   .czpin__city { font-size: 11px; }
 }
+/* mobil: menší plus, tým v kruhu jako logo */
+@media (max-width: 700px) {
+  .info__btn { width: 30px; height: 30px; }
+  .info__btn .ico { width: 15px; height: 15px; }
+  .crew { height: 660px; }
+  .crew .pb { width: 62px !important; height: 62px !important; }
+  .crew .pb__name { width: 84px; top: calc(100% + 6px); font-size: 10.5px; }
+  .crew .pb__name b { font-size: 12.5px; }
+  .crew__center { width: 50%; top: 50%; }
+  .crew .pb:nth-child(even) { margin-top: 0; }
+}
+@media (max-width: 700px) { .crew { height: 740px; } .crew__center { top: 47%; width: 48%; } }

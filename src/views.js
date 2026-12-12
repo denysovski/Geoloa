@@ -39,6 +39,7 @@ const I = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   left: '<path d="M14.5 5.5L8 12l6.5 6.5"/>',
   ext: '<path d="M8 16L16 8M9 8h7v7"/>',
+  waves: '<path d="M3 9c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0M3 14c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0M3 19c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0"/>',
   drop: '<path d="M12 3.5c3.5 4.3 6 7.6 6 10.6a6 6 0 0 1-12 0c0-3 2.5-6.3 6-10.6z"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/>',
   person: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.3-3.3 3.8-5 7-5s5.7 1.7 7 5"/>',
@@ -234,7 +235,7 @@ const SOC = {
   in: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6S16 11.3 16 13v3"/>',
 }
 const soc = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SOC[n]}</svg>`
-const MSPOTS = [[20, 12], [55, 8], [85, 16], [13, 48], [88, 50], [19, 77], [54, 83], [84, 75]]
+const MSPOTS = [[50, 7], [81, 18], [90, 45], [81, 72], [50, 83], [19, 72], [10, 45], [19, 18]]
 const SPOTS = [[12, 20, 148], [33, 80, 122], [8, 68, 108], [70, 15, 132], [90, 52, 116], [68, 80, 140], [36, 14, 96], [92, 15, 92]]
 const ANG = [[-200, -130, -60, 10], [-185, -110, -40, 30], [-170, -100, -30, 40], [-195, -120, -55, 15]]
 const SIZ = [[52, 38, 46, 34], [38, 54, 34, 46], [46, 34, 54, 40], [34, 48, 40, 54]]
@@ -373,7 +374,7 @@ export function home() {
         ${info('Louky, meze a remízky zpomalují odtok vody z krajiny a pomáhají jí vsakovat do půdy.', 'tr')}
       </figure>
       <figure class="mfig">${img('cow', { alt: 'Kráva stojící v mělké vodě horského jezera', sizes: '(max-width: 900px) 50vw, 25vw' })}
-        ${info('Jezera a nádrže sledujeme kvůli živinám. Fosfor z krajiny je hlavní příčinou sinic.', 'bl')}
+        ${info('Jezera a nádrže sledujeme kvůli živinám. Fosfor z krajiny je hlavní příčinou sinic.', 'tr')}
       </figure>
       <figure class="mfig">${img('rockpeople', { alt: 'Lidé na skále uprostřed tyrkysového jezera', sizes: '(max-width: 900px) 50vw, 25vw' })}
         <div class="mfig__stat mfig__stat--sm"><strong>11</strong><span>krajů s projekty</span></div>
@@ -387,7 +388,7 @@ export function home() {
   ${head('Proč na tom <em>záleží</em>', 'Kvalita vod v Česku se zlepšuje jen pomalu. Nejčastěji ji zatěžují živiny, pesticidy a dusíkaté látky ze zemědělství.').replace('class="h2"', 'class="h2" id="facts-h"')}
   <div class="widgets">
     <article class="widget widget--green">
-      <div class="widget__top"><span class="widget__ico">${icon('drop')}</span><span class="widget__tag">Povrchové vody</span></div>
+      <div class="widget__top"><span class="widget__ico">${icon('waves')}</span><span class="widget__tag">Povrchové vody</span></div>
       <p class="widget__label">${t('Profily povrchových vod s nálezem pesticidů')}</p>
       <div class="widget__foot"><p class="widget__value">${odo('93,9')}<span class="unit">%</span></p>${wbtn('pesticidy-v-povrchovych-vodach')}</div>
     </article>
