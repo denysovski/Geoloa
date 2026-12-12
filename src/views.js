@@ -3,6 +3,7 @@ import {
   intents, jobs, timeline, values, articles, photoCredits,
 } from './content.js'
 import { markBox, markPath } from './mark.js'
+import { CZMAP } from './czmap.js'
 
 // Base path (Vite BASE_URL v prohlížeči, při prerenderu nastaví skript)
 let B = '/'
@@ -233,6 +234,7 @@ const SOC = {
   in: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6S16 11.3 16 13v3"/>',
 }
 const soc = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SOC[n]}</svg>`
+const MSPOTS = [[20, 12], [55, 8], [85, 16], [13, 48], [88, 50], [19, 77], [54, 83], [84, 75]]
 const SPOTS = [[12, 20, 148], [33, 80, 122], [8, 68, 108], [70, 15, 132], [90, 52, 116], [68, 80, 140], [36, 14, 96], [92, 15, 92]]
 const ANG = [[-200, -130, -60, 10], [-185, -110, -40, 30], [-170, -100, -30, 40], [-195, -120, -55, 15]]
 const SIZ = [[52, 38, 46, 34], [38, 54, 34, 46], [46, 34, 54, 40], [34, 48, 40, 54]]
@@ -246,7 +248,7 @@ export function crew() {
     ${btn('Více o týmu', L('o-nas/#tym'), { v: 'green' })}
   </div>
   ${team.map((p, i) => { const [x, y, s] = SPOTS[i]; return `
-  <div class="pb" style="--x:${x}%;--y:${y}%;--sz:${s}px;--o:${order[i]}">
+  <div class="pb" style="--x:${x}%;--y:${y}%;--mx:${MSPOTS[i][0]}%;--my:${MSPOTS[i][1]}%;--sz:${s}px;--o:${order[i]}">
     <button class="pb__face" type="button" aria-label="${esc(p.name)}, ${esc(p.role)}. Zobrazit kontakty" aria-expanded="false" data-pb>
       <img src="${B}img/team/${p.id}-head.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
     </button>
@@ -740,24 +742,26 @@ export function notFound() {
 /* ---------- doplňky karet služeb ---------- */
 const MINIPOS = ['tr', 'bl', 'br', 'bl']
 const QUOTE = '<svg class="say__q" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M0 24V14C0 5.8 4.6 1.1 12 0l1.4 3.3C9 4.6 6.9 7.2 6.6 11H12v13H0zm18 0V14c0-8.2 4.6-12.9 12-14l1.4 3.3C27 4.6 24.9 7.2 24.6 11H30v13H18z" fill="currentColor"/></svg>'
-const CZ = [[12.09,50.25],[12.3,50.4],[12.95,50.48],[13.5,50.66],[14.0,50.85],[14.3,50.88],[14.63,51.0],[14.82,50.87],[15.0,51.0],[15.2,50.98],[15.4,50.79],[15.85,50.67],[16.1,50.66],[16.3,50.66],[16.45,50.52],[16.2,50.42],[16.6,50.22],[16.85,50.35],[17.0,50.22],[17.15,50.35],[17.65,50.27],[17.75,50.08],[18.05,50.06],[18.3,49.95],[18.55,49.9],[18.85,49.52],[18.4,49.33],[18.1,49.07],[17.85,48.92],[17.5,48.81],[17.18,48.87],[16.95,48.62],[16.6,48.78],[16.3,48.75],[16.0,48.75],[15.55,48.92],[15.25,49.0],[15.0,49.0],[14.95,48.78],[14.7,48.59],[14.4,48.6],[14.05,48.6],[13.8,48.78],[13.4,49.05],[12.95,49.35],[12.55,49.65],[12.45,49.98],[12.2,50.1]]
-const PX = ([lo, la]) => [+((lo - 12) * 64.5 + 6).toFixed(1), +((51.1 - la) * 100 + 6).toFixed(1)]
-const MW = 460, MH = 272
 const SITES = [
-  { lo: 16.61, la: 49.19, name: 'Brno', what: 'Sídlo firmy a laboratoř', addr: 'Studničná 18 a Pramenná 4' },
-  { lo: 14.42, la: 50.08, name: 'Praha', what: 'Kancelář pro vodárny a úřady', addr: 'Na Výtoni 7' },
-  { lo: 15.59, la: 49.40, name: 'Jihlava', what: 'Terénní základna Vysočina', addr: 'Pod Studánkou 3' },
-  { lo: 17.25, la: 49.59, name: 'Olomouc', what: 'Terénní tým pro Moravu', addr: 'U Mlýnského potoka 12' },
-  { lo: 14.47, la: 48.97, name: 'České Budějovice', what: 'Monitoring jižních Čech', addr: 'Rybniční 21' },
+  { lo: 16.61, la: 49.19, name: 'Brno', what: 'Sídlo firmy a laboratoř', addr: 'Studničná 18 a Pramenná 4', img: 'rockpeople' },
+  { lo: 14.42, la: 50.08, name: 'Praha', what: 'Kancelář pro vodárny a úřady', addr: 'Na Výtoni 7', img: 'bluelake' },
+  { lo: 15.59, la: 49.40, name: 'Jihlava', what: 'Terénní základna Vysočina', addr: 'Pod Studánkou 3', img: 'cattle' },
+  { lo: 17.25, la: 49.59, name: 'Olomouc', what: 'Terénní tým pro Moravu', addr: 'U Mlýnského potoka 12', img: 'tlake2' },
+  { lo: 14.47, la: 48.97, name: 'České Budějovice', what: 'Monitoring jižních Čech', addr: 'Rybniční 21', img: 'forestwater' },
 ]
 function czMap() {
-  const d = 'M' + CZ.map((p) => PX(p).join(' ')).join('L') + 'Z'
+  const M = CZMAP
+  const PX = (lo, la) => [(lo - M.minx) * M.C * M.K + M.pad, (M.maxy - la) * M.K + M.pad]
   return `<div class="czmap">
-    <svg viewBox="0 0 ${MW} ${MH}" aria-hidden="true" focusable="false"><path d="${d}"/></svg>
-    ${SITES.map((s, i) => { const [x, y] = PX([s.lo, s.la]); return `<button type="button" class="czpin ${x / MW > .6 ? 'czpin--l' : ''}" style="--x:${(x / MW * 100).toFixed(2)}%;--y:${(y / MH * 100).toFixed(2)}%" aria-label="${s.name}: ${s.what}, ${s.addr}">
+    <svg viewBox="0 0 ${M.W} ${M.H}" aria-hidden="true" focusable="false">
+      <path class="czmap__land" d="${M.border}"/>
+      <path class="czmap__r1" d="${M.rivers[1]}"/><path class="czmap__r2" d="${M.rivers[2]}"/><path class="czmap__r3" d="${M.rivers[3]}"/>
+      <path class="czmap__edge" d="${M.border}"/>
+    </svg>
+    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" tabindex="0" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%" aria-label="${s.name}: ${s.what}, ${s.addr}">
       <span class="czpin__dot"></span>${['Praha', 'Brno'].includes(s.name) ? `<span class="czpin__city" aria-hidden="true">${s.name}</span>` : ''}
-      <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b>${s.name}, ${t(s.addr)}</span>
-    </button>` }).join('')}
+      <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b><span>${s.name}, ${t(s.addr)}</span><span class="czpin__img">${img(s.img, { alt: '', sizes: '160px' })}</span></span>
+    </span>` }).join('')}
   </div>`
 }
 const SANACE = [

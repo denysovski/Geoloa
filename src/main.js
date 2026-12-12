@@ -551,7 +551,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); pins()
+  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')

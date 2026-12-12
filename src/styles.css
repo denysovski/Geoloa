@@ -1396,7 +1396,6 @@ html:not(.js) .hero__veil { display: none; }
 /* data: mapa ČR s pobočkami */
 .czmap { position: relative; width: 100%; max-width: 440px; }
 .czmap svg { display: block; width: 100%; height: auto; overflow: visible; }
-.czmap path { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.75); stroke-width: 1.5; stroke-linejoin: round; }
 .czpin { position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; cursor: pointer; z-index: 1; }
 .czpin__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(159,217,185,.25); transition: box-shadow .4s var(--ease), background-color .4s var(--ease); }
 .czpin__city { position: absolute; left: calc(100% - 2px); top: 50%; translate: 0 -50%; font-size: 13px; font-weight: 500; color: #fff; white-space: nowrap; pointer-events: none; }
@@ -1549,3 +1548,49 @@ html:not(.js) .hero__veil { display: none; }
 .scard__hint .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .scard--more:is(:hover, :focus) .scard__hint { opacity: 0; }
 .scard--more { cursor: pointer; }
+/* mapa v2: skutečný obrys a řeky */
+.czmap { max-width: 540px; margin: 4px 0 6px; }
+.czmap .czmap__land { fill: rgba(255,255,255,.06); stroke: none; }
+.czmap .czmap__edge { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 2.2; stroke-linejoin: round; }
+.czmap :is(.czmap__r1, .czmap__r2, .czmap__r3) { fill: none; stroke: #8FC3E6; stroke-linecap: round; stroke-linejoin: round; }
+.czmap .czmap__r1 { stroke-width: .9; opacity: .45; }
+.czmap .czmap__r2 { stroke-width: 1.5; opacity: .7; }
+.czmap .czmap__r3 { stroke-width: 2.6; opacity: .95; }
+.czpin { cursor: default; outline-offset: 2px; }
+.czpin__tip { min-width: 210px; }
+.czpin__tip > span:not(.czpin__img) { display: block; }
+.czpin__img { display: block; width: 132px; aspect-ratio: 3 / 2; margin-top: 8px; border-radius: 10px; overflow: hidden; justify-self: end; }
+.czpin--l .czpin__img { justify-self: start; }
+.czpin__img img { width: 100%; height: 100%; object-fit: cover; }
+.czpin:is(:hover, :focus-visible) { z-index: 3; }
+.czpin:is(:hover, :focus-visible) .czpin__dot { background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.22); }
+.czpin:is(:hover, :focus-visible) .czpin__tip { opacity: 1; visibility: visible; translate: -14px 0; transition-delay: 0s; }
+.czpin--l:is(:hover, :focus-visible) .czpin__tip { translate: 14px 0; }
+/* týmové bubliny: jen zelený kroužek */
+.pb.is-open .pb__face { box-shadow: 0 0 0 3px var(--green), 0 18px 40px -26px rgba(8,28,28,.35); }
+/* Víte, že: větší okraje, menší text */
+.mtile__more { padding: 34px 26px 28px; gap: 14px; }
+.mtile__more p { font-size: 13.5px; line-height: 1.55; max-width: 26ch; }
+.scard__more { padding: 22px 20px 18px; }
+.scard__more p { font-size: 12.5px; line-height: 1.5; }
+/* tým na mobilu: lidé kolem textu ze všech stran */
+@media (max-width: 700px) {
+  .crew { display: block; height: 860px; padding: 0; }
+  .crew .pb { position: absolute; left: var(--mx); top: var(--my); transform: translate(-50%, -50%); margin: 0 !important; }
+  .crew__center { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); width: 46%; padding: 0; gap: 10px; }
+  .crew__center .h2 { font-size: 30px; }
+  .crew__center p { font-size: 13px; line-height: 1.45; }
+  .crew__center .btn { min-height: 42px; padding: 6px 18px; font-size: 14px; }
+  .crew .pb__name { width: 84px; }
+}
+.meter__row--small { align-items: center; }
+@media (max-width: 700px) {
+  .crew { height: 740px; }
+  .fund__quote img { width: 50px; height: 50px; }
+  .fund__quote blockquote { margin-left: -16px; padding: 10px 12px 10px 24px; border-radius: 14px; }
+  .fund__quote p { font-size: 12.5px; line-height: 1.4; }
+  .fund__quote figcaption { margin-top: 4px; font-size: 11.5px; }
+  .fund__media { min-height: 340px; }
+}
+@media (max-width: 700px) { .crew { height: 780px; } }
+@media (max-width: 700px) { .funded li span { font-size: 12.5px; line-height: 1.4; } .funded { gap: 10px; } }
