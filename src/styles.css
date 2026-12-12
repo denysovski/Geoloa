@@ -1685,3 +1685,15 @@ html:not(.js) .hero__veil { display: none; }
 .mtile__ico::before { content: ''; position: absolute; inset: -38%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, #fff 38%, rgba(255,255,255,.85) 52%, rgba(255,255,255,0) 72%); pointer-events: none; transition: opacity .6s var(--ease); }
 .mtile:hover .mtile__ico::before { opacity: 0; }
 .meter__bar span { transition: width 2.6s cubic-bezier(.22,1,.36,1) .05s; } .mini .mini__bar i { transition-duration: 1.8s; transition-timing-function: cubic-bezier(.22,1,.36,1); }
+/* tablet: stejné rozložení jako mobil, karta nikdy nezasahuje do středu */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__bottom { display: grid; grid-template-columns: 1fr min(200px, calc(50vw - 80px)); align-items: end; gap: 16px 16px; padding-bottom: 100px; }
+  .hero__left { display: contents; }
+  .hero__claim, .hero__text { grid-column: 1 / -1; }
+  .hero__left .btns { grid-column: 1; display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 0; }
+  .proof { grid-column: 2; width: 100%; max-width: none; margin: 0; grid-template-columns: 1fr; gap: 10px; padding: 10px; border-radius: 20px; align-items: start; }
+  .proof__media { width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; }
+  .proof__body { gap: 4px; padding: 0 6px 6px; }
+  .proof__num { font-size: 22px; }
+  .proof__text { font-size: 13px; line-height: 1.4; }
+}
