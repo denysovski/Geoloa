@@ -18,61 +18,9 @@ The hero. The Geoloa wordmark rises from behind the hill, and the page appears o
 
 ![Hero](docs/01-hero.jpg)
 
-The company mission with a topic switcher and a photo mosaic with info bubbles.
-
-![Mission](docs/02-mise.jpg)
-
-Why it matters. Three data cards with real figures, each linking to an article with sources.
-
-![Data cards](docs/03-data.jpg)
-
-What the lab measures. A mosaic of indicators with textures. The pesticides card reveals a "Did you know" fact on hover.
-
-![Lab analyses](docs/04-rozbory.jpg)
-
-Services as cards that stack while scrolling. Water quality monitoring with a quote from a field technician and a probe counter.
-
-![Water quality monitoring](docs/05-monitoring.jpg)
-
-Data, maps and models. A real outline of Czechia with rivers and branch offices that show an address and a photo on hover.
-
-![Branch map](docs/06-mapa.jpg)
-
-The team in bubbles. Clicking a person reveals their contacts and a link to their profile.
-
-![Team](docs/07-tym.jpg)
-
-Selected projects in a slider with a growing result card.
-
-![Projects](docs/08-projekty.jpg)
-
-The Pramen public fundraiser with an animated amount, a progress bar matching the real total and a donor quote.
-
-![Fundraiser](docs/09-sbirka.jpg)
-
-FAQ, with only one answer open at a time.
-
-![FAQ](docs/10-faq.jpg)
-
 Articles open in a dialog over the page, with author, date and sources.
 
 ![Article](docs/11-clanek.jpg)
-
-Grants on the About page. The open project has a green row, a description, outputs and photos.
-
-![Grants](docs/12-dotace.jpg)
-
-Each service has its own subpage with the process, deliverables, questions and a call to action.
-
-![Service subpage](docs/13-sluzba.jpg)
-
-Contact page with a photo header and an emergency line right next to the form.
-
-![Contact](docs/14-kontakt.jpg)
-
-The form asks only what fits the chosen topic, with floating field labels.
-
-![Form](docs/15-formular.jpg)
 
 ## Mobile
 
