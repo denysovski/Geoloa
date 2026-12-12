@@ -1611,3 +1611,5 @@ html:not(.js) .hero__veil { display: none; }
   .proof__body { padding: 0 6px 6px; gap: 4px; }
 }
 @media (max-width: 600px) { .hero__bottom { grid-template-columns: 1fr 140px; } .proof { margin-bottom: -6px; } }
+@keyframes riseM { from { translate: 0 calc(105% + 200px); } to { translate: 0 0; } }
+@media (max-width: 700px) { .js .hero__word .line > span { animation: riseM 1s cubic-bezier(.22,1,.36,1) 1.5s both; } }
