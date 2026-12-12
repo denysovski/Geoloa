@@ -1697,3 +1697,15 @@ html:not(.js) .hero__veil { display: none; }
   .proof__num { font-size: 22px; }
   .proof__text { font-size: 13px; line-height: 1.4; }
 }
+/* ukazatele: bez záře, vzor plynule slábne směrem k ikoně */
+.mtile__ico::before { content: none; }
+.mtile--b::before, .mtile--d::before, .mtile--a::before, .mtile--f::before {
+  -webkit-mask: linear-gradient(200deg, #000 0%, rgba(0,0,0,.65) 45%, transparent 85%), radial-gradient(circle at var(--ix) var(--iy), rgba(0,0,0,.08) 0, rgba(0,0,0,.25) 40px, #000 150px);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(200deg, #000 0%, rgba(0,0,0,.65) 45%, transparent 85%), radial-gradient(circle at var(--ix) var(--iy), rgba(0,0,0,.08) 0, rgba(0,0,0,.25) 40px, #000 150px);
+  mask-composite: intersect;
+}
+.mtile--b, .mtile--d { --ix: 70px; --iy: 70px; }
+.mtile--a, .mtile--f { --ix: calc(100% - 86px); --iy: calc(100% - 86px); }
+@media (max-width: 900px) { .mtile--b, .mtile--d { --ix: 52px; --iy: 52px; } .mtile--a { --ix: calc(100% - 60px); --iy: calc(100% - 60px); } }
+@media (max-width: 700px) { .mtile--f { --ix: 42px; --iy: 42px; } }
