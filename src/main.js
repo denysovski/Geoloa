@@ -612,8 +612,10 @@ function river() {
   }
   place()
   const ro = new ResizeObserver(place); ro.observe(sec); cleanups.push(() => ro.disconnect())
-  if (reduce) { flow.style.strokeDashoffset = 0; return }
-  gsap.fromTo(flow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: svg, start: 'top 55%', end: 'bottom 55%', scrub: 0.4 } })
+  const fill = $('.river__fill', sec)
+  if (reduce) { fill.setAttribute('height', 1000); return }
+  // proud sleduje střed obrazovky: dolů se plní, nahoru se vrací
+  ScrollTrigger.create({ trigger: svg, start: 'top center', end: 'bottom center', onUpdate: (s) => gsap.to(fill, { attr: { height: s.progress * 1000 }, duration: 0.25, ease: 'power1.out', overwrite: true }), onRefresh: (s) => fill.setAttribute('height', s.progress * 1000) })
 }
 function hteam() {
   const sec = $('.hteam')

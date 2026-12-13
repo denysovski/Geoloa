@@ -1899,3 +1899,4 @@ html:not(.js) .hero__veil { display: none; }
 .hcard__img { border-radius: 0; background: transparent; }
 .hcard__img img { object-position: 50% 100%; }
 @media (max-width: 700px) { .hcard__meta { padding-top: 44px; } }
+.river__flow { stroke-dasharray: none; stroke-dashoffset: 0; }

@@ -543,7 +543,7 @@ export function about() {
 </section>
 
 <section class="container river" aria-label="Naše cesta v letech 2016 až 2026">
-  <svg class="river__line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="river__bed" d="${RIVER}"/><path class="river__flow" d="${RIVER}" pathLength="1"/></svg>
+  <svg class="river__line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><clipPath id="river-clip"><rect class="river__fill" x="-50" y="0" width="200" height="0"/></clipPath></defs><path class="river__bed" d="${RIVER}"/><path class="river__flow" d="${RIVER}" clip-path="url(#river-clip)"/></svg>
   <p class="river__mark river__mark--start">Počátek</p>
   <ol class="river__list" role="list">${riverSides().map(([x, side]) => `<li class="river__item river__item--${side}">
     <span class="river__dot" aria-hidden="true"></span>
