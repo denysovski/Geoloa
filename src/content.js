@@ -228,7 +228,7 @@ export const faq = [
 export const intents = [
   { id: 'projekt', title: 'Nový projekt', text: 'Průzkum, monitoring nebo sanace', icon: 'drop' },
   { id: 'schuzka', title: 'Obchodní schůzka', text: 'Online nebo u nás v Brně', icon: 'calendar' },
-  { id: 'vedeni', title: 'Kontakt na vedení', text: 'Partnerství a strategické věci', icon: 'person' },
+  { id: 'spoluprace', title: 'Spolupráce', text: 'Partnerství a dlouhodobé projekty', icon: 'person' },
   { id: 'problem', title: 'Nahlásit problém', text: 'Znečištění vody nebo havárie', icon: 'alert' },
   { id: 'prace', title: 'Práce u nás', text: 'Pozice, stáže a praxe', icon: 'briefcase' },
   { id: 'sbirka', title: 'Podpořit sbírku', text: 'Příspěvek nebo firemní dar', icon: 'heart' },
@@ -241,16 +241,51 @@ export const jobs = [
 ]
 
 export const timeline = [
-  { year: '2016', text: 'Jan Kalina zakládá Geoloa jako dvoučlennou kancelář pro posudky studní.' },
-  { year: '2019', text: 'Otevíráme vlastní laboratoř a první monitorovací síť pro vodárnu.' },
-  { year: '2023', text: 'Spouštíme veřejnou sbírku Pramen a síť online sond v povodí Jihlavy.' },
-  { year: '2026', text: 'Pracujeme v 11 krajích a s 48 obcemi. Tým má 19 lidí.' },
+  { year: '2016', title: 'Kancelář na dva stoly', text: 'Jan Kalina zakládá Geoloa v Brně jako dvoučlennou kancelář pro posudky studní. Prvními klienty jsou majitelé domů, kterým vyschla studna.', img: 'rockpeople' },
+  { year: '2018', title: 'První obecní zdroj', text: 'Pro obec na Vysočině hledáme nový zdroj pitné vody. Od průzkumného vrtu po ochranná pásma, poprvé celý projekt od začátku do konce.' },
+  { year: '2019', title: 'Vlastní laboratoř', text: 'Otevíráme laboratoř na Pramenné ulici v Brně a stavíme první monitorovací síť pro regionální vodárnu.', img: 'tlake1' },
+  { year: '2021', title: 'Sondy, které hlásí samy', text: 'Instalujeme první online sondy. Změnu hladiny nebo vodivosti vidíme během minut, ne až po dalším odběru.' },
+  { year: '2023', title: 'Blíž k terénu', text: 'Otevíráme terénní základny v Jihlavě a Olomouci. Tým roste na dvanáct lidí a do terénu to máme kratší.', img: 'forestwater' },
+  { year: '2024', title: 'Povodí Jihlavy', text: 'Začíná monitoring mělkých vrtů v zemědělské krajině kolem Jihlavy, podpořený z Operačního programu Životní prostředí.' },
+  { year: '2025', title: 'Mokřad u Telče', text: 'Dokončujeme revitalizaci mokřadu, který zadrží vodu v krajině a zároveň ji přirozeně čistí.', img: 'tlake2' },
+  { year: '2026', title: 'Sbírka Pramen', text: 'Spouštíme veřejnou sbírku na obnovu studánek. Pracujeme v 11 krajích a s 48 obcemi, tým má 19 lidí.' },
 ]
 
 export const values = [
-  { title: 'Měříme, než radíme', text: 'Doporučení stavíme na datech z terénu, ne na odhadu.' },
-  { title: 'Mluvíme srozumitelně', text: 'Výsledky vysvětlíme tak, aby podle nich mohl rozhodnout každý.' },
-  { title: 'Voda nemá hranice', text: 'Spojujeme obce, farmy a vodárny, protože sdílí jedno povodí.' },
+  {
+    title: 'Měříme, než radíme', text: 'Doporučení stavíme na datech z terénu, ne na odhadu.',
+    intro: 'Každý projekt začíná měřením. Teprve když víme, co ve vodě skutečně je a odkud to přitéká, navrhujeme řešení.',
+    steps: [
+      ['Plán odběru', 'Podle rizika vybereme místa, četnost a ukazatele. Nic navíc, nic chybějícího.'],
+      ['Odběr v terénu', 'Vzorky odebírá náš technik podle norem, chlazené a se záznamem o každém kroku.'],
+      ['Laboratoř', 'Rozbory od základních ukazatelů po pesticidy a jejich rozkladné produkty.'],
+      ['Kontrola kvality', 'Slepé vzorky a duplikáty ověří, že výsledek odpovídá skutečnosti.'],
+      ['Doporučení', 'Až s daty v ruce navrhneme opatření a řekneme, co přinese.'],
+    ],
+    imgs: ['rockpeople', 'forestwater'],
+  },
+  {
+    title: 'Mluvíme srozumitelně', text: 'Výsledky vysvětlíme tak, aby podle nich mohl rozhodnout každý.',
+    intro: 'Tabulka plná čísel nikomu nepomůže. Výsledky převádíme do podoby, se kterou může pracovat starosta, farmář i majitel studny.',
+    steps: [
+      ['Shrnutí na jedné stránce', 'Co jsme zjistili, co to znamená a co doporučujeme. Bez zkratek.'],
+      ['Mapa místo tabulky', 'Výsledky ukážeme v mapě, kde je hned vidět, kde je problém.'],
+      ['Schůzka na místě', 'Výsledky vysvětlíme osobně, klidně na zasedání zastupitelstva.'],
+      ['Otevřená data', 'Na přání data zveřejníme, aby je mohli využít i další.'],
+    ],
+    imgs: ['valleyroad', 'cattle'],
+  },
+  {
+    title: 'Voda nemá hranice', text: 'Spojujeme obce, farmy a vodárny, protože sdílí jedno povodí.',
+    intro: 'Co se stane na poli nad obcí, skončí ve studni pod ní. Proto řešíme celé povodí a k jednomu stolu posadíme všechny, kdo ho sdílí.',
+    steps: [
+      ['Mapa povodí', 'Zjistíme, odkud voda přitéká a kdo všechno ji ovlivňuje.'],
+      ['Jeden stůl', 'Pozveme obce, zemědělce i vodárnu a hledáme řešení, které dává smysl všem.'],
+      ['Společný plán', 'Dohodneme opatření, termíny a kdo za co odpovídá.'],
+      ['Sdílený monitoring', 'Všichni vidí stejná data, takže je jasné, jestli opatření fungují.'],
+    ],
+    imgs: ['tlake2', 'alpine'],
+  },
 ]
 
 export const articles = [

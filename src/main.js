@@ -261,7 +261,7 @@ function openCredits() {
 function grantsAcc() {
   $$('[data-grant]').forEach((b) => b.addEventListener('click', () => {
     const li = b.closest('.grant'), on = !li.classList.contains('is-open')
-    $$('.grant.is-open').forEach((x) => { if (x !== li) { x.classList.remove('is-open'); $('[data-grant]', x).setAttribute('aria-expanded', 'false') } })
+    $$(':scope > .grant.is-open', li.parentElement).forEach((x) => { if (x !== li) { x.classList.remove('is-open'); $('[data-grant]', x).setAttribute('aria-expanded', 'false') } })
     li.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on))
     if (on && lenis) setTimeout(() => { const r = li.getBoundingClientRect(); if (r.bottom > innerHeight) lenis.scrollTo(li, { offset: -100, duration: 1 }) }, 350)
   }))
@@ -473,10 +473,11 @@ function newsFilter() {
 }
 
 /* ---------------- kontaktní formulář: nejdřív téma, pak tři pole (FO-19) ---------------- */
+const formMemory = {}
 const topics = {
   projekt: { q: 'Řekněte nám o projektu', label: 'Co řešíte a kde', ph: 'Lokalita, co potřebujete a odkdy. Pokud máte posudky nebo data, zmiňte je.', who: 'projektový manažer' },
   schuzka: { q: 'Domluvme schůzku', label: 'Kdy a o čem', ph: 'Navrhněte pár termínů a napište, jestli online, u nás v Brně, nebo u vás.', who: 'obchodní oddělení' },
-  vedeni: { q: 'Zpráva pro vedení', label: 'Vaše zpráva', ph: 'Partnerství, investice nebo jiné strategické téma.', who: 'Jan Kalina, zakladatel' },
+  spoluprace: { q: 'Pojďme spolupracovat', label: 'O jakou spolupráci jde', ph: 'Kdo jste, jakou spolupráci si představujete a v jakém území.', who: 'Jan Kalina, zakladatel' },
   problem: { q: 'Co a kde se stalo?', label: 'Popis a místo', ph: 'Co jste viděli (barva, zápach, uhynulé ryby, skvrna), kde přesně a kdy.', who: 'služba terénního týmu' },
   prace: { q: 'Pracujte s námi', label: 'O vás', ph: 'O jakou pozici máte zájem, pár vět o vás a odkaz na CV nebo LinkedIn.', who: 'Tomáš Dvořák' },
   sbirka: { q: 'Podpořte sbírku Pramen', label: 'Jak chcete pomoct', ph: 'Jednorázový, pravidelný nebo firemní dar. Chcete podpořit konkrétní pramen?', who: 'Veronika Říhová' },
@@ -511,8 +512,18 @@ function onboarding() {
       if (s) form.zprava.value = `Služba: ${s}\n`
     }
   }
-  const pre = q.get('typ')
+  // rozepsaný formulář zůstává vyplněný, dokud návštěvník neopustí web
+  const remember = () => { $$('input, textarea, select', form).forEach((el) => { if (!el.name) return; if (el.type === 'radio') { if (el.checked) formMemory[el.name] = el.value } else if (el.type === 'checkbox') formMemory[el.name] = el.checked; else formMemory[el.name] = el.value }) }
+  $$('input, textarea, select', form).forEach((el) => {
+    if (!el.name || !(el.name in formMemory)) return
+    if (el.type === 'radio') el.checked = el.value === formMemory[el.name]
+    else if (el.type === 'checkbox') el.checked = formMemory[el.name]
+    else el.value = formMemory[el.name]
+  })
+  form.addEventListener('input', remember); form.addEventListener('change', remember)
+  let pre = q.get('typ')
   if (pre && topics[pre]) form.querySelector(`input[name="typ"][value="${pre}"]`).checked = true
+  else if (formMemory.typ && topics[formMemory.typ] && Object.entries(formMemory).some(([k, v]) => k !== 'typ' && typeof v === 'string' && v.trim())) pre = formMemory.typ
   form.addEventListener('change', (e) => { if (e.target.name === 'typ') $('[data-err="typ"]', root).hidden = true })
   form.addEventListener('input', (e) => {
     const f = e.target.closest('.field'); if (f && f.classList.contains('is-bad') && e.target.checkValidity()) { f.classList.remove('is-bad'); $('.err', f).hidden = true }
@@ -540,6 +551,7 @@ function onboarding() {
       $('[data-done-text]', root).textContent = nb(`${name}, děkujeme. Zprávu dostal ${tp.who} a odpoví vám na ${form.email.value.trim()} do jednoho pracovního dne.`)
       form.hidden = true; root.style.setProperty('--s', 3)
       const done = $('.onb__done', root); done.hidden = false; done.focus()
+      Object.keys(formMemory).forEach((k) => delete formMemory[k])
     }, 900)
   })
   back.addEventListener('click', () => setStep(1))
@@ -552,7 +564,7 @@ function onboarding() {
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
   $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide()
-  const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
+  const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); river(); hteam(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
   if (art) openArticle(art, false)
@@ -578,6 +590,23 @@ if (!app.children.length) { const r = routeOf(location.pathname); app.innerHTML 
 pageClass(); markNav(); initNav()
 enter(0)
 
+function river() {
+  const sec = $('.river')
+  if (!sec) return
+  const flow = $('.river__flow', sec)
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target) } }), { rootMargin: '0px 0px -18% 0px', threshold: 0.2 })
+  $$('.river__item', sec).forEach((el) => io.observe(el))
+  cleanups.push(() => io.disconnect())
+  if (reduce) { flow.style.strokeDashoffset = 0; return }
+  gsap.fromTo(flow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom 70%', scrub: 0.6 } })
+}
+function hteam() {
+  const sec = $('.hteam')
+  if (!sec || reduce) return
+  const track = $('.hteam__track', sec), pin = $('.hteam__pin', sec)
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft))
+  gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } })
+}
 function aslide() {
   const list = $('.agrid--home')
   if (!list) return

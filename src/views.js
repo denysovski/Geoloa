@@ -539,30 +539,57 @@ export function about() {
     <p>${t('Geoloa vznikla v roce 2016 z prosté zkušenosti: lidé měli ve studnách vodu, kterou nikdo nezkontroloval, a obce rozhodovaly o zdrojích bez dat.')}</p>
     <p>${t('Dnes máme vlastní laboratoř, síť online sond a tým devatenácti lidí. Princip zůstal stejný: nejdřív měříme, pak radíme.')}</p>
   </div>
-  <ol class="tline" role="list">${timeline.map((x, i) => `<li><span class="tline__y">${x.year}</span><p>${t(x.text)}</p></li>`).join('')}</ol>
+</section>
+
+<section class="container river" aria-label="Naše cesta v letech 2016 až 2026">
+  <svg class="river__line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="river__bed" d="${RIVER}"/><path class="river__flow" d="${RIVER}" pathLength="1"/></svg>
+  <ol class="river__list" role="list">${timeline.map((x, i) => `<li class="river__item ${i % 2 ? 'river__item--r' : 'river__item--l'}">
+    <span class="river__dot" aria-hidden="true"></span>
+    <div class="river__card"><span class="river__y">${x.year}</span><h3>${t(x.title)}</h3><p>${t(x.text)}</p></div>
+    ${x.img ? `<figure class="river__fig">${img(x.img, { alt: '', sizes: '(max-width: 900px) 80vw, 30vw' })}</figure>` : ''}
+  </li>`).join('')}</ol>
 </section>
 
 <section class="container section" aria-labelledby="val-h">
   ${head('Čím se <em>řídíme</em>').replace('class="h2"', 'class="h2" id="val-h"')}
-  <ul class="vlist" role="list">${values.map((v) => `<li class="vrow"><h3>${t(v.title)}</h3><p>${t(v.text)}</p></li>`).join('')}</ul>
+  <ul class="grants grants--val" role="list">${values.map((v, i) => `
+  <li class="grant grant--val ${i === 0 ? 'is-open' : ''}">
+    <button class="grant__row" type="button" aria-expanded="${i === 0}" aria-controls="val-${i}" data-grant>
+      <span class="grant__project">${t(v.title)}</span>
+      <span class="grant__program">${t(v.text)}</span>
+      <span class="grant__ico">${icon('plus')}</span>
+    </button>
+    <div class="grant__detail" id="val-${i}" role="region" aria-label="${esc(v.title)}">
+      <div class="grant__inner">
+        <div class="grant__body">
+          <p class="grant__text">${t(v.intro)}</p>
+          <ol class="flow" role="list">${v.steps.map((s) => `<li><span class="flow__dot" aria-hidden="true"></span><div><b>${t(s[0])}</b><p>${t(s[1])}</p></div></li>`).join('')}</ol>
+        </div>
+        <div class="grant__imgs">${v.imgs.map((k) => `<div class="grant__img">${img(k, { alt: '', sizes: '(max-width: 900px) 50vw, 22vw' })}</div>`).join('')}</div>
+      </div>
+    </div>
+  </li>`).join('')}</ul>
 </section>
 
-<section class="container section" id="tym" aria-labelledby="tym-h">
-  ${head('Náš <em>tým</em>', 'Najeďte na člověka a uvidíte, čím do týmu přispívá.').replace('class="h2"', 'class="h2" id="tym-h"')}
-  ${teamGrid(team)}
+<section class="hteam" id="tym" aria-labelledby="tym-h">
+  <div class="hteam__pin">
+    <div class="container hteam__head">${head('Náš <em>tým</em>', 'Devatenáct lidí z terénu, laboratoře i kanceláře. Klikněte na člověka a poznejte ho blíž.').replace('class="h2"', 'class="h2" id="tym-h"')}</div>
+    <ul class="hteam__track" role="list">${team.map((p) => `<li><button class="hcard" type="button" data-person="${p.id}" aria-label="${esc(p.name)}, ${esc(p.role)}">
+      <span class="hcard__meta"><b>${t(p.name)}</b><span>${t(p.role)}</span></span>
+      <span class="hcard__img"><img src="${B}img/team/${p.id}-800.webp" width="800" height="1000" alt="" loading="lazy" decoding="async"></span>
+    </button></li>`).join('')}</ul>
+  </div>
 </section>
 
 <section class="process section" aria-labelledby="proc-h">
   <div class="container">
     ${head('Jak <em>pracujeme</em>', 'Čtyři kroky. U každého víte, co se děje a kolik to stojí.').replace('class="h2"', 'class="h2" id="proc-h"')}
     <ol class="steps" role="list">${steps.map((s, i) => `<li class="step"><h3>${s[0]}</h3><p>${t(s[1])}</p></li>`).join('')}</ol>
+    <div class="process__cta">${btn('Mám zájem o spolupráci', L('kontakt/?typ=spoluprace'), { v: 'light', ic: 'arrow' })}</div>
   </div>
+  <svg class="process__mark" viewBox="${markBox}" aria-hidden="true" focusable="false"><path d="${markPath}" fill="currentColor" fill-rule="evenodd"/></svg>
 </section>
 
-<section class="container section" aria-labelledby="dot-h">
-  ${head('Dotace a <em>granty</em>', 'Přehled veřejné podpory, kterou jsme získali.').replace('class="h2"', 'class="h2" id="dot-h"')}
-  ${grantsList()}
-</section>
 
 <section class="container section jobs" id="kariera" aria-labelledby="job-h">
   <div class="jobs__head">
@@ -743,6 +770,9 @@ export function notFound() {
 }
 
 /* ---------- trasy a meta ---------- */
+
+/* ---------- řeka v časové ose ---------- */
+const RIVER = (() => { let d = 'M50 0'; for (let y = 0; y < 1000; y += 62.5) { const k = (y / 62.5) % 2 ? -1 : 1, a = 18 + 10 * Math.sin(y / 140); d += ` C${50 + k * a} ${y + 18} ${50 + k * a} ${y + 44} 50 ${y + 62.5}` } return d })()
 
 /* ---------- doplňky karet služeb ---------- */
 const MINIPOS = ['tr', 'bl', 'br', 'bl']
