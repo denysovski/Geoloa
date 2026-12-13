@@ -2016,3 +2016,9 @@ html:not(.js) .hero__veil { display: none; }
 .feature .go--lg { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); margin: 0; }
 .agrid--news { margin-top: clamp(40px, 5vw, 72px); border: 0; }
 .acard__meta > span:last-child { color: var(--muted); font-size: 14px; }
+/* velký článek: text dole, logo jako textura vpravo nahoře */
+.feature__body { justify-content: flex-end; overflow: hidden; padding-right: calc(clamp(16px, 3vw, 40px) + 72px); }
+.feature__body > :not(.feature__mark):not(.go) { position: relative; z-index: 1; }
+.feature__mark { position: absolute; top: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); width: clamp(120px, 12vw, 190px); height: auto; color: var(--green); opacity: .08; rotate: 12deg; pointer-events: none; }
+@media (max-width: 900px) { .feature__body { padding-right: clamp(16px, 3vw, 40px); padding-bottom: 88px; } .feature__mark { width: 110px; } }
+@media (max-width: 900px) { .feature__body { padding-top: 120px; } .feature__mark { width: 90px; } }

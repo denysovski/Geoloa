@@ -625,6 +625,7 @@ export function news() {
   <article class="feature" data-cat="${first.cat}">
     <div class="feature__media">${img(first.img, { alt: '', eager: true, sizes: '(max-width: 900px) 100vw, 60vw' })}</div>
     <div class="feature__body">
+      <svg class="feature__mark" viewBox="${markBox}" aria-hidden="true" focusable="false"><path d="${markPath}" fill="currentColor" fill-rule="evenodd"/></svg>
       <div class="acard__meta">${byline(first)}</div>
       <h2 class="h3"><a class="hit" href="${L('novinky/?clanek=' + first.slug)}" data-article="${first.slug}">${t(first.title)}</a></h2>
       <p>${t(first.excerpt)}</p>
