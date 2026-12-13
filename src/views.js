@@ -204,17 +204,17 @@ const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('cs-CZ', { d
 export const dateCs = fmtDate
 
 const AUTH = { 'pesticidy-v-povrchovych-vodach': 'klara', 'podzemni-vody-nad-limitem': 'jan', 'jak-stat-sleduje-podzemni-vody': 'matej', 'pesticidy-v-podzemni-vode': 'klara', 'mokrad-misto-meliorace': 'tomas', 'sit-online-sond': 'matej', 'je-vase-studna-v-poradku': 'ondrej', 'pramen-dvanacta-studanka': 'veronika', 'sucho-a-melke-vrty': 'eliska', 'fosfor-a-sinice': 'jan', 'nove-metody-laboratore': 'klara' }
-export const byline = (a) => { const p = team.find((x) => x.id === (AUTH[a.slug] || 'jan')); return `<span class="by"><img src="${B}img/team/${p.id}-av.webp" width="48" height="48" alt="" loading="lazy"><span><span class="by__name">${t(p.name)}</span>, <time datetime="${a.date}">${fmtDate(a.date)}</time></span></span>` }
+export const byline = (a) => { const p = team.find((x) => x.id === (AUTH[a.slug] || 'jan')); return `<span class="by"><img src="${B}img/team/${p.id}-av.webp" width="48" height="48" alt="" loading="lazy"><span><button class="by__name" type="button" data-person="${p.id}" aria-label="Profil autora ${esc(p.name)}">${t(p.name)}</button>, <time datetime="${a.date}">${fmtDate(a.date)}</time></span></span>` }
 
 export function articleCard(a, i = 0) {
   return `
-<li class="acard">
-  <a class="acard__link" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">
+<li class="acard" data-cat="${a.cat}">
+  <div class="acard__link">
     <div class="acard__media">${img(a.img, { alt: '', sizes: '(max-width: 800px) 100vw, 33vw' })}</div>
-    <h3 class="acard__title">${t(a.title)}</h3>
+    <h3 class="acard__title"><a class="hit" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">${t(a.title)}</a></h3>
     <p class="acard__text">${t(a.excerpt)}</p>
     <div class="acard__foot">${byline(a)}<span class="go" aria-hidden="true">${icon('arrow')}</span></div>
-  </a>
+  </div>
 </li>`
 }
 
@@ -622,25 +622,16 @@ export function news() {
 </section>
 
 <section class="container news" aria-label="Články">
-  <a class="feature" href="${L('novinky/?clanek=' + first.slug)}" data-article="${first.slug}" data-cat="${first.cat}">
+  <article class="feature" data-cat="${first.cat}">
     <div class="feature__media">${img(first.img, { alt: '', eager: true, sizes: '(max-width: 900px) 100vw, 60vw' })}</div>
     <div class="feature__body">
       <div class="acard__meta">${byline(first)}</div>
-      <h2 class="h3">${t(first.title)}</h2>
+      <h2 class="h3"><a class="hit" href="${L('novinky/?clanek=' + first.slug)}" data-article="${first.slug}">${t(first.title)}</a></h2>
       <p>${t(first.excerpt)}</p>
       <span class="go go--lg" aria-hidden="true">${icon('arrow')}</span>
     </div>
-  </a>
-  <ul class="rows" role="list">
-    ${rest.map((a, i) => `
-    <li class="row" data-cat="${a.cat}">
-      <a class="row__link" href="${L('novinky/?clanek=' + a.slug)}" data-article="${a.slug}">
-        <span class="row__date">${byline(a)}</span>
-        <span class="row__main"><span class="row__title">${t(a.title)}</span><span class="row__text">${t(a.excerpt)}</span></span>
-        <span class="row__media">${img(a.img, { alt: '', sizes: '240px' })}</span>
-      </a>
-    </li>`).join('')}
-  </ul>
+  </article>
+  <ul class="agrid agrid--news" role="list">${rest.map(articleCard).join('')}</ul>
   <p class="empty" hidden>V této kategorii zatím nic nemáme.</p>
 </section>
 
@@ -652,7 +643,7 @@ export function articleModal(a) {
   return `
 <div class="modal__media">${img(a.img, { alt: '', sizes: '(max-width: 900px) 100vw, 860px' })}</div>
 <div class="modal__body">
-  <div class="acard__meta">${byline(a)}<span>· ${a.read} min čtení</span></div>
+  <div class="acard__meta">${byline(a)}<span>${a.read} min čtení</span></div>
   <h2 class="modal__title" id="modal-title">${t(a.title)}</h2>
   <p class="modal__lead">${t(a.excerpt)}</p>
   ${a.body.map((p) => `<p>${t(p)}</p>`).join('')}

@@ -2002,3 +2002,17 @@ html:not(.js) .hero__veil { display: none; }
 .process__cta .btn { --bg: var(--green); --fg: #fff; --ib: #fff; --if: var(--green); background: var(--green); color: #fff; transition: background-color .4s var(--ease), color .4s var(--ease); }
 .process__cta .btn:hover { --bg: #134733; --ib: #fff; --if: #134733; background: #134733; color: #fff; }
 #f-amount { -moz-appearance: textfield; appearance: textfield; } #f-amount::-webkit-outer-spin-button, #f-amount::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+/* karty článků: celá karta klikací přes nadpis, jméno autora zvlášť */
+.acard__link, .feature { position: relative; cursor: pointer; }
+.hit { color: inherit; text-decoration: none; }
+.hit::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.hit:focus-visible { outline: none; }
+.acard__link:has(.hit:focus-visible), .feature:has(.hit:focus-visible) { outline: 2px solid var(--green); outline-offset: 4px; }
+.by__name { position: relative; z-index: 2; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.55); transition: text-decoration-color .3s var(--ease); }
+.by__name:hover { text-decoration-color: #fff; }
+/* novinky: velký článek a pod ním mřížka */
+.feature { margin-bottom: 0; }
+.feature__body { position: relative; }
+.feature .go--lg { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); margin: 0; }
+.agrid--news { margin-top: clamp(40px, 5vw, 72px); border: 0; }
+.acard__meta > span:last-child { color: var(--muted); font-size: 14px; }

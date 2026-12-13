@@ -467,7 +467,7 @@ function faqAnim() {
 function newsFilter() {
   const btns = $$('[data-filter]')
   if (!btns.length) return
-  const items = $$('.rows .row, .feature')
+  const items = $$('.agrid--news .acard, .feature')
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
     const f = b.dataset.filter
