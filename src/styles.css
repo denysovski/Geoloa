@@ -1863,3 +1863,7 @@ html:not(.js) .hero__veil { display: none; }
 .czpin__contact > span { display: flex; align-items: center; gap: 7px; }
 .czpin__contact .ico { width: 14px; height: 14px; color: var(--mint); flex: none; }
 .czpin__img, .czpin--l .czpin__img { justify-self: start; }
+@media (max-width: 700px) {
+  .agrid--home { grid-auto-columns: 100%; gap: 16px; }
+  .agrid--home > li { scroll-snap-stop: always; }
+}

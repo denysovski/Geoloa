@@ -610,17 +610,23 @@ function hteam() {
 function aslide() {
   const list = $('.agrid--home')
   if (!list) return
-  const step = (dir) => {
-    const items = $$(':scope > li', list)
-    const w = items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0)
-    list.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' })
-  }
+  const prev = $('[data-aslide="-1"]'), next = $('[data-aslide="1"]')
+  const items = () => $$(':scope > li', list)
+  const width = () => { const it = items(); return it.length > 1 ? it[1].offsetLeft - it[0].offsetLeft : list.clientWidth }
+  const index = () => Math.round(list.scrollLeft / Math.max(1, width()))
   const sync = () => {
-    const max = list.scrollWidth - list.clientWidth - 2
-    $$('[data-aslide]').forEach((b) => { b.disabled = b.dataset.aslide < 0 ? list.scrollLeft <= 2 : list.scrollLeft >= max })
+    const n = items().length, i = index(), scrolls = list.scrollWidth > list.clientWidth + 2
+    prev.disabled = !scrolls || i <= 0
+    next.disabled = !scrolls || i >= n - 1
   }
-  $$('[data-aslide]').forEach((b) => b.addEventListener('click', () => step(+b.dataset.aslide)))
-  list.addEventListener('scroll', sync, { passive: true })
+  const go = (dir) => {
+    const n = items().length, i = Math.min(n - 1, Math.max(0, index() + dir))
+    list.scrollTo({ left: i * width(), behavior: reduce ? 'auto' : 'smooth' })
+    prev.disabled = i <= 0; next.disabled = i >= n - 1
+  }
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1))
+  let t; list.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80) }, { passive: true })
+  const ro = new ResizeObserver(sync); ro.observe(list); cleanups.push(() => ro.disconnect())
   sync()
 }
 function pins() {
