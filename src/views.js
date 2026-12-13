@@ -778,11 +778,11 @@ const RIVER = (() => { let d = 'M50 0'; for (let y = 0; y < 1000; y += 62.5) { c
 const MINIPOS = ['tr', 'bl', 'br', 'bl']
 const QUOTE = '<svg class="say__q" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M0 24V14C0 5.8 4.6 1.1 12 0l1.4 3.3C9 4.6 6.9 7.2 6.6 11H12v13H0zm18 0V14c0-8.2 4.6-12.9 12-14l1.4 3.3C27 4.6 24.9 7.2 24.6 11H30v13H18z" fill="currentColor"/></svg>'
 const SITES = [
-  { lo: 16.61, la: 49.19, name: 'Brno', what: 'Sídlo firmy a laboratoř', addr: 'Studničná 18 a Pramenná 4', img: 'rockpeople' },
-  { lo: 14.42, la: 50.08, name: 'Praha', what: 'Kancelář pro vodárny a úřady', addr: 'Na Výtoni 7', img: 'bluelake' },
-  { lo: 15.59, la: 49.40, name: 'Jihlava', what: 'Terénní základna Vysočina', addr: 'Pod Studánkou 3', img: 'cattle' },
-  { lo: 17.25, la: 49.59, name: 'Olomouc', what: 'Terénní tým pro Moravu', addr: 'U Mlýnského potoka 12', img: 'tlake2' },
-  { lo: 14.47, la: 48.97, name: 'České Budějovice', what: 'Monitoring jižních Čech', addr: 'Rybniční 21', img: 'forestwater' },
+  { lo: 16.61, la: 49.19, name: 'Brno', what: 'Sídlo firmy a laboratoř', addr: 'Studničná 18 a Pramenná 4', img: 'rockpeople', tel: '+420 515 900 120', mail: 'brno@geoloa.cz' },
+  { lo: 14.42, la: 50.08, name: 'Praha', what: 'Kancelář pro vodárny a úřady', addr: 'Na Výtoni 7', img: 'bluelake', tel: '+420 222 900 140', mail: 'praha@geoloa.cz' },
+  { lo: 15.59, la: 49.40, name: 'Jihlava', what: 'Terénní základna Vysočina', addr: 'Pod Studánkou 3', img: 'cattle', tel: '+420 567 900 160', mail: 'jihlava@geoloa.cz' },
+  { lo: 17.25, la: 49.59, name: 'Olomouc', what: 'Terénní tým pro Moravu', addr: 'U Mlýnského potoka 12', img: 'tlake2', tel: '+420 585 900 170', mail: 'olomouc@geoloa.cz' },
+  { lo: 14.47, la: 48.97, name: 'České Budějovice', what: 'Monitoring jižních Čech', addr: 'Rybniční 21', img: 'forestwater', tel: '+420 387 900 180', mail: 'budejovice@geoloa.cz' },
 ]
 function czMap() {
   const M = CZMAP
@@ -793,9 +793,9 @@ function czMap() {
       <path class="czmap__r1" d="${M.rivers[1]}"/><path class="czmap__r2" d="${M.rivers[2]}"/><path class="czmap__r3" d="${M.rivers[3]}"/>
       <path class="czmap__edge" d="${M.border}"/>
     </svg>
-    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%"><span class="sr-only">${s.name}: ${t(s.what)}, ${t(s.addr)}</span>
+    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%"><span class="sr-only">${s.name}: ${t(s.what)}, ${t(s.addr)}, telefon ${s.tel}, e-mail ${s.mail}</span>
       <span class="czpin__dot"></span>${['Praha', 'Brno'].includes(s.name) ? `<span class="czpin__city" aria-hidden="true">${s.name}</span>` : ''}
-      <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b><span>${s.name}, ${t(s.addr)}</span><span class="czpin__img">${img(s.img, { alt: '', sizes: '160px' })}</span></span>
+      <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b><span>${s.name}, ${t(s.addr)}</span><span class="czpin__contact"><span>${icon('phone')}${s.tel.replace(/ /g, '\u00a0')}</span><span>${icon('mail')}${s.mail}</span></span><span class="czpin__img">${img(s.img, { alt: '', sizes: '160px' })}</span></span>
     </span>` }).join('')}
   </div>`
 }

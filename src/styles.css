@@ -1856,3 +1856,10 @@ html:not(.js) .hero__veil { display: none; }
 .process__mark { position: absolute; right: -6%; top: 50%; width: clamp(380px, 46vw, 760px); height: auto; translate: 0 -50%; rotate: 14deg; color: #fff; opacity: .05; z-index: -1; pointer-events: none; }
 .process__cta { margin-top: clamp(32px, 4vw, 56px); }
 @media (max-width: 700px) { .process__mark { width: 120vw; right: -50%; top: 70%; } }
+/* bubliny poboček: sklo, fotka vždy vlevo, kontakt */
+.czpin__tip { background: rgba(255,255,255,.14); color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 20px 40px -22px rgba(0,0,0,.6); min-width: 230px; }
+.czpin__tip b { color: #fff; }
+.czpin__contact { display: grid; gap: 4px; margin-top: 8px; font-size: 12.5px; color: #fff; }
+.czpin__contact > span { display: flex; align-items: center; gap: 7px; }
+.czpin__contact .ico { width: 14px; height: 14px; color: var(--mint); flex: none; }
+.czpin__img, .czpin--l .czpin__img { justify-self: start; }
