@@ -1922,3 +1922,6 @@ html:not(.js) .hero__veil { display: none; }
 .hcard__img { position: relative; z-index: 1; }
 .hcard__go { z-index: 3; }
 @media (max-width: 700px), (hover: none) { .hcard__meta b, .hcard__meta span { color: inherit; } }
+.hcard::before { height: 25%; border-radius: 0 0 50% 50% / 0 0 40% 40%; }
+.hcard__meta { padding-top: 46px; }
+@media (max-width: 700px) { .hcard__meta { padding-top: 34px; } }
