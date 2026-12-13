@@ -533,6 +533,10 @@ export function about() {
     <svg class="ahero__mark" viewBox="${markBox}" aria-hidden="true" focusable="false"><path d="${markPath}" fill="currentColor" fill-rule="evenodd"/></svg>
     <h1 class="ahero__title" id="ab-h"><span class="line"><span>Baví nás, co děláme.</span></span></h1>
     <p class="ahero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás cíl zajistit čistou vodu v české krajině i pro další generace.')}</p>
+    <aside class="aproof" aria-label="Spokojení klienti">
+      <div class="aproof__top"><span class="avatars">${[1, 2, 3].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" loading="lazy">`).join('')}</span><div><strong>157</strong><span>spokojených klientů</span></div></div>
+      <p>${t('Obce, vodárny, farmy i majitelé studní. Přišli s různými starostmi a odcházeli s jasným plánem, co dál.')}</p>
+    </aside>
   </div>
 </section>
 
