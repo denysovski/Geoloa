@@ -551,7 +551,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc()
+  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide()
   const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); ScrollTrigger.refresh() }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
@@ -578,6 +578,22 @@ if (!app.children.length) { const r = routeOf(location.pathname); app.innerHTML 
 pageClass(); markNav(); initNav()
 enter(0)
 
+function aslide() {
+  const list = $('.agrid--home')
+  if (!list) return
+  const step = (dir) => {
+    const items = $$(':scope > li', list)
+    const w = items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0)
+    list.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' })
+  }
+  const sync = () => {
+    const max = list.scrollWidth - list.clientWidth - 2
+    $$('[data-aslide]').forEach((b) => { b.disabled = b.dataset.aslide < 0 ? list.scrollLeft <= 2 : list.scrollLeft >= max })
+  }
+  $$('[data-aslide]').forEach((b) => b.addEventListener('click', () => step(+b.dataset.aslide)))
+  list.addEventListener('scroll', sync, { passive: true })
+  sync()
+}
 function pins() {
   const ps = $$('.czpin')
   if (!ps.length) return

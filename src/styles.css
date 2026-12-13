@@ -1740,3 +1740,34 @@ html:not(.js) .hero__veil { display: none; }
   .crew .pb__name b { font-size: 16px; }
   .crew__center { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: 46%; max-width: 440px; padding: 0; }
 }
+/* patička: Zpět nahoru vpravo na řádku s Autoři fotek */
+.foot__legal { flex: 1 1 520px; max-width: none; }
+.foot__row { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; }
+@media (max-width: 700px) { .foot__bottom { align-items: stretch; } }
+/* novinky na mobilu: posuvný pás se šipkami */
+.aslide__nav { display: none; }
+@media (max-width: 700px) {
+  .sec-head__btn { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .aslide__nav { display: inline-flex; gap: 8px; margin-left: auto; }
+  .aslide__btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); cursor: pointer; transition: background-color .35s var(--ease), opacity .35s var(--ease); }
+  .aslide__btn > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--ink); transition: background-color .35s var(--ease), color .35s var(--ease); }
+  .aslide__btn .ico { width: 16px; height: 16px; }
+  .aslide__btn:hover:not(:disabled) { background: var(--green); }
+  .aslide__btn:hover:not(:disabled) > span { background: var(--green); color: #fff; }
+  .aslide__btn:disabled { opacity: .35; cursor: default; }
+  .agrid--home { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); overscroll-behavior-x: contain; }
+  .agrid--home::-webkit-scrollbar { display: none; }
+  .agrid--home > li { scroll-snap-align: start; }
+}
+/* citace dárkyně: užší a menší */
+.fund__quote blockquote { max-width: min(380px, 62%); }
+.fund__quote p { font-size: 14px; line-height: 1.45; }
+@media (max-width: 700px) {
+  .fund__quote { align-items: flex-end; }
+  .fund__quote blockquote { max-width: min(250px, 66%); padding: 10px 12px 10px 22px; }
+  .fund__quote p { font-size: 12px; line-height: 1.4; }
+  .fund__quote figcaption { font-size: 11px; }
+  .fund__quote img { width: 46px; height: 46px; }
+}
+.foot__legal { display: grid; gap: 14px; align-content: start; }
+@media (max-width: 700px) { .foot__bottom { justify-content: flex-start; } }

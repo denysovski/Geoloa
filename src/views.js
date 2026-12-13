@@ -128,8 +128,7 @@ export function footer() {
     </div>
     <div class="foot__bottom">
       <span>© 2026 Geoloa s.r.o.</span>
-      <span class="foot__legal"><span>${t('Geoloa je koncept do portfolia. Firma, lidé a kontaktní údaje jsou smyšlené, data o stavu vod jsou citovaná.')}</span><button class="foot__credits" type="button" data-credits>Autoři fotek</button></span>
-      <a class="foot__top-btn" href="#main" data-scrollto>Zpět nahoru</a>
+      <span class="foot__legal"><span>${t('Geoloa je koncept do portfolia. Firma, lidé a kontaktní údaje jsou smyšlené, data o stavu vod jsou citovaná.')}</span><span class="foot__row"><button class="foot__credits" type="button" data-credits>Autoři fotek</button><a class="foot__top-btn" href="#main" data-scrollto>Zpět nahoru</a></span></span>
     </div>
   </div>
 </footer>`
@@ -501,8 +500,8 @@ export function home() {
 </section>
 
 <section class="container section" id="novinky" aria-labelledby="news-h">
-  ${head('Z terénu a <em>laboratoře</em>', '', `<div class="sec-head__btn">${btn('Všechny novinky', L('novinky/'), { v: 'ghost' })}</div>`).replace('class="h2"', 'class="h2" id="news-h"')}
-  <ul class="agrid" role="list">${articles.slice(0, 3).map(articleCard).join('')}</ul>
+  ${head('Z terénu a <em>laboratoře</em>', '', `<div class="sec-head__btn">${btn('Všechny novinky', L('novinky/'), { v: 'ghost' })}<span class="aslide__nav"><button class="aslide__btn" type="button" data-aslide="-1" aria-label="Předchozí článek"><span>${icon('left')}</span></button><button class="aslide__btn" type="button" data-aslide="1" aria-label="Další článek"><span>${icon('arrow')}</span></button></span></div>`).replace('class="h2"', 'class="h2" id="news-h"')}
+  <ul class="agrid agrid--home" role="list">${articles.slice(0, 3).map(articleCard).join('')}</ul>
 </section>
 
 <section class="container section faqsec" id="faq" aria-labelledby="faq-h">
