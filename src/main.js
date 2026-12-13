@@ -579,7 +579,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide(); barTips()
+  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide(); barTips(); proof()
   const later = () => {
     stack(); hero(); teamBubbles(); slider(); faqAnim(); river(); hteam(); ScrollTrigger.refresh()
     // když se změní výška stránky (rozbalení sekce), přepočítat připnuté sekce, ať nic neskáče
@@ -704,6 +704,26 @@ function pins() {
   ps.forEach((p) => p.addEventListener('click', () => { const on = !p.classList.contains('is-on'); ps.forEach((q) => q.classList.remove('is-on')); p.classList.toggle('is-on', on) }))
   document.addEventListener('click', off)
   cleanups.push(() => document.removeEventListener('click', off))
+}
+// karta klientů v hlavičce O nás: nejdřív se dekódují fotky, pak karta přijede a číslo se rozpočítá
+function proof() {
+  const el = $('.aproof')
+  if (!el) return
+  primeCnt(el)
+  const imgs = $$('img', el)
+  const ready = Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())))
+  let go = false
+  const start = () => {
+    if (go) return
+    go = true
+    requestAnimationFrame(() => {
+      el.classList.add('is-in')
+      setTimeout(() => countUp(el), reduce ? 0 : 450)
+    })
+  }
+  ready.then(start)
+  const t = setTimeout(start, 1500)
+  cleanups.push(() => clearTimeout(t))
 }
 function cntParse(c) {
   const raw = c.dataset.to.replace(/\s/g, '')

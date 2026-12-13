@@ -534,7 +534,7 @@ export function about() {
     <h1 class="ahero__title" id="ab-h"><span class="line"><span>Baví nás, co děláme.</span></span></h1>
     <p class="ahero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás cíl zajistit čistou vodu v české krajině i pro další generace.')}</p>
     <aside class="aproof" aria-label="Spokojení klienti">
-      <div class="aproof__top"><span class="avatars">${[1, 2, 3].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" loading="lazy">`).join('')}</span><div><strong>250+</strong><span>spokojených klientů</span></div></div>
+      <div class="aproof__top"><span class="avatars">${[1, 2, 3].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" decoding="async" fetchpriority="high">`).join('')}</span><div><strong><span class="aproof__n"><span><span class="cnt" data-to="250" data-from="0"><span class="cnt__ghost" aria-hidden="true">250</span><span class="cnt__live">250</span></span>+</span></span></strong><span>spokojených klientů</span></div></div>
       <p>${t('Obce, vodárny, farmy i majitelé studní. Přišli s různými starostmi a odcházeli s jasným plánem, co dál.')}</p>
     </aside>
   </div>

@@ -2049,3 +2049,19 @@ html:not(.js) .hero__veil { display: none; }
 @keyframes proofIn { from { opacity: 0; transform: translate3d(70vw, 0, 0); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 .aproof { animation: proofIn 1.6s cubic-bezier(.16, 1, .3, 1) .5s both; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .aproof { animation: fadeUp .4s ease both; } }
+/* karta klientů: čeká skrytá, dokud se nenačtou fotky, pak přijede zprava */
+.aproof { animation: none; opacity: 0; transform: translate3d(220px, 0, 0); }
+.aproof:not(.is-in) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.aproof.is-in { animation: proofX 1.5s cubic-bezier(.16, 1, .3, 1) both, proofO .7s ease-out both, proofB .7s ease-out .7s both; }
+@keyframes proofB { from { -webkit-backdrop-filter: blur(0) saturate(1); backdrop-filter: blur(0) saturate(1); } to { -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4); } }
+@keyframes proofX { from { transform: translate3d(220px, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes proofO { from { opacity: 0; } to { opacity: 1; } }
+.aproof__n { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 2px .06em 0; }
+.aproof__n > span { display: inline-block; }
+.aproof .aproof__top strong span { font-size: inherit; color: inherit; }
+.aproof__n .cnt { justify-items: end; }
+.aproof.is-in .aproof__n > span { animation: proofUp 1.1s cubic-bezier(.16, 1, .3, 1) .3s both; }
+.aproof:not(.is-in) .aproof__n > span { transform: translateY(110%); }
+@keyframes proofUp { from { transform: translateY(110%); } to { transform: none; } }
+.aproof .avatars img { background: rgba(255,255,255,.18); }
+@media (prefers-reduced-motion: reduce) { .aproof, .aproof.is-in { animation: none; opacity: 1; transform: none; } .aproof .aproof__n > span { animation: none; transform: none; } }
