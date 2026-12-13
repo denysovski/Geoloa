@@ -1945,3 +1945,34 @@ html:not(.js) .hero__veil { display: none; }
 /* řeka: konce plynule mizí */
 .river__line { -webkit-mask: linear-gradient(180deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%); }
 .hteam { margin-top: clamp(48px, 7vw, 120px); }
+/* sloupce u 727: hover ukáže přírůstek za rok */
+.bars { z-index: 2; height: 120px; }
+.bar { position: relative; cursor: default; outline-offset: 3px; }
+.bar__tip { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 6px; display: grid; justify-items: center; gap: 1px; padding: 7px 11px; border-radius: 12px; background: #fff; color: var(--muted); font-size: 11.5px; font-weight: 400; white-space: nowrap; box-shadow: 0 12px 26px -14px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease), translate .45s var(--out); }
+.bar__tip strong { font-size: 15px; font-weight: 500; color: var(--ink); }
+.bars .bar:is(:hover, :focus-visible) { background: #fff; }
+.bar:is(:hover, :focus-visible) .bar__tip { opacity: 1; translate: -50% 0; }
+.bars .bar:last-child .bar__tip { left: auto; right: -4px; translate: 0 6px; }
+.bars .bar:last-child:is(:hover, :focus-visible) .bar__tip { translate: 0 0; }
+/* Jak pracujeme: bílé, nižší karty a menší sekce */
+.process { padding-block: calc(var(--sec) * .7); }
+.process .sec-head { margin-bottom: clamp(28px, 3.4vw, 48px); }
+.step { min-height: 0; padding: 24px 26px; background: #fff; border: 0; gap: 8px; }
+.step h3 { margin-top: 0; color: var(--green); font-size: 21px; }
+.step p { color: var(--ink); font-size: 15px; line-height: 1.55; }
+.process__cta { margin-top: clamp(24px, 3vw, 40px); }
+/* bublina u sloupců sleduje kurzor */
+.bar:hover .bar__tip { opacity: 0; }
+.bar:focus-visible .bar__tip { opacity: 1; }
+.bars .bar:hover { background: rgba(255,255,255,.22); }
+.bars .bar:last-child:hover { background: #fff; }
+.bars .bar.is-hot { background: #fff; }
+.bars { padding-top: 10px; }
+.bartip { position: absolute; left: 0; top: 0; z-index: 5; display: grid; justify-items: center; gap: 1px; padding: 7px 12px; border-radius: 12px; background: #fff; color: var(--muted); font-size: 11.5px; white-space: nowrap; pointer-events: none; box-shadow: 0 12px 26px -14px rgba(0,0,0,.5); opacity: 0; transition: opacity .3s var(--ease); }
+.bartip strong { font-size: 15px; font-weight: 500; color: var(--ink); }
+.bartip.is-on { opacity: 1; }
+@media (hover: none) { .bartip { display: none; } }
+/* zavírací kolečko v profilu: zelené s bílou ikonou */
+.pp__close { background: var(--green); border-color: var(--green); color: #fff; }
+.pp__close:hover { background: #134733; border-color: #134733; color: #fff; }
+.pp__close .ico { color: #fff; }

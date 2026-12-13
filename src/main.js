@@ -563,7 +563,7 @@ function onboarding() {
 
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
-  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide()
+  $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide(); barTips()
   const later = () => {
     stack(); hero(); teamBubbles(); slider(); faqAnim(); river(); hteam(); ScrollTrigger.refresh()
     // když se změní výška stránky (rozbalení sekce), přepočítat připnuté sekce, ať nic neskáče
@@ -651,6 +651,24 @@ function aslide() {
   let t; list.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80) }, { passive: true })
   const ro = new ResizeObserver(sync); ro.observe(list); cleanups.push(() => ro.disconnect())
   sync()
+}
+function barTips() {
+  $$('.bars').forEach((bars) => {
+    const card = bars.closest('.widget') || bars.parentElement
+    const tip = document.createElement('div'); tip.className = 'bartip'; tip.setAttribute('aria-hidden', 'true'); card.appendChild(tip)
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0
+    const loop = () => { x += (tx - x) * .22; y += (ty - y) * .22; tip.style.transform = `translate(${x}px, ${y}px) translate(-50%, calc(-100% - 14px))`; raf = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(loop) : 0 }
+    const move = (e) => {
+      const r = card.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top
+      const bar = e.target.closest('.bar')
+      if (bar) { const b = $('.bar__tip', bar); if (tip.dataset.k !== bar.style.cssText) { tip.innerHTML = b.innerHTML; tip.dataset.k = bar.style.cssText }; $$('.bar', bars).forEach((s) => s.classList.toggle('is-hot', s === bar)) }
+      if (!tip.classList.contains('is-on')) { x = tx; y = ty }
+      tip.classList.toggle('is-on', !!bar)
+      if (!raf) raf = requestAnimationFrame(loop)
+    }
+    bars.addEventListener('pointermove', move)
+    bars.addEventListener('pointerleave', () => { tip.classList.remove('is-on'); $$('.bar', bars).forEach((s) => s.classList.remove('is-hot')) })
+  })
 }
 function pins() {
   const ps = $$('.czpin')

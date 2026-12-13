@@ -317,6 +317,8 @@ export const odo = (val) => {
 }
 const num = (v, unit = '') => `${v}${unit ? `<span class="unit">${unit}</span>` : ''}`
 
+// nové objekty podle roku, součet 727 (ukázkové rozložení)
+const BARS = [[2019, 74], [2020, 88], [2021, 61], [2022, 112], [2023, 96], [2024, 124], [2025, 172]]
 export function home() {
   const pct = Math.round((fund.raised / fund.goal) * 100)
   return `
@@ -403,7 +405,7 @@ export function home() {
     <article class="widget widget--blue" style="--d:180ms">
       <div class="widget__top"><span class="widget__ico">${icon('pin')}</span><span class="widget__tag">Monitoring ČHMÚ</span></div>
       <p class="widget__label">${t('Objekty, ve kterých stát sleduje kvalitu podzemních vod')}</p>
-      <div class="bars" aria-hidden="true">${[46, 62, 38, 80, 58, 70, 92].map((h, i) => `<span style="--h:${h}%;--i:${i}"></span>`).join('')}</div>
+      <div class="bars">${BARS.map(([y, n], i) => `<span class="bar" tabindex="0" role="img" aria-label="V roce ${y} přibylo ${n} objektů, ukázkové rozložení" style="--h:${(n / 172 * 100).toFixed(1)}%;--i:${i}"><b class="bar__tip" aria-hidden="true"><strong>+${n}</strong>${y}</b></span>`).join('')}</div>
       <div class="widget__foot"><p class="widget__value">${odo('727')}</p>${wbtn('jak-stat-sleduje-podzemni-vody')}</div>
     </article>
   </div>
