@@ -1892,3 +1892,10 @@ html:not(.js) .hero__veil { display: none; }
 .river__line { top: calc(var(--rt) + 22px); bottom: auto; height: calc(100% - var(--rt) - var(--rb) - 44px); }
 @media (max-width: 900px) { .river__mark { translate: calc(22px - 50%) 0; margin-left: 0; } .river__mark--start, .river__mark--end { transform-origin: left; } }
 @media (max-width: 900px) { .river__mark { translate: none; margin-left: 0; } }
+/* tým: fotka až dole v kartě, mezery 2px, zaoblené karty, jméno níž */
+.hteam__track { gap: 2px; }
+.hcard, .hteam__track > li:first-child .hcard, .hteam__track > li:last-child .hcard { padding: 0; border-radius: 22px; overflow: hidden; justify-content: flex-end; }
+.hcard__meta { height: auto; padding-top: 56px; padding-bottom: 6px; }
+.hcard__img { border-radius: 0; background: transparent; }
+.hcard__img img { object-position: 50% 100%; }
+@media (max-width: 700px) { .hcard__meta { padding-top: 44px; } }
