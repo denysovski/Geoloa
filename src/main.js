@@ -564,7 +564,13 @@ function onboarding() {
 /* ---------------- start stránky ---------------- */
 function enter(delay = 0) {
   $$('[data-days]').forEach((el) => { el.textContent = `${daysLeft(el.dataset.days)} dní do konce` }); reveals(); heroHill(); onboarding(); newsFilter(); crew(); tabs(); grantsAcc(); aslide()
-  const later = () => { stack(); hero(); teamBubbles(); slider(); faqAnim(); river(); hteam(); ScrollTrigger.refresh() }
+  const later = () => {
+    stack(); hero(); teamBubbles(); slider(); faqAnim(); river(); hteam(); ScrollTrigger.refresh()
+    // když se změní výška stránky (rozbalení sekce), přepočítat připnuté sekce, ať nic neskáče
+    let h = document.body.scrollHeight, t
+    const ro = new ResizeObserver(() => { const nh = document.body.scrollHeight; if (Math.abs(nh - h) < 4) return; h = nh; clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 250) })
+    ro.observe(document.querySelector('main') || document.body); cleanups.push(() => { ro.disconnect(); clearTimeout(t) })
+  }
   'requestIdleCallback' in window ? requestIdleCallback(later, { timeout: 900 }) : setTimeout(later, 200)
   const art = new URLSearchParams(location.search).get('clanek')
   if (art) openArticle(art, false)
@@ -623,8 +629,6 @@ function hteam() {
   const track = $('.hteam__track', sec), pin = $('.hteam__pin', sec)
   const dist = () => Math.max(0, track.scrollWidth - innerWidth)
   const st = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, pinSpacing: true, scrub: 1, invalidateOnRefresh: true } })
-  const imgs = $$('img', track).filter((im) => !im.complete)
-  imgs.forEach((im) => im.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }))
 }
 function aslide() {
   const list = $('.agrid--home')
