@@ -1925,3 +1925,23 @@ html:not(.js) .hero__veil { display: none; }
 .hcard::before { height: 25%; border-radius: 0 0 50% 50% / 0 0 40% 40%; }
 .hcard__meta { padding-top: 46px; }
 @media (max-width: 700px) { .hcard__meta { padding-top: 34px; } }
+/* tým: výzva k přidání */
+.hteam__cta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.hteam__cta p { color: var(--muted); margin: 0; }
+/* fotky v časové ose: různé velikosti a popisek na hover */
+.river__fig { position: relative; cursor: default; outline-offset: 4px; }
+.river__item:nth-child(1) .river__fig { width: min(100%, 460px); aspect-ratio: 4 / 3; }
+.river__item:nth-child(3) .river__fig { width: min(100%, 340px); aspect-ratio: 3 / 4; }
+.river__item:nth-child(5) .river__fig { width: min(100%, 520px); aspect-ratio: 16 / 10; }
+.river__item:nth-child(7) .river__fig { width: min(100%, 400px); aspect-ratio: 1 / 1; }
+.river__fig img { transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.river__cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 24px; background: linear-gradient(0deg, rgba(8,28,28,.86), rgba(8,28,28,.35) 60%, rgba(8,28,28,.1)); color: #fff; font-size: 15.5px; line-height: 1.5; text-align: left; opacity: 0; transition: opacity .5s var(--ease); }
+.river__cap span { font-size: 13px; color: var(--mint); translate: 0 10px; transition: translate .6s var(--out); }
+.river__fig:is(:hover, :focus-visible) .river__cap { opacity: 1; }
+.river__fig:is(:hover, :focus-visible) .river__cap span { translate: 0 0; }
+.river__fig:is(:hover, :focus-visible) img { transform: scale(1.06); }
+@media (max-width: 900px) { .river__item .river__fig { width: 100% !important; max-width: 460px; } }
+@media (hover: none) { .river__cap { opacity: 1; background: linear-gradient(0deg, rgba(8,28,28,.8), transparent 70%); } }
+/* řeka: konce plynule mizí */
+.river__line { -webkit-mask: linear-gradient(180deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%); }
+.hteam { margin-top: clamp(48px, 7vw, 120px); }

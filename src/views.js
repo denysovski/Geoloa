@@ -548,7 +548,7 @@ export function about() {
   <ol class="river__list" role="list">${riverSides().map(([x, side]) => `<li class="river__item river__item--${side}">
     <span class="river__dot" aria-hidden="true"></span>
     <div class="river__card"><span class="river__y">${x.year}</span><h3>${t(x.title)}</h3><p>${t(x.text)}</p></div>
-    ${x.img ? `<figure class="river__fig">${img(x.img, { alt: '', sizes: '(max-width: 900px) 80vw, 30vw' })}</figure>` : ''}
+    ${x.img ? `<figure class="river__fig" tabindex="0">${img(x.img, { alt: '', sizes: '(max-width: 900px) 80vw, 36vw' })}<figcaption class="river__cap"><span>${x.year}</span>${t(x.cap || '')}</figcaption></figure>` : ''}
   </li>`).join('')}</ol>
   <p class="river__mark river__mark--end">Nevzdáváme to.</p>
 </section>
@@ -581,6 +581,7 @@ export function about() {
       <span class="hcard__meta"><b>${t(p.name)}</b><span>${t(p.role)}</span></span>
       <span class="hcard__go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><path d="M8 8l8 8M16 9.5V16H9.5"/></svg></span><span class="hcard__img"><img src="${B}img/team/${p.id}-cut.webp" width="800" height="1000" alt="" decoding="async"></span>
     </button></li>`).join('')}</ul>
+    <div class="container hteam__cta">${btn('Přidejte se k nám', L('kontakt/?typ=prace'), { ic: 'arrow' })}<p>${t('Hledáme lidi, kteří se nebojí terénu ani tabulek.')}</p></div>
   </div>
 </section>
 

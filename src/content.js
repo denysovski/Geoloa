@@ -241,13 +241,13 @@ export const jobs = [
 ]
 
 export const timeline = [
-  { year: '2016', title: 'Kancelář na dva stoly', text: 'Jan Kalina zakládá Geoloa v Brně jako dvoučlennou kancelář pro posudky studní. Prvními klienty jsou majitelé domů, kterým vyschla studna.', img: 'rockpeople' },
+  { year: '2016', title: 'Kancelář na dva stoly', text: 'Jan Kalina zakládá Geoloa v Brně jako dvoučlennou kancelář pro posudky studní. Prvními klienty jsou majitelé domů, kterým vyschla studna.', img: 'rockpeople', cap: 'První vzorek jsme odebírali v gumákách po kolena. Ty gumáky máme dodnes.' },
   { year: '2018', title: 'První obecní zdroj', text: 'Pro obec na Vysočině hledáme nový zdroj pitné vody. Od průzkumného vrtu po ochranná pásma, poprvé celý projekt od začátku do konce.' },
-  { year: '2019', title: 'Vlastní laboratoř', text: 'Otevíráme laboratoř na Pramenné ulici v Brně a stavíme první monitorovací síť pro regionální vodárnu.', img: 'tlake1' },
+  { year: '2019', title: 'Vlastní laboratoř', text: 'Otevíráme laboratoř na Pramenné ulici v Brně a stavíme první monitorovací síť pro regionální vodárnu.', img: 'tlake1', cap: 'Laboratoř zabrala bývalou prádelnu. První rozbor trval celý den.' },
   { year: '2021', title: 'Sondy, které hlásí samy', text: 'Instalujeme první online sondy. Změnu hladiny nebo vodivosti vidíme během minut, ne až po dalším odběru.' },
-  { year: '2023', title: 'Blíž k terénu', text: 'Otevíráme terénní základny v Jihlavě a Olomouci. Tým roste na dvanáct lidí a do terénu to máme kratší.', img: 'forestwater' },
+  { year: '2023', title: 'Blíž k terénu', text: 'Otevíráme terénní základny v Jihlavě a Olomouci. Tým roste na dvanáct lidí a do terénu to máme kratší.', img: 'forestwater', cap: 'Z Jihlavy jsme u většiny zdrojů na Vysočině do hodiny.' },
   { year: '2024', title: 'Povodí Jihlavy', text: 'Začíná monitoring mělkých vrtů v zemědělské krajině kolem Jihlavy, podpořený z Operačního programu Životní prostředí.' },
-  { year: '2025', title: 'Mokřad u Telče', text: 'Dokončujeme revitalizaci mokřadu, který zadrží vodu v krajině a zároveň ji přirozeně čistí.', img: 'tlake2' },
+  { year: '2025', title: 'Mokřad u Telče', text: 'Dokončujeme revitalizaci mokřadu, který zadrží vodu v krajině a zároveň ji přirozeně čistí.', img: 'tlake2', cap: 'Mokřad zadrží přes dva miliony litrů vody. Vrátily se do něj žáby.' },
   { year: '2026', title: 'Sbírka Pramen', text: 'Spouštíme veřejnou sbírku na obnovu studánek. Pracujeme v 11 krajích a s 48 obcemi, tým má 19 lidí.' },
 ]
 
