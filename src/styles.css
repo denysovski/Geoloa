@@ -2031,3 +2031,4 @@ html:not(.js) .hero__veil { display: none; }
 .hteam__pin { gap: 0; }
 .hteam__head { margin-bottom: clamp(28px, 4vw, 56px); }
 .hteam__pin { padding-bottom: 0; min-height: 0; } .hteam__cta { margin-top: 60px; }
+.hteam__cta { margin-top: var(--sec); }
