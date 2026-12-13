@@ -2032,3 +2032,6 @@ html:not(.js) .hero__veil { display: none; }
 .hteam__head { margin-bottom: clamp(28px, 4vw, 56px); }
 .hteam__pin { padding-bottom: 0; min-height: 0; } .hteam__cta { margin-top: 60px; }
 .hteam__cta { margin-top: var(--sec); }
+.bars, .bar { cursor: pointer; }
+.bartip, .bar__tip { padding: 11px 18px; gap: 2px; font-size: 12.5px; border-radius: 14px; }
+.bartip strong, .bar__tip strong { font-size: 22px; line-height: 1.1; }

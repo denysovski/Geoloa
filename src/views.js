@@ -405,7 +405,7 @@ export function home() {
     <article class="widget widget--blue" style="--d:180ms">
       <div class="widget__top"><span class="widget__ico">${icon('pin')}</span><span class="widget__tag">Monitoring ČHMÚ</span></div>
       <p class="widget__label">${t('Objekty, ve kterých stát sleduje kvalitu podzemních vod')}</p>
-      <div class="bars">${BARS.map(([y, n], i) => `<span class="bar" tabindex="0" role="img" aria-label="V roce ${y} přibylo ${n} objektů, ukázkové rozložení" style="--h:${(n / 172 * 100).toFixed(1)}%;--i:${i}"><b class="bar__tip" aria-hidden="true"><strong>+${n}</strong>${y}</b></span>`).join('')}</div>
+      <div class="bars">${BARS.map(([y, n], i) => `<span class="bar" tabindex="0" role="img" aria-label="V roce ${y} přibylo ${n} objektů, ukázkové rozložení" style="--h:${(n / 172 * 100).toFixed(1)}%;--i:${i}"><b class="bar__tip" aria-hidden="true"><strong>${n}</strong>${y}</b></span>`).join('')}</div>
       <div class="widget__foot"><p class="widget__value">${odo('727')}</p>${wbtn('jak-stat-sleduje-podzemni-vody')}</div>
     </article>
   </div>
