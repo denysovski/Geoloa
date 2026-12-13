@@ -181,11 +181,11 @@ export const cases = [
 ]
 
 export const grants = [
-  { program: 'OP Životní prostředí 2021–2027', project: 'Monitoring mělkých vrtů v povodí Jihlavy', amount: '4,8 mil. Kč', years: '2024–2026', state: 'Běží',
+  { program: 'OP Životní prostředí 2021 až 2027', project: 'Monitoring mělkých vrtů v povodí Jihlavy', amount: '4,8 mil. Kč', years: '2024 až 2026', state: 'Běží',
     by: 'Ministerstvo životního prostředí a Státní fond životního prostředí ČR, spolufinancováno Evropskou unií',
     text: 'Budujeme síť 14 monitorovacích vrtů v zemědělské krajině kolem Jihlavy. Měříme hladinu, dusičnany a pesticidy, abychom zjistili, odkud znečištění přitéká a které úpravy hospodaření pomáhají nejvíc.',
     outputs: ['14 nových monitorovacích vrtů', 'Čtvrtletní rozbory a otevřená data', 'Doporučení pro 12 zemědělských podniků'], imgs: ['cattle', 'valleyroad'] },
-  { program: 'TA ČR, Prostředí pro život 2', project: 'Síť online sond pro včasné varování', amount: '7,2 mil. Kč', years: '2023–2026', state: 'Běží',
+  { program: 'TA ČR, Prostředí pro život 2', project: 'Síť online sond pro včasné varování', amount: '7,2 mil. Kč', years: '2023 až 2026', state: 'Běží',
     by: 'Technologická agentura České republiky, program Prostředí pro život 2',
     text: 'Vyvíjíme síť online sond, která každých 15 minut měří hladinu, teplotu a vodivost v jímacím území. Při náhlé změně pošle upozornění vodárně i našemu technikovi.',
     outputs: ['40 sond v provozu', 'Systém upozornění pro vodárny', 'Software s otevřeným kódem pro obce'], imgs: ['forestwater', 'tlake1'] },
@@ -301,11 +301,11 @@ export const articles = [
       'Státní podniky Povodí sledují pesticidy a jejich metabolity ve stovkách profilů na řekách a potocích. Podle Modré zprávy za rok 2020 je našly v 493 z 525 měřených profilů, tedy v 93,9 %.',
       'Nález ještě neznamená překročený limit. Ukazuje ale, jak široce se látky z ošetřování polí dostávají do vody. Nejčastěji jde o metabolity, tedy produkty rozkladu, které jsou stabilnější než původní látka.',
       'Hydrologická ročenka ČHMÚ za rok 2024 uvádí, že v povrchových vodách byly nejčastěji překročeny limity pro živiny, ukazatele organického znečištění, polyaromatické uhlovodíky a některé pesticidy.',
-      'Co pomáhá: ochranné pásy podél vodotečí, šetrnější aplikace přípravků a lepší zadržování vody v krajině. V povodí Jihlavy proto s farmáři měříme, kde je zatížení největší, a opatření cílíme tam.',
+      'Pomáhají ochranné pásy podél vodotečí, šetrnější aplikace přípravků a lepší zadržování vody v krajině. V povodí Jihlavy proto s farmáři měříme, kde je zatížení největší, a opatření cílíme tam.',
     ],
     sources: [
-      { title: 'Estav.cz: Kvalita podzemních vod se loni zlepšila (Modrá zpráva, data 2020)', href: 'https://www.estav.cz/cz/10064.kvalita-podzemnich-vod-se-loni-zlepsila-limity-prekracuje-82-4-procenta-vzorku' },
-      { title: 'ČHMÚ: Hydrologická ročenka České republiky 2024, tisková zpráva', href: 'https://intranet.chmi.cz/files/portal/docs/tiskove_zpravy/2025/TZ_HR_2024.pdf' },
+      { title: 'Estav.cz, Kvalita podzemních vod se loni zlepšila (Modrá zpráva, data 2020)', href: 'https://www.estav.cz/cz/10064.kvalita-podzemnich-vod-se-loni-zlepsila-limity-prekracuje-82-4-procenta-vzorku' },
+      { title: 'ČHMÚ, Hydrologická ročenka České republiky 2024, tisková zpráva', href: 'https://intranet.chmi.cz/files/portal/docs/tiskove_zpravy/2025/TZ_HR_2024.pdf' },
     ],
   },
   {
@@ -323,9 +323,9 @@ export const articles = [
       'Podzemní voda se obměňuje pomalu, takže zlepšení se projeví až po letech. O to důležitější je chránit zdroje už dnes.',
     ],
     sources: [
-      { title: 'Estav.cz: Kvalita podzemních vod se loni zlepšila, limity překračuje 82,4 % vzorků', href: 'https://www.estav.cz/cz/10064.kvalita-podzemnich-vod-se-loni-zlepsila-limity-prekracuje-82-4-procenta-vzorku' },
-      { title: 'ČHMÚ: Hydrologická ročenka České republiky 2024, tisková zpráva', href: 'https://intranet.chmi.cz/files/portal/docs/tiskove_zpravy/2025/TZ_HR_2024.pdf' },
-      { title: 'MZe a MŽP: Zpráva o stavu vodního hospodářství ČR v roce 2025', href: 'https://mze.gov.cz/public/portal/mze/-a101078---D_DURVof/modra-zprava-2025' },
+      { title: 'Estav.cz, Kvalita podzemních vod se loni zlepšila, limity překračuje 82,4 % vzorků', href: 'https://www.estav.cz/cz/10064.kvalita-podzemnich-vod-se-loni-zlepsila-limity-prekracuje-82-4-procenta-vzorku' },
+      { title: 'ČHMÚ, Hydrologická ročenka České republiky 2024, tisková zpráva', href: 'https://intranet.chmi.cz/files/portal/docs/tiskove_zpravy/2025/TZ_HR_2024.pdf' },
+      { title: 'MZe a MŽP, Zpráva o stavu vodního hospodářství ČR v roce 2025', href: 'https://mze.gov.cz/public/portal/mze/-a101078---D_DURVof/modra-zprava-2025' },
     ],
   },
   {
@@ -339,11 +339,11 @@ export const articles = [
     body: [
       'Český hydrometeorologický ústav podle své ročenky za rok 2025 sleduje kvalitu podzemních vod v 727 objektech monitorování. Jde o vrty a prameny po celé republice s ručním i automatickým programem.',
       'Státní síť ukazuje celkový obraz. Pro konkrétní obec nebo jímací území je ale často příliš řídká. Proto si vodárny a obce zřizují vlastní monitorovací vrty a online sondy.',
-      'Data z obou zdrojů se dobře doplňují: státní síť dává dlouhé časové řady, lokální měření ukáže změnu v místě, kde se pije voda.',
+      'Data z obou zdrojů se dobře doplňují. Státní síť ukazuje dlouhodobý vývoj, lokální měření zachytí změnu přímo tam, kde lidé vodu pijí.',
     ],
     sources: [
-      { title: 'ČHMÚ: Ročenka 2025', href: 'https://info.chmi.cz/rocniShrnuti/Rocenka_2025.pdf' },
-      { title: 'MZe: Informační zpráva o hydrologické situaci za listopad 2025', href: 'https://mze.gov.cz/public/portal/mze/-a86568---f28_mUOX/informacni-zprava-o-hydrologicke-situaci-za-listopad-2025' },
+      { title: 'ČHMÚ, Ročenka 2025', href: 'https://info.chmi.cz/rocniShrnuti/Rocenka_2025.pdf' },
+      { title: 'MZe, Informační zpráva o hydrologické situaci za listopad 2025', href: 'https://mze.gov.cz/public/portal/mze/-a86568---f28_mUOX/informacni-zprava-o-hydrologicke-situaci-za-listopad-2025' },
     ],
   },
   {
@@ -358,9 +358,9 @@ export const articles = [
       'Podle ČHMÚ patří pesticidy a dusíkaté látky mezi nejčastější znečištění podzemních vod v Česku. Často nejde o samotné účinné látky, ale o jejich metabolity, tedy produkty rozkladu.',
       'Podzemní voda se obměňuje pomalu. V mělkých kolektorech jde o roky, v hlubších o desítky let. Co se do půdy dostalo dřív, k nám teprve přitéká.',
       'V povodí Jihlavy proto měříme ve 14 vrtech čtyřikrát ročně. Z výsledků skládáme mapu, kde je zatížení největší, a s farmáři ladíme ochranné pásy u vodotečí.',
-      'Pro majitele studní platí jednoduché pravidlo: nechat si udělat rozbor aspoň jednou ročně a při změně chuti nebo barvy vody hned.',
+      'Majitelům studní radíme jednoduše. Nechte si udělat rozbor aspoň jednou ročně, a když voda změní chuť nebo barvu, tak hned.',
     ],
-    sources: [{ title: 'ČHMÚ: Hydrologická ročenka České republiky 2024, tisková zpráva', href: 'https://intranet.chmi.cz/files/portal/docs/tiskove_zpravy/2025/TZ_HR_2024.pdf' }],
+    sources: [{ title: 'ČHMÚ, Hydrologická ročenka České republiky 2024, tisková zpráva', href: 'https://intranet.chmi.cz/files/portal/docs/tiskove_zpravy/2025/TZ_HR_2024.pdf' }],
   },
   {
     slug: 'mokrad-misto-meliorace',
@@ -432,7 +432,7 @@ export const articles = [
       'V našich vrtech na Vysočině jsme letos viděli rychlejší pokles po suchém jaru. Obce, které mají jediný mělký zdroj, by měly myslet na záložní řešení.',
       'Pomáháme s hledáním nových zdrojů i se zadržováním vody v krajině, aby se zásoby stihly doplnit.',
     ],
-    sources: [{ title: 'ČTK, České noviny: Zpráva o stavu vodního hospodářství', href: 'https://www.ceskenoviny.cz/zpravy/2908882' }],
+    sources: [{ title: 'ČTK, České noviny, Zpráva o stavu vodního hospodářství', href: 'https://www.ceskenoviny.cz/zpravy/2908882' }],
   },
   {
     slug: 'fosfor-a-sinice',
@@ -447,7 +447,7 @@ export const articles = [
       'Fosfor se do vody dostává z erodované půdy, z hnojení i z nedostatečně čištěných odpadních vod. Část se ukládá v sedimentech rybníků a uvolňuje se v teple.',
       'Pomáhají ochranné pásy, záchytné mokřady a lepší čištění odpadních vod v malých obcích. Pro obce navrhujeme kombinaci, která se vejde do rozpočtu.',
     ],
-    sources: [{ title: 'Ministerstvo zdravotnictví: Zpráva o kvalitě vody ke koupání za sezonu 2025', href: 'https://mzd.gov.cz/?p=217409' }],
+    sources: [{ title: 'Ministerstvo zdravotnictví, Zpráva o kvalitě vody ke koupání za sezonu 2025', href: 'https://mzd.gov.cz/?p=217409' }],
   },
   {
     slug: 'nove-metody-laboratore',

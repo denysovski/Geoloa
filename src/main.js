@@ -506,10 +506,10 @@ function onboarding() {
     form.zprava.placeholder = tp.ph
     $('[data-warn]', root).innerHTML = form.typ.value === 'problem'
       ? `<div class="warn">${icon('alert')}<span>${nb('Jde o akutní únik nebo ohrožení? Volejte hned havarijní linku +420 515 900 199 nebo hasiče na 150.')}</span></div>` : ''
-    if (form.typ.value === 'prace' && q.get('pozice') && !form.zprava.value) form.zprava.value = `Pozice: ${q.get('pozice')}\n`
+    if (form.typ.value === 'prace' && q.get('pozice') && !form.zprava.value) form.zprava.value = `Mám zájem o pozici ${q.get('pozice')}.\n`
     if (form.typ.value === 'projekt' && q.get('sluzba') && !form.zprava.value) {
       const s = { pruzkum: 'Hydrogeologický průzkum', monitoring: 'Monitoring kvality vod', sanace: 'Sanace a ochrana zdrojů', data: 'Data, mapy a modely' }[q.get('sluzba')]
-      if (s) form.zprava.value = `Služba: ${s}\n`
+      if (s) form.zprava.value = `Mám zájem o službu ${s}.\n`
     }
   }
   // rozepsaný formulář zůstává vyplněný, dokud návštěvník neopustí web

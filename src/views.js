@@ -329,7 +329,7 @@ export function home() {
   <div class="hero__bottom container">
     <div class="hero__left">
       <p class="hero__claim">${t('Voda, které můžeme věřit.')}</p>
-      <p class="hero__text">${t('Mapujeme, měříme a chráníme podzemní i povrchové vody v Česku. Od prvního vrtu po dlouhodobý monitoring.')}</p>
+      <p class="hero__text">${t('Zjistíme, co teče ve vaší studni, vrtu nebo potoce, a poradíme, jak to udržet čisté. Od prvního vrtu po roky pravidelného měření.')}</p>
       <div class="btns">${btn('Začít projekt', L('kontakt/?typ=projekt'), { v: 'light', ic: 'arrow' })}${btn('Naše mise', '#mise', { v: 'glass', attrs: 'data-scrollto' })}</div>
     </div>
     <a class="proof" href="${L('o-nas/#tym')}">
@@ -353,7 +353,7 @@ export function home() {
 <section class="mission container" id="mise" aria-labelledby="mise-h">
   <div class="mission__top">
     <p class="mission__year">Od roku 2016</p>
-    <h2 class="statement" id="mise-h">${t('Každý litr vody má svůj příběh. My ho umíme přečíst a pomáháme, aby pokračoval čistý i pro další generace.')}</h2>
+    <h2 class="statement" id="mise-h">${t('Voda v krajině toho prozradí hodně. Stačí ji pravidelně měřit a výsledkům rozumět. To děláme každý den, aby zůstala čistá i pro naše děti.')}</h2>
   </div>
   <div class="mission__grid">
     <div class="mission__side" data-tabs>
@@ -410,7 +410,7 @@ export function home() {
 </section>
 
 <section class="services" id="sluzby" aria-labelledby="sluzby-h">
-  <div class="container">${head('Co pro vás <em>uděláme</em>', 'Čtyři oblasti, jeden tým. Projekt vedeme od první schůzky po poslední měření.').replace('class="h2"', 'class="h2" id="sluzby-h"')}</div>
+  <div class="container">${head('Co pro vás <em>uděláme</em>', 'Od prvního telefonátu po poslední měření máte jeden tým a jednoho člověka, který o vašem projektu ví všechno.').replace('class="h2"', 'class="h2" id="sluzby-h"')}</div>
   <div class="stack container">
     ${services.map((s, i) => `
     <article class="stack__item tone-${s.tone}" style="--i:${i}">
@@ -507,7 +507,7 @@ export function home() {
 <section class="container section faqsec" id="faq" aria-labelledby="faq-h">
   <div class="faqsec__head">
     <h2 class="h2" id="faq-h">Časté <em>dotazy</em></h2>
-    <p>${t('Nenašli jste odpověď? Napište nám, odpovídá přímo odborník.')}</p>
+    <p>${t('Nenašli jste odpověď? Napište nám. Odpoví vám přímo odborník, ne call centrum.')}</p>
     ${btn('Zeptat se', L('kontakt/?typ=projekt'), { v: 'ghost' })}
   </div>
   ${faqList()}
@@ -537,8 +537,8 @@ export function about() {
 <section class="container section story" aria-labelledby="story-h">
   <div class="story__text">
     <h2 class="h2" id="story-h">Začali jsme <em>u studny</em></h2>
-    <p>${t('Geoloa vznikla v roce 2016 z prosté zkušenosti: lidé měli ve studnách vodu, kterou nikdo nezkontroloval, a obce rozhodovaly o zdrojích bez dat.')}</p>
-    <p>${t('Dnes máme vlastní laboratoř, síť online sond a tým devatenácti lidí. Princip zůstal stejný: nejdřív měříme, pak radíme.')}</p>
+    <p>${t('Geoloa vznikla v roce 2016 z obyčejné zkušenosti. Lidé pili vodu ze studní, kterou nikdo nezkontroloval, a obce rozhodovaly o svých zdrojích naslepo.')}</p>
+    <p>${t('Dnes máme vlastní laboratoř, síť online sond a devatenáct lidí. Princip zůstal stejný. Nejdřív měříme, potom radíme.')}</p>
   </div>
 </section>
 
@@ -586,7 +586,7 @@ export function about() {
 
 <section class="process section" aria-labelledby="proc-h">
   <div class="container">
-    ${head('Jak <em>pracujeme</em>', 'Čtyři kroky. U každého víte, co se děje a kolik to stojí.').replace('class="h2"', 'class="h2" id="proc-h"')}
+    ${head('Jak <em>pracujeme</em>', 'Čtyři kroky. U každého víte předem, co se bude dít a kolik to bude stát.').replace('class="h2"', 'class="h2" id="proc-h"')}
     <ol class="steps" role="list">${steps.map((s, i) => `<li class="step"><h3>${s[0]}</h3><p>${t(s[1])}</p></li>`).join('')}</ol>
     <div class="process__cta">${btn('Mám zájem o spolupráci', L('kontakt/?typ=spoluprace'), { v: 'light', ic: 'arrow' })}</div>
   </div>
@@ -692,7 +692,7 @@ export function contact() {
   <div class="chero__media">${img('bluelake', { alt: 'Modré horské jezero mezi skalami a mraky', eager: true, sizes: '100vw' })}</div>
   <div class="chero__in container">
     <h1 class="chero__title" id="ct-h"><span class="line"><span>Pojďme to probrat</span></span></h1>
-    <p class="chero__lead">${t('Vyberte, s čím přicházíte. Spojíme vás se správným člověkem, většinou do jednoho pracovního dne.')}</p>
+    <p class="chero__lead">${t('Vyberte, s čím přicházíte, a my vás spojíme se správným člověkem. Obvykle se ozveme do druhého dne.')}</p>
   </div>
 </section>
 
@@ -745,12 +745,12 @@ export function contact() {
     </div>
     <div class="ccard">
       <h2>Kancelář</h2>
-      <p>${t(site.address.join(', '))}<br>Po–Pá 8:00–17:00</p>
+      <p>${t(site.address.join(', '))}<br>Pondělí až pátek, 8 až 17 hodin</p>
       <a href="mailto:${site.email}">${site.email}</a><a href="tel:${site.phone.replace(/\s/g, '')}">${site.phone}</a>
     </div>
     <div class="ccard">
       <h2>Příjem vzorků</h2>
-      <p>${t(site.lab.join(', '))}<br>Po–Čt 7:00–15:00</p>
+      <p>${t(site.lab.join(', '))}<br>Pondělí až čtvrtek, 7 až 15 hodin</p>
     </div>
     <figure class="cside__fig">${img('cow', { alt: 'Kráva v mělké vodě horského jezera', sizes: '(max-width: 900px) 100vw, 30vw' })}</figure>
   </aside>
@@ -799,7 +799,7 @@ function czMap() {
       <path class="czmap__r1" d="${M.rivers[1]}"/><path class="czmap__r2" d="${M.rivers[2]}"/><path class="czmap__r3" d="${M.rivers[3]}"/>
       <path class="czmap__edge" d="${M.border}"/>
     </svg>
-    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%"><span class="sr-only">${s.name}: ${t(s.what)}, ${t(s.addr)}, telefon ${s.tel}, e-mail ${s.mail}</span>
+    ${SITES.map((s) => { const [x, y] = PX(s.lo, s.la); const left = x / M.W > .55; return `<span class="czpin ${left ? 'czpin--l' : ''}" style="--x:${(x / M.W * 100).toFixed(2)}%;--y:${(y / M.H * 100).toFixed(2)}%"><span class="sr-only">${s.name}, ${t(s.what)}, ${t(s.addr)}, telefon ${s.tel}, e-mail ${s.mail}</span>
       <span class="czpin__dot"></span>${['Praha', 'Brno'].includes(s.name) ? `<span class="czpin__city" aria-hidden="true">${s.name}</span>` : ''}
       <span class="czpin__tip" aria-hidden="true"><b>${t(s.what)}</b><span>${s.name}, ${t(s.addr)}</span><span class="czpin__contact"><span>${icon('phone')}${s.tel.replace(/ /g, '\u00a0')}</span><span>${icon('mail')}${s.mail}</span></span><span class="czpin__img">${img(s.img, { alt: '', sizes: '160px' })}</span></span>
     </span>` }).join('')}
