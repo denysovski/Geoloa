@@ -583,8 +583,8 @@ export function about() {
       <span class="hcard__meta"><b>${t(p.name)}</b><span>${t(p.role)}</span></span>
       <span class="hcard__go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><path d="M8 8l8 8M16 9.5V16H9.5"/></svg></span><span class="hcard__img"><img src="${B}img/team/${p.id}-cut.webp" width="800" height="1000" alt="" decoding="async"></span>
     </button></li>`).join('')}</ul>
-    <div class="container hteam__cta">${btn('Přidejte se k nám', L('kontakt/?typ=prace'), { ic: 'arrow' })}<p>${t('Hledáme lidi, kteří se nebojí terénu ani tabulek.')}</p></div>
-  </div>
+      </div>
+  <div class="container hteam__cta"><h3>Chcete pracovat s námi?</h3><p>${t('Hledáme lidi, které baví terén i laboratoř a chtějí, aby jejich práce měla smysl. Napište nám, i když zrovna nevidíte volnou pozici.')}</p>${btn('Přidejte se k nám', L('kontakt/?typ=prace'), { v: 'green', ic: 'arrow' })}</div>
 </section>
 
 <section class="process section" aria-labelledby="proc-h">
