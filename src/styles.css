@@ -1709,3 +1709,34 @@ html:not(.js) .hero__veil { display: none; }
 .mtile--a, .mtile--f { --ix: calc(100% - 86px); --iy: calc(100% - 86px); }
 @media (max-width: 900px) { .mtile--b, .mtile--d { --ix: 52px; --iy: 52px; } .mtile--a { --ix: calc(100% - 60px); --iy: calc(100% - 60px); } }
 @media (max-width: 700px) { .mtile--f { --ix: 42px; --iy: 42px; } }
+/* profil člověka: malé okno uprostřed jako u článků */
+.pp__card { top: 50%; left: 50%; right: auto; bottom: auto; width: min(560px, calc(100vw - 28px)); max-height: calc(100svh - 40px); translate: -50% calc(-50% + 24px); gap: 0; padding: 40px 40px 36px; border-radius: 28px; }
+.pp.is-open .pp__card { translate: -50% -50%; }
+.pp__close { top: 18px; right: 18px; }
+.pp__head { gap: 20px; padding-right: 56px; margin: 0; }
+.pp__head img { width: 88px; height: 88px; }
+.pp__name { font-size: 28px; }
+.pp__role { margin-top: 4px; }
+.pp__bio { margin: 26px 0 0; font-size: 16.5px; line-height: 1.65; }
+.pp__h { margin: 32px 0 12px; font-size: 13px; letter-spacing: .02em; color: var(--muted); }
+.pp__focus { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+.pp__focus li { padding: 9px 16px; border: 0; border-radius: 999px; background: var(--paper); font-size: 14.5px; font-weight: 500; }
+.pp__links { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); gap: 8px; }
+.pp__links a { padding: 13px 16px; border-radius: 16px; }
+@media (max-width: 700px) {
+  .pp__card { inset: auto; top: 50%; left: 50%; width: calc(100vw - 24px); max-height: calc(100svh - 24px); padding: 28px 22px 24px; border-radius: 24px; gap: 0; }
+  .pp__head { gap: 14px; }
+  .pp__head img { width: 68px; height: 68px; }
+  .pp__name { font-size: 22px; }
+  .pp__bio { margin-top: 20px; font-size: 15px; }
+  .pp__h { margin-top: 24px; }
+  .pp__links { margin-top: 24px; padding-top: 22px; }
+}
+/* tým v kruhu i na tabletech a menších desktopech */
+@media (min-width: 701px) and (max-width: 1199px) {
+  .crew { display: block; height: 900px; padding: 0; }
+  .crew .pb { position: absolute; left: var(--mx); top: var(--my); transform: translate(-50%, -50%); margin: 0 !important; width: 104px !important; height: 104px !important; }
+  .crew .pb__name { width: 160px; top: calc(100% + 8px); font-size: 13px; white-space: normal; }
+  .crew .pb__name b { font-size: 16px; }
+  .crew__center { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: 46%; max-width: 440px; padding: 0; }
+}
