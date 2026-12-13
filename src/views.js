@@ -1,6 +1,6 @@
 import {
   site, nav, heroFacts, goals, services, team, partners, cases, grants, fund, faq,
-  intents, jobs, timeline, values, articles, photoCredits,
+  intents, jobs, timeline, values, articles, photoCredits, donations,
 } from './content.js'
 import { markBox, markPath } from './mark.js'
 import { CZMAP } from './czmap.js'
@@ -492,7 +492,7 @@ export function home() {
       <div class="meter" role="group" aria-label="Stav sbírky">
         <div class="meter__row"><strong><span class="cnt" data-to="${fund.raised}" data-from="0"><span class="cnt__ghost" aria-hidden="true">${fund.raised.toLocaleString('cs-CZ')}</span><span class="cnt__live">${fund.raised.toLocaleString('cs-CZ')}</span></span><span class="unit">Kč</span></strong><span>Další milník <b class="meter__goal">${fund.goal.toLocaleString('cs-CZ')} Kč</b></span></div>
         <div class="meter__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Splněno ${pct} % milníku"><span style="--p:${(fund.raised / fund.goal * 100).toFixed(2)}%"></span></div>
-        <div class="meter__row meter__row--small"><span><span class="avatars">${[1, 2, 3, 4, 5].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" loading="lazy">`).join('')}</span>${fund.donors.toLocaleString('cs-CZ')} dárců</span><span>od ${fund.since}</span></div>
+        <div class="meter__row meter__row--small"><button class="donors" type="button" data-donors><span class="avatars">${[1, 2, 3, 4, 5].map((n) => `<img src="${B}img/donor-${n}.webp" width="96" height="96" alt="" loading="lazy">`).join('')}</span><span class="donors__n">${fund.donors.toLocaleString('cs-CZ')} dárců</span></button><span>od ${fund.since}</span></div>
       </div>
       <ul class="funded" role="list">${fund.funded.map((f) => `<li><strong>${f.value}</strong><span>${t(f.label)}</span></li>`).join('')}</ul>
       <p class="fund__next">${t(fund.next)}</p>
@@ -675,6 +675,16 @@ export function creditsModal() {
 </div>`
 }
 
+export function donorsModal() {
+  return `
+<div class="modal__body donlist">
+  <h2 class="modal__title" id="modal-title">Kdo už přispěl</h2>
+  <p class="modal__lead">${t('Děkujeme všem, kdo pomáhají vracet čistou vodu do krajiny. Tady jsou poslední dary.')}</p>
+  <ul class="donlist__list" role="list">${donations.map(([n, a, d, m]) => `<li><div class="donlist__top"><b>${t(n)}</b><span class="donlist__amt">${a.toLocaleString('cs-CZ')}\u00a0Kč</span></div><time datetime="${d}">${fmtDate(d)}</time>${m ? `<p>${t(m)}</p>` : ''}</li>`).join('')}</ul>
+  <p class="donlist__note">${t('Ukázka do portfolia, jména a dary jsou smyšlené.')}</p>
+</div>`
+}
+
 export function modalShell() {
   return `
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
@@ -722,6 +732,7 @@ export function contact() {
         <div class="fgrid">
           <div class="field field--float"><input id="f-name" name="jmeno" autocomplete="name" placeholder=" " required><label for="f-name">Jméno a příjmení</label><p class="err" hidden>Vyplňte prosím jméno.</p></div>
           <div class="field field--float"><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required><label for="f-mail">E-mail</label><p class="err" hidden>Zadejte e-mail ve tvaru jmeno@domena.cz.</p></div>
+          <div class="field field--float field--full" data-amount hidden><input id="f-amount" name="castka" type="number" min="50" step="1" inputmode="numeric" placeholder=" "><label for="f-amount">Částka daru v Kč</label><p class="err" hidden>Zadejte částku, aspoň 50 Kč.</p></div>
           <div class="field field--full field--area"><label for="f-msg" data-msg-label>Vaše zpráva</label><textarea id="f-msg" name="zprava" rows="5" required></textarea><p class="err" hidden>Napište nám prosím pár slov.</p></div>
         </div>
         <p class="note">${t('Údaje použijeme jen k odpovědi na vaši zprávu.')}</p>

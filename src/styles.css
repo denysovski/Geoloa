@@ -1976,3 +1976,29 @@ html:not(.js) .hero__veil { display: none; }
 .pp__close { background: var(--green); border-color: var(--green); color: #fff; }
 .pp__close:hover { background: #134733; border-color: #134733; color: #fff; }
 .pp__close .ico { color: #fff; }
+/* kroky formuláře bez teček */
+.onb__steps li::before { content: none; }
+/* dárci: klikací odkaz a seznam */
+.donors { display: inline-flex; align-items: center; gap: 0; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.donors__n { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14,29,26,.35); transition: text-decoration-color .3s var(--ease), color .3s var(--ease); }
+.donors:hover .donors__n { color: var(--green); text-decoration-color: currentColor; }
+.donlist__list { display: grid; gap: 10px; margin-top: 24px; }
+.donlist__list li { padding: 16px 18px; border-radius: 16px; background: var(--paper); }
+.donlist__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.donlist__top b { font-weight: 500; }
+.donlist__amt { color: var(--green); font-weight: 500; white-space: nowrap; }
+.donlist__list time { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.donlist__list p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.donlist__note { margin-top: 20px; font-size: 13px; color: var(--muted); }
+/* poděkování za dar vpravo dole */
+.toast { position: fixed; right: 20px; bottom: 20px; z-index: 300; display: flex; align-items: flex-start; gap: 14px; width: min(380px, calc(100vw - 40px)); padding: 18px 44px 18px 18px; border-radius: 20px; background: #fff; box-shadow: 0 30px 60px -24px rgba(8,28,28,.45); opacity: 0; translate: 0 24px; transition: opacity .45s var(--ease), translate .6s var(--out); }
+.toast.is-on { opacity: 1; translate: 0 0; }
+.toast__ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--green); }
+.toast__ico svg { width: 20px; height: 20px; fill: #fff; }
+.toast b { display: block; font-weight: 500; }
+.toast p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.toast__x { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); border: 0; cursor: pointer; }
+.toast__x svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.process__cta .btn { --bg: var(--green); --fg: #fff; --ib: #fff; --if: var(--green); background: var(--green); color: #fff; transition: background-color .4s var(--ease), color .4s var(--ease); }
+.process__cta .btn:hover { --bg: #134733; --ib: #fff; --if: #134733; background: #134733; color: #fff; }
+#f-amount { -moz-appearance: textfield; appearance: textfield; } #f-amount::-webkit-outer-spin-button, #f-amount::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

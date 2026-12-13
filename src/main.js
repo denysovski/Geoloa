@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import {
-  setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, creditsModal, articles, icon, nb, personShell, personPanel, daysLeft,
+  setBase, routes, notFoundRoute, header, footer, modalShell, articleModal, creditsModal, donorsModal, articles, icon, nb, personShell, personPanel, daysLeft,
 } from './views.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -244,7 +244,19 @@ function closeArticle(push = true) {
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-modal-close]')) closeArticle()
   if (e.target.closest('[data-credits]')) openCredits()
+  if (e.target.closest('[data-donors]')) openDonors()
 })
+function openDonors() {
+  const md = $('#modal')
+  modalFrom = document.activeElement
+  $('.modal__content', md).innerHTML = donorsModal()
+  $('.modal__wrap', md).scrollTop = 0
+  md.hidden = false
+  md.dataset.kind = 'credits'
+  scrollLock(true)
+  requestAnimationFrame(() => requestAnimationFrame(() => md.classList.add('is-open')))
+  setTimeout(() => $('.modal__card', md).focus({ preventScroll: true }), 50)
+}
 function openCredits() {
   const md = $('#modal')
   modalFrom = document.activeElement
@@ -480,7 +492,7 @@ const topics = {
   spoluprace: { q: 'Pojďme spolupracovat', label: 'O jakou spolupráci jde', ph: 'Kdo jste, jakou spolupráci si představujete a v jakém území.', who: 'Jan Kalina, zakladatel' },
   problem: { q: 'Co a kde se stalo?', label: 'Popis a místo', ph: 'Co jste viděli (barva, zápach, uhynulé ryby, skvrna), kde přesně a kdy.', who: 'služba terénního týmu' },
   prace: { q: 'Pracujte s námi', label: 'O vás', ph: 'O jakou pozici máte zájem, pár vět o vás a odkaz na CV nebo LinkedIn.', who: 'Tomáš Dvořák' },
-  sbirka: { q: 'Podpořte sbírku Pramen', label: 'Jak chcete pomoct', ph: 'Jednorázový, pravidelný nebo firemní dar. Chcete podpořit konkrétní pramen?', who: 'Veronika Říhová' },
+  sbirka: { q: 'Podpořte sbírku Pramen', label: 'Komentář k daru', ph: 'Napište nám pár slov k vašemu daru. Třeba který pramen chcete podpořit.', who: 'Veronika Říhová' },
 }
 
 function onboarding() {
@@ -504,6 +516,9 @@ function onboarding() {
     $('[data-q2]', root).textContent = tp.q
     $('[data-msg-label]', root).textContent = tp.label
     form.zprava.placeholder = tp.ph
+    const amt = $('[data-amount]', root), isGift = form.typ.value === 'sbirka'
+    amt.hidden = !isGift; form.castka.required = isGift
+    form.zprava.required = !isGift
     $('[data-warn]', root).innerHTML = form.typ.value === 'problem'
       ? `<div class="warn">${icon('alert')}<span>${nb('Jde o akutní únik nebo ohrožení? Volejte hned havarijní linku +420 515 900 199 nebo hasiče na 150.')}</span></div>` : ''
     if (form.typ.value === 'prace' && q.get('pozice') && !form.zprava.value) form.zprava.value = `Mám zájem o pozici ${q.get('pozice')}.\n`
@@ -551,6 +566,7 @@ function onboarding() {
       $('[data-done-text]', root).textContent = nb(`${name}, děkujeme. Zprávu dostal ${tp.who} a odpoví vám na ${form.email.value.trim()} do jednoho pracovního dne.`)
       form.hidden = true; root.style.setProperty('--s', 3)
       const done = $('.onb__done', root); done.hidden = false; done.focus()
+      if (form.typ.value === 'sbirka') giftToast(Number(form.castka.value))
       Object.keys(formMemory).forEach((k) => delete formMemory[k])
     }, 900)
   })
@@ -651,6 +667,17 @@ function aslide() {
   let t; list.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80) }, { passive: true })
   const ro = new ResizeObserver(sync); ro.observe(list); cleanups.push(() => ro.disconnect())
   sync()
+}
+function giftToast(amount) {
+  $('.toast')?.remove()
+  const el = document.createElement('div')
+  el.className = 'toast'; el.setAttribute('role', 'status')
+  el.innerHTML = `<span class="toast__ico">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>'}</span><div><b>Děkujeme za váš dar</b><p>${amount ? amount.toLocaleString('cs-CZ') + '\u00a0Kč ' : ''}právě putuje do našeho prasátka. Pošleme vám potvrzení e-mailem.</p></div><button type="button" class="toast__x" aria-label="Zavřít oznámení"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
+  document.body.appendChild(el)
+  const close = () => { el.classList.remove('is-on'); setTimeout(() => el.remove(), 500) }
+  el.querySelector('.toast__x').addEventListener('click', close)
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-on')))
+  setTimeout(close, 7000)
 }
 function barTips() {
   $$('.bars').forEach((bars) => {
