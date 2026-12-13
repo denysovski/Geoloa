@@ -1913,3 +1913,12 @@ html:not(.js) .hero__veil { display: none; }
 .hcard:is(:hover, :focus-visible) .hcard__meta span { color: rgba(255,255,255,.8); }
 .hcard:is(:hover, :focus-visible) .hcard__go { background: #fff; color: var(--green); }
 .hcard__img img { position: relative; z-index: 1; }
+/* tým: zelená jen nahoře s obloukem, za fotkou */
+.hcard:is(:hover, :focus-visible) { background: #fff; }
+.hcard { position: relative; isolation: isolate; }
+.hcard::before { content: ''; position: absolute; left: -8%; right: -8%; top: 0; height: 58%; z-index: 0; background: var(--green); border-radius: 0 0 50% 50% / 0 0 34% 34%; transform: scaleY(0); transform-origin: 50% 0; transition: transform .7s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.hcard:is(:hover, :focus-visible)::before { transform: scaleY(1); }
+.hcard__meta { position: relative; z-index: 2; }
+.hcard__img { position: relative; z-index: 1; }
+.hcard__go { z-index: 3; }
+@media (max-width: 700px), (hover: none) { .hcard__meta b, .hcard__meta span { color: inherit; } }
