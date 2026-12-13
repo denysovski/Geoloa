@@ -347,7 +347,7 @@ function reveals() {
       if (!en.isIntersecting) return
       const el = en.target
       io.unobserve(el)
-      if (el.matches('.stats, .widget__value')) { el.classList.add('is-counted'); return }
+      if (el.matches('.stats, .widget__value')) { el.classList.add('is-counted'); countUp(el); return }
       if (el.matches('.meter__bar')) { el.classList.add('is-in'); countUp(el.closest('.meter')); return }
       if (el.matches('[data-clip], .meter__bar, .bars')) { el.classList.add('is-in'); return }
       batch.push(el); if (!raf) raf = requestAnimationFrame(flush)
@@ -360,10 +360,10 @@ function reveals() {
     const el = en.target
     mio.unobserve(el)
     el.classList.add('is-in')
-    setTimeout(() => countUp(el), reduce ? 0 : 750)
+    setTimeout(() => countUp(el), reduce ? 0 : 120)
   }), { rootMargin: '0px 0px -12% 0px', threshold: 0.6 })
   $$('.mini').forEach((el) => { primeCnt(el); mio.observe(el) })
-  $$('.meter').forEach(primeCnt)
+  $$('.meter, .stats, .widget__value').forEach(primeCnt)
   cleanups.push(() => { io.disconnect(); mio.disconnect() })
 }
 

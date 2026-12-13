@@ -310,9 +310,12 @@ const MEASURE = {'ph': `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="1
 const avatars = (ids) => `<span class="avatars">${ids.map((id) => `<img src="${B}img/team/${id}-av.webp" width="48" height="48" alt="" loading="lazy">`).join('')}</span>`
 const wbtn = (slug) => `<a class="widget__btn" href="${L('novinky/?clanek=' + slug)}" data-article="${slug}" aria-label="Číst článek">${icon('arrow')}</a>`
 // počítadlo: každá číslice je válec, který plynule vyjede na svou hodnotu, šířka se nemění
-export const odo = (val) => `<span class="sr">${esc(val)}</span><span class="odo" aria-hidden="true">${[...String(val)].map((ch, i) => /\d/.test(ch)
-  ? `<span class="odo__d" style="--n:${ch};--i:${i}"><span class="odo__reel">${'0123456789'.split('').map((d) => `<span>${d}</span>`).join('')}</span></span>`
-  : `<span class="odo__c">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('')}</span>`
+export const odo = (val) => {
+  const m = String(val).match(/^([\d\s,]*\d)(.*)$/)
+  if (!m) return esc(val)
+  const n = m[1]
+  return `<span class="cnt" data-to="${esc(n)}" data-from="0"><span class="cnt__ghost" aria-hidden="true">${esc(n)}</span><span class="cnt__live">${esc(n)}</span></span>${m[2] ? esc(m[2]).replace(/^ /, '&nbsp;') : ''}`
+}
 const num = (v, unit = '') => `${v}${unit ? `<span class="unit">${unit}</span>` : ''}`
 
 export function home() {
