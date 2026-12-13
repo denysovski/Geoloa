@@ -574,7 +574,7 @@ export function about() {
 <section class="hteam" id="tym" aria-labelledby="tym-h">
   <div class="hteam__pin">
     <div class="container hteam__head">${head('Náš <em>tým</em>', 'Devatenáct lidí z terénu, laboratoře i kanceláře. Klikněte na člověka a poznejte ho blíž.').replace('class="h2"', 'class="h2" id="tym-h"')}</div>
-    <ul class="hteam__track" role="list">${team.map((p) => `<li><button class="hcard" type="button" data-person="${p.id}" aria-label="${esc(p.name)}, ${esc(p.role)}">
+    <ul class="hteam__track" role="list">${team.map((p) => `<li><button class="hcard" type="button" data-person="${p.id}">
       <span class="hcard__meta"><b>${t(p.name)}</b><span>${t(p.role)}</span></span>
       <span class="hcard__img"><img src="${B}img/team/${p.id}-800.webp" width="800" height="1000" alt="" loading="lazy" decoding="async"></span>
     </button></li>`).join('')}</ul>
