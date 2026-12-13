@@ -1867,3 +1867,28 @@ html:not(.js) .hero__veil { display: none; }
   .agrid--home { grid-auto-columns: 100%; gap: 16px; }
   .agrid--home > li { scroll-snap-stop: always; }
 }
+/* O nás v3 */
+.ahero { border-radius: 0; }
+.ahero__mark { width: clamp(64px, 7vw, 110px); height: auto; color: #fff; margin-bottom: clamp(8px, 1.4vw, 20px); animation: fadeUp .9s var(--out) both; }
+.river { max-width: 1240px; margin-inline: auto; }
+.river__dot { left: 0; top: 0; translate: -50% -50%; }
+.river__mark { position: relative; z-index: 1; width: max-content; margin: 0 auto; padding: 10px 22px; border-radius: 999px; background: var(--paper); font-size: clamp(16px, 1.4vw, 20px); font-weight: 500; color: var(--ink); }
+.river__mark--start { margin-bottom: clamp(40px, 5vw, 72px); }
+.river__mark--end { margin-top: clamp(40px, 5vw, 72px); background: var(--green); color: #fff; }
+.river__line { top: clamp(40px, 6vw, 80px); bottom: clamp(64px, 8vw, 120px); height: auto; }
+.river__flow { stroke-width: 6; }
+.river__bed { stroke-width: 12; }
+@media (max-width: 900px) { .river__mark { margin-left: 0; } }
+/* tým: karty těsně vedle sebe, větší bílá karta se jménem uprostřed nahoře */
+.hteam__track { gap: 0; }
+.hteam__track > li { padding: 0; }
+.hcard { display: flex; flex-direction: column; align-items: center; width: clamp(280px, 25vw, 380px); padding: 0 14px 14px; background: #fff; border-radius: 0; text-align: center; }
+.hteam__track > li:first-child .hcard { border-radius: 26px 0 0 26px; }
+.hteam__track > li:last-child .hcard { border-radius: 0 26px 26px 0; }
+.hcard__meta { justify-items: center; min-height: 0; height: 84px; margin: 0; align-content: center; }
+.hcard__img { width: 100%; border-radius: 18px; }
+@media (max-width: 700px) { .hcard { width: 72vw; padding: 0 10px 10px; } .hcard__meta { height: 70px; } }
+.river { --rt: clamp(40px, 6vw, 80px); --rb: clamp(64px, 8vw, 120px); }
+.river__line { top: calc(var(--rt) + 22px); bottom: auto; height: calc(100% - var(--rt) - var(--rb) - 44px); }
+@media (max-width: 900px) { .river__mark { translate: calc(22px - 50%) 0; margin-left: 0; } .river__mark--start, .river__mark--end { transform-origin: left; } }
+@media (max-width: 900px) { .river__mark { translate: none; margin-left: 0; } }

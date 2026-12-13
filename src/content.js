@@ -478,6 +478,7 @@ export const photoCredits = [
   { name: 'Vitaliy Shevchenko', user: 'vitaliyshev89', what: 'Portrét (Tereza Šimková)' },
   { name: 'Ionela Mat', user: 'ionelaaaaa', what: 'Portrét (Veronika Říhová)' },
   { name: 'Portraits of Modern Dairy', user: 'portraitsofmoderndairy', what: 'Rodina na farmě (karta v úvodu)' },
+  { name: 'Kalen Emsley', user: 'kalenemsley', what: 'Zasněžené hory nad údolím (O nás)' },
   { name: 'dan carlson', user: 'dan_carl5on', what: 'Kapky na listu (služba Průzkum)' },
   { name: 'Portraits of Modern Dairy', user: 'portraitsofmoderndairy', what: 'Rodina na farmě (karta v úvodu)' },
   { name: 'Evgeny Bauder', user: 'evgeny19780103', what: 'Portrét dárkyně ve sbírce' },

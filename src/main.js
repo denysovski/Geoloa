@@ -593,19 +593,36 @@ enter(0)
 function river() {
   const sec = $('.river')
   if (!sec) return
-  const flow = $('.river__flow', sec)
+  const svg = $('.river__line', sec), flow = $('.river__flow', sec), bed = $('.river__bed', sec)
   const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target) } }), { rootMargin: '0px 0px -18% 0px', threshold: 0.2 })
   $$('.river__item', sec).forEach((el) => io.observe(el))
   cleanups.push(() => io.disconnect())
+  // tečky vždy přesně na čáře řeky
+  const place = () => {
+    const box = svg.getBoundingClientRect(), len = bed.getTotalLength()
+    $$('.river__dot', sec).forEach((d) => {
+      const li = d.parentElement, r = li.getBoundingClientRect()
+      const yPx = (r.top + r.height / 2) - box.top, yv = (yPx / box.height) * 1000
+      let lo = 0, hi = len
+      for (let n = 0; n < 24; n++) { const mid = (lo + hi) / 2; if (bed.getPointAtLength(mid).y < yv) lo = mid; else hi = mid }
+      const p = bed.getPointAtLength(lo)
+      d.style.left = (box.left - r.left + (p.x / 100) * box.width) + 'px'
+      d.style.top = yPx - (r.top - box.top) + 'px'
+    })
+  }
+  place()
+  const ro = new ResizeObserver(place); ro.observe(sec); cleanups.push(() => ro.disconnect())
   if (reduce) { flow.style.strokeDashoffset = 0; return }
-  gsap.fromTo(flow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom 70%', scrub: 0.6 } })
+  gsap.fromTo(flow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: svg, start: 'top 55%', end: 'bottom 55%', scrub: 0.4 } })
 }
 function hteam() {
   const sec = $('.hteam')
   if (!sec || reduce) return
   const track = $('.hteam__track', sec), pin = $('.hteam__pin', sec)
-  const dist = () => Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track).paddingLeft))
-  gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } })
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth)
+  const st = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, pinSpacing: true, scrub: 1, invalidateOnRefresh: true } })
+  const imgs = $$('img', track).filter((im) => !im.complete)
+  imgs.forEach((im) => im.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }))
 }
 function aslide() {
   const list = $('.agrid--home')

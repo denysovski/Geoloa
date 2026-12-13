@@ -18,7 +18,7 @@ const t = (s) => nb(esc(s))
 /* ---------- obrázky ---------- */
 const IMG = {
   valleyhero: [2400, 1600, 1920], bluelake: [2400, 1600, 1920], cattle: [2400, 1600, 1920], tlake3: [2400, 1600, 1920],
-  family: [1280, 854], alpine: [1344, 767, 1344], cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
+  family: [1280, 854], peaks: [2400, 1600, 1920], alpine: [1344, 767, 1344], cow: [2400, 3600, 1920], forestwater: [2400, 3600, 1920], road: [2400, 3600, 1920], rockpeople: [2400, 3600, 1920],
   tlake1: [2400, 3600, 1920], tlake2: [2400, 3600, 1920], valleyroad: [2400, 4267, 1920],
 }
 const FOCUS = { family: '50% 30%', cow: '50% 72%', rockpeople: '68% 66%', forestwater: '55% 62%', road: '50% 62%', tlake1: '50% 70%', tlake2: '50% 62%', valleyroad: '50% 72%', cattle: '50% 62%', bluelake: '50% 60%', tlake3: '50% 60%' }
@@ -526,8 +526,9 @@ export function about() {
   ]
   return `
 <section class="ahero" aria-labelledby="ab-h">
-  <div class="ahero__media">${img('valleyhero', { alt: 'Zelené horské údolí pod zataženými vrcholy', eager: true, sizes: '100vw' })}</div>
+  <div class="ahero__media">${img('peaks', { alt: 'Zasněžené hory nad údolím a lesem', eager: true, sizes: '100vw' })}</div>
   <div class="ahero__in container">
+    <svg class="ahero__mark" viewBox="${markBox}" aria-hidden="true" focusable="false"><path d="${markPath}" fill="currentColor" fill-rule="evenodd"/></svg>
     <h1 class="ahero__title" id="ab-h"><span class="line"><span>Baví nás, co děláme.</span></span></h1>
     <p class="ahero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás cíl zajistit čistou vodu v české krajině i pro další generace.')}</p>
   </div>
@@ -543,11 +544,13 @@ export function about() {
 
 <section class="container river" aria-label="Naše cesta v letech 2016 až 2026">
   <svg class="river__line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="river__bed" d="${RIVER}"/><path class="river__flow" d="${RIVER}" pathLength="1"/></svg>
-  <ol class="river__list" role="list">${timeline.map((x, i) => `<li class="river__item ${i % 2 ? 'river__item--r' : 'river__item--l'}">
+  <p class="river__mark river__mark--start">Počátek</p>
+  <ol class="river__list" role="list">${riverSides().map(([x, side]) => `<li class="river__item river__item--${side}">
     <span class="river__dot" aria-hidden="true"></span>
     <div class="river__card"><span class="river__y">${x.year}</span><h3>${t(x.title)}</h3><p>${t(x.text)}</p></div>
     ${x.img ? `<figure class="river__fig">${img(x.img, { alt: '', sizes: '(max-width: 900px) 80vw, 30vw' })}</figure>` : ''}
   </li>`).join('')}</ol>
+  <p class="river__mark river__mark--end">Nevzdáváme to.</p>
 </section>
 
 <section class="container section" aria-labelledby="val-h">
@@ -773,6 +776,9 @@ export function notFound() {
 
 /* ---------- řeka v časové ose ---------- */
 const RIVER = (() => { let d = 'M50 0'; for (let y = 0; y < 1000; y += 62.5) { const k = (y / 62.5) % 2 ? -1 : 1, a = 18 + 10 * Math.sin(y / 140); d += ` C${50 + k * a} ${y + 18} ${50 + k * a} ${y + 44} 50 ${y + 62.5}` } return d })()
+
+// strany v časové ose: fotky se střídají vlevo a vpravo, text vždy naproti
+const riverSides = () => { let n = 0, last = 'r'; return timeline.map((x) => { const side = x.img ? (n++ % 2 ? 'r' : 'l') : (last === 'l' ? 'r' : 'l'); last = side; return [x, side] }) }
 
 /* ---------- doplňky karet služeb ---------- */
 const MINIPOS = ['tr', 'bl', 'br', 'bl']
