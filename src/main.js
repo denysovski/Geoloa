@@ -48,7 +48,7 @@ function markNav() {
 
 function pageClass() {
   const k = keyOf(location.pathname)
-  document.body.classList.toggle('has-hero', k === '')
+  document.body.classList.toggle('has-hero', k === '' || k === 'o-nas/')
   document.body.classList.toggle('page-about', k === 'o-nas/')
   document.body.classList.toggle('has-chero', k === 'kontakt/')
 }

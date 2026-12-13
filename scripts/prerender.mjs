@@ -25,7 +25,7 @@ function page(key, r, { noindex = false } = {}) {
     .replace('<!--app-->', r.view())
     .replace('<!--foot-->', footer())
   if (key === '') html = html.replace('<body>', '<body class="has-hero">').replace('<!--head-->', '').replace('</title>', `</title><link rel="preload" as="image" href="${BASE}img/heroful-1344.webp" imagesrcset="${BASE}img/heroful-640.webp 640w, ${BASE}img/heroful-1280.webp 1280w, ${BASE}img/heroful-1344.webp 1344w" imagesizes="100vw" fetchpriority="high">`)
-  if (key === 'o-nas/') html = html.replace('<body>', '<body class="page-about">')
+  if (key === 'o-nas/') html = html.replace('<body>', '<body class="has-hero page-about">')
   if (key === 'kontakt/') html = html.replace('<body>', '<body class="has-chero">')
   return html
 }

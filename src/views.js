@@ -525,10 +525,12 @@ export function about() {
     ['Řešení', 'Navrhneme opatření, pomůžeme s dotací a hlídáme výsledek dalším měřením.'],
   ]
   return `
-<section class="phero container" aria-labelledby="ab-h">
-  <h1 class="phero__title" id="ab-h"><span class="line"><span>Jsme lidé</span></span><span class="line"><span>od <em>vody</em></span></span></h1>
-  <p class="phero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás jedno: chceme, aby voda v české krajině zůstala čistá i pro další generace.')}</p>
-  <figure class="phero__fig" data-clip>${img('bluelake', { alt: 'Modré horské jezero mezi skalami a mraky', eager: true, sizes: '100vw' })}</figure>
+<section class="ahero" aria-labelledby="ab-h">
+  <div class="ahero__media">${img('valleyhero', { alt: 'Zelené horské údolí pod zataženými vrcholy', eager: true, sizes: '100vw' })}</div>
+  <div class="ahero__in container">
+    <h1 class="ahero__title" id="ab-h"><span class="line"><span>Baví nás, co děláme.</span></span></h1>
+    <p class="ahero__lead">${t('Hydrogeologové, chemici, technici a datoví analytici. Spojuje nás cíl zajistit čistou vodu v české krajině i pro další generace.')}</p>
+  </div>
 </section>
 
 <section class="container section story" aria-labelledby="story-h">
