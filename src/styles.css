@@ -2022,3 +2022,5 @@ html:not(.js) .hero__veil { display: none; }
 .feature__mark { position: absolute; top: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); width: clamp(120px, 12vw, 190px); height: auto; color: var(--green); opacity: .08; rotate: 12deg; pointer-events: none; }
 @media (max-width: 900px) { .feature__body { padding-right: clamp(16px, 3vw, 40px); padding-bottom: 88px; } .feature__mark { width: 110px; } }
 @media (max-width: 900px) { .feature__body { padding-top: 120px; } .feature__mark { width: 90px; } }
+.feature__mark { width: clamp(200px, 19vw, 300px); top: -24px; right: -24px; }
+@media (max-width: 900px) { .feature__mark { width: 130px; top: -10px; right: -10px; } }
