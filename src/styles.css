@@ -2162,3 +2162,17 @@ html:not(.js) .hero__veil { display: none; }
   .pcard strong { margin-bottom: 4px; }
   .pcard p { font-size: 13px; }
 }
+/* mobilní slider článků: žádné svislé posouvání uvnitř, šipky černé, neaktivní světle šedé, při stisku zelený kroužek */
+@media (max-width: 900px) {
+  .agrid--home { overflow-y: hidden; overscroll-behavior-y: auto; touch-action: pan-x pan-y; }
+  .js .agrid--home > .acard:not(.is-in) { translate: none; }
+  .aslide__btn { background: var(--ink); opacity: 1; transition: background-color .45s var(--ease), transform .3s var(--ease); }
+  .aslide__btn > span { background: #fff; color: var(--ink); transition: background-color .45s var(--ease), color .45s var(--ease); }
+  .aslide__btn:hover:not(:disabled) { background: var(--ink); }
+  .aslide__btn:hover:not(:disabled) > span { background: #fff; color: var(--ink); }
+  .aslide__btn:active:not(:disabled), .aslide__btn.is-press { background: var(--green); }
+  .aslide__btn:disabled { background: #D7DDDA; opacity: 1; }
+  .aslide__btn:disabled > span { color: #9AA6A1; }
+}
+.hero__word { text-align: center; }
+.hero__word .line { display: block; text-align: center; }

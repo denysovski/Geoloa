@@ -713,7 +713,8 @@ function aslide() {
     list.scrollTo({ left: i * width(), behavior: reduce ? 'auto' : 'smooth' })
     prev.disabled = i <= 0; next.disabled = i >= n - 1
   }
-  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1))
+  const press = (b) => { b.classList.add('is-press'); clearTimeout(b._pt); b._pt = setTimeout(() => b.classList.remove('is-press'), 450) }
+  prev.addEventListener('click', () => { press(prev); go(-1) }); next.addEventListener('click', () => { press(next); go(1) })
   let t; list.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80) }, { passive: true })
   const ro = new ResizeObserver(sync); ro.observe(list); cleanups.push(() => ro.disconnect())
   sync()
