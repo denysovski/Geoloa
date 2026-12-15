@@ -1971,7 +1971,7 @@ html:not(.js) .hero__veil { display: none; }
 .bartip { position: absolute; left: 0; top: 0; z-index: 5; display: grid; justify-items: center; gap: 1px; padding: 7px 12px; border-radius: 12px; background: #fff; color: var(--muted); font-size: 11.5px; white-space: nowrap; pointer-events: none; box-shadow: 0 12px 26px -14px rgba(0,0,0,.5); opacity: 0; transition: opacity .3s var(--ease); }
 .bartip strong { font-size: 15px; font-weight: 500; color: var(--ink); }
 .bartip.is-on { opacity: 1; }
-@media (hover: none) { .bartip { display: none; } }
+
 /* zavírací kolečko v profilu: zelené s bílou ikonou */
 .pp__close { background: var(--green); border-color: var(--green); color: #fff; }
 .pp__close:hover { background: #134733; border-color: #134733; color: #fff; }
@@ -2065,3 +2065,100 @@ html:not(.js) .hero__veil { display: none; }
 @keyframes proofUp { from { transform: translateY(110%); } to { transform: none; } }
 .aproof .avatars img { background: rgba(255,255,255,.18); }
 @media (prefers-reduced-motion: reduce) { .aproof, .aproof.is-in { animation: none; opacity: 1; transform: none; } .aproof .aproof__n > span { animation: none; transform: none; } }
+/* hero: fotku umisťuje skript, aby kopec vždy schoval spodek nápisu */
+.hero.is-placed .hero__img { position: absolute; left: var(--ix); top: var(--iy); width: var(--iw); height: var(--ih); max-width: none; object-fit: fill; }
+.hero.is-placed .hero__hillshade { -webkit-mask: var(--hillmask) var(--ix) var(--iy) / var(--iw) var(--ih) no-repeat; mask: var(--hillmask) var(--ix) var(--iy) / var(--iw) var(--ih) no-repeat; }
+@media (max-width: 767px) {
+  .hero__claim { font-size: clamp(22px, 6.2vw, 26px); }
+  .hero__text { font-size: 14.5px; line-height: 1.55; }
+  .hero__bottom { padding-bottom: 56px; }
+}
+.hero__base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+/* tlačítka vždy na jednom řádku, kolečko se šipkou vždy kulaté */
+.btn { white-space: nowrap; flex-wrap: nowrap; }
+.btn > span:not(.btn__icon) { white-space: nowrap; }
+.btn__icon { flex: none; aspect-ratio: 1; }
+@media (max-width: 600px) {
+  .mtile p { font-size: 13px; line-height: 1.45; }
+  .mtile h3 { font-size: 17px; }
+  .mtile--cta { padding: 18px 12px 12px; }
+  .mtile--cta h3 { font-size: 17px; line-height: 1.2; }
+  .mtile--cta .btn { min-height: 40px; gap: 6px; padding: 4px 4px 4px 12px; font-size: 13px; align-self: flex-start; max-width: 100%; }
+  .mtile--cta .btn .btn__icon { width: 32px; height: 32px; }
+}
+@media (max-width: 380px) {
+  .mtile--cta { padding: 16px 10px 10px; }
+  .mtile--cta .btn { font-size: 12px; gap: 5px; padding-left: 10px; min-height: 36px; }
+  .mtile--cta .btn .btn__icon { width: 26px; height: 26px; }
+  .mtile--cta .btn .btn__icon .ico { width: 14px; height: 14px; }
+}
+/* sbírka: jedna souvislá čára nad čísly, popisky vždy odshora */
+.funded { border-top: 1px solid var(--line); padding-top: 14px; align-items: start; }
+.funded li { border-top: 0; padding-top: 0; align-content: start; align-self: start; }
+.donors { gap: 12px; }
+@media (max-width: 700px) { .funded li span { font-size: 11.5px; line-height: 1.4; } }
+/* mobil: témata ve výzvě i ve formuláři dvě vedle sebe */
+@media (max-width: 600px) {
+  .cta .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cta .chips li { min-width: 0; }
+  .cta .chip { width: 100%; min-height: 40px; gap: 6px; padding: 6px 8px; font-size: 12px; letter-spacing: -0.015em; }
+  .cta .chip .ico { width: 15px; height: 15px; flex: none; }
+  .cta .chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .intents { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .intent { min-height: 0; display: flex; align-items: center; gap: 9px; padding: 11px 10px; border-radius: 16px; }
+  .intent__ico { width: 32px; height: 32px; flex: none; margin: 0; grid-row: auto; }
+  .intent__ico .ico { width: 15px; height: 15px; }
+  .intent__t { margin: 0; font-size: 13px; line-height: 1.2; }
+}
+@media (max-width: 380px) { .cta .chips { gap: 6px; } .cta .chip { font-size: 11px; padding: 6px 7px; gap: 5px; } .cta .chip .ico { width: 13px; height: 13px; } .intent__t { font-size: 12px; } }
+@media (max-width: 600px) { .intent__check { top: 6px; right: 6px; width: 18px; height: 18px; } .intent__check .ico { width: 11px; height: 11px; } }
+/* patička: v mobilním sloupci se pravá část nesmí roztáhnout na 520 px výšky */
+@media (max-width: 700px) { .foot__legal { flex: 0 0 auto; } }
+/* Zpět nahoru: bílý zaoblený rámeček */
+.foot__top-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.9); border-radius: 999px; color: #fff; text-decoration: none; white-space: nowrap; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.foot__top-btn:hover { background: #fff; color: var(--deep); }
+/* tým na mobilu a dotykových zařízeních: vše vidět rovnou, bez hover efektů */
+@media (max-width: 700px), (hover: none) {
+  .hcard, .hcard:is(:hover, :focus-visible) { background: #fff; }
+  .hcard::before, .hcard:is(:hover, :focus-visible)::before { transform: scaleY(1); transition: none; }
+  .hcard__meta, .hcard:is(:hover, :focus-visible) .hcard__meta { opacity: 1; translate: none; transition: none; }
+  .hcard__meta b, .hcard:is(:hover, :focus-visible) .hcard__meta b { color: #fff; }
+  .hcard__meta span, .hcard:is(:hover, :focus-visible) .hcard__meta span { color: rgba(255,255,255,.82); }
+  .hcard__img img, .hcard:is(:hover, :focus-visible) .hcard__img img { filter: none; transform: none; transition: none; }
+  .hcard__go, .hcard:is(:hover, :focus-visible) .hcard__go { background: #fff; color: var(--green); transition: none; }
+}
+/* velký článek na mobilu: autor v rohu fotky, šipka vedle textu, kytka decentně v kartě */
+@media (max-width: 900px) {
+  .feature { position: relative; overflow: hidden; gap: 0; }
+  .feature__media { aspect-ratio: 16 / 9; }
+  .feature .feature__body { position: static; overflow: visible; gap: 8px; padding: 16px 78px 18px 10px; justify-content: flex-start; }
+  .feature .feature__body > .acard__meta { position: absolute; top: 22px; left: 22px; z-index: 3; }
+  .feature__body .acard__meta .by { gap: 7px; padding: 3px 11px 3px 3px; font-size: 12px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+  .feature__body .acard__meta .by img { width: 22px; height: 22px; }
+  .feature .h3 { font-size: 21px; line-height: 1.2; }
+  .feature__body p { font-size: 14.5px; line-height: 1.5; }
+  .feature .go--lg { right: 16px; bottom: 18px; width: 48px; height: 48px; }
+  .feature__mark { top: auto; bottom: -8px; right: 54px; width: 120px; opacity: .05; z-index: 0; }
+}
+/* mise na mobilu: tři bílé bubliny ve dvou řádcích, vybraná zelená */
+@media (max-width: 600px) {
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; background: none; overflow: visible; width: 100%; }
+  .tabs__ink { display: none; }
+  .tab { min-height: 42px; padding: 9px 18px; font-size: 14.5px; background: #fff; color: var(--ink); box-shadow: 0 6px 18px -12px rgba(14,29,26,.35); transition: background-color .4s var(--ease), color .4s var(--ease); }
+  .tab[aria-selected="true"] { background: var(--green); color: #fff; }
+  #tab-podzemni { order: 1; } #tab-krajina { order: 2; } #tab-povrchove { order: 3; }
+}
+/* mobil: bublina u krávy se otevře doprava, u ostatních doleva, nikdy mimo obrazovku */
+@media (max-width: 900px) {
+  .mission__imgs .info__bubble { max-width: min(230px, calc(100vw - 72px)); }
+  .mission__imgs .mfig:nth-child(2) .info--tr .info__bubble { left: -60px; right: auto; border-top-right-radius: 18px; border-top-left-radius: 6px; }
+  .mission__imgs .mfig:not(:nth-child(2)) .info--tr .info__bubble { right: 0; left: auto; }
+  .mission__imgs .mfig { overflow: visible; }
+}
+.bars { touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { .bars .bar { min-width: 16px; } }
+@media (max-width: 600px) {
+  .pcard { padding: 18px 20px 20px; justify-content: flex-start; }
+  .pcard strong { margin-bottom: 4px; }
+  .pcard p { font-size: 13px; }
+}

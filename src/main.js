@@ -1,3 +1,4 @@
+import { RIDGE } from './ridge.js'
 import './styles.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -134,10 +135,50 @@ function heroHill() {
   }
   const hs = $('.hero__hillshade', hero)
   if (hs) hs.style.setProperty('--hillmask', `url(${$('.hero__hill img', hero).currentSrc || $('.hero__hill img', hero).src})`)
+  // fotku umístíme sami: kopec musí vždy schovat spodek nápisu a nápis nesmí zasahovat do textu pod ním
+  const word = $('.hero__word .line > span', hero)
   const set = () => {
-    const w = hero.clientWidth, h = hero.clientHeight, s = Math.max(w / 1344, h / 756), r = w / h
-    const bt = $('.hero__bottom', hero).offsetTop + ($('.hero__claim', hero)?.offsetTop || 0) - 12
-    hero.style.setProperty('--hill', `${Math.round(Math.min(756 * s * (r < 0.8 ? 0.535 : r < 1.2 ? 0.575 : 0.63), bt))}px`)
+    const w = hero.clientWidth, h = hero.clientHeight
+    const bt = $('.hero__bottom', hero).offsetTop + ($('.hero__claim', hero)?.offsetTop || 0) - 14
+    const fs = parseFloat(getComputedStyle($('.hero__word', hero)).fontSize) || 100
+    const wh = fs * 0.7, pad = Math.max(16, (w - word.offsetWidth) / 2)
+    const wl = pad, wr = w - pad
+    let ty = 0, sc = Math.max(w / 1344, h / 756), B = 0, ox = 0
+    const prof = (ox, sc, ty) => {
+      let sum = 0, n = 0, hi = Infinity, lo = -Infinity
+      for (let x = wl; x <= wr; x += 6) {
+        const y = RIDGE[Math.max(0, Math.min(RIDGE.length - 1, Math.floor((x - ox) / sc / 8)))] * sc + ty
+        sum += y; n++; hi = Math.min(hi, y); lo = Math.max(lo, y)
+      }
+      return { avg: sum / n, hi, lo }
+    }
+    for (let k = 0; k < 8; k++) {
+      sc = Math.max(w / 1344, (h - ty) / 756)
+      // na úzkých displejích posuneme fotku vodorovně tam, kde je hřbet nejrovnější
+      const span = w / sc
+      ox = (w - 1344 * sc) / 2
+      if (span < 1200) {
+        let best = Infinity
+        for (let cx = 430; cx <= 700; cx += 10) {
+          const o = Math.min(0, Math.max(w - 1344 * sc, w / 2 - cx * sc))
+          const p = prof(o, sc, ty), cost = (p.lo - p.hi) / sc + Math.abs(cx - 672) * 0.12
+          if (cost < best) { best = cost; ox = o }
+        }
+      }
+      const p = prof(ox, sc, ty)
+      B = Math.min(p.avg + wh * 0.2, p.hi + wh * 0.34)
+      const over = Math.min(B, p.lo) - bt
+      if (Math.abs(over) < 1 || (over < 0 && ty === 0)) break
+      ty = Math.min(0, ty - over)
+    }
+    hero.style.setProperty('--iw', `${Math.ceil(1344 * sc)}px`)
+    hero.style.setProperty('--ih', `${Math.ceil(756 * sc)}px`)
+    hero.style.setProperty('--ix', `${Math.round(ox)}px`)
+    hero.style.setProperty('--iy', `${Math.round(ty)}px`)
+    const h1 = $('.hero__word', hero), base = $('.hero__base', hero)
+    const below = base ? h1.offsetHeight - (base.getBoundingClientRect().top - h1.getBoundingClientRect().top) : fs * 0.1
+    hero.style.setProperty('--hill', `${Math.round(B + below)}px`)
+    hero.classList.add('is-placed')
   }
   set()
   const ro = new ResizeObserver(set); ro.observe(hero); cleanups.push(() => ro.disconnect())
@@ -163,26 +204,35 @@ function initNav() {
 }
 
 /* menu: sidebar vpravo, na mobilu přes celou šířku */
-let lastFocus = null
+// stav se drží v jedné proměnné, časovače se ruší, takže rychlé otevírání a zavírání nic nerozbije
+let lastFocus = null, menuOpen = false, menuHideT = 0, menuFocusT = 0, menuRaf = 0
 function openMenu() {
   const m = $('#menu'), btn = $('[data-menu-open]')
-  lastFocus = document.activeElement
-  m.hidden = false
-  $$('.menu__link', m).forEach((l, i) => l.style.setProperty('--i', i))
-  requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('is-open')))
+  if (!m || menuOpen) return
+  menuOpen = true
+  clearTimeout(menuHideT); clearTimeout(menuFocusT); cancelAnimationFrame(menuRaf)
+  if (!m.contains(document.activeElement)) lastFocus = document.activeElement
+  if (m.hidden) {
+    m.hidden = false
+    $$('.menu__link', m).forEach((l, i) => l.style.setProperty('--i', i))
+    void m.offsetWidth // výchozí stav se vykreslí dřív, než začne přechod
+  }
+  menuRaf = requestAnimationFrame(() => m.classList.add('is-open'))
   btn.setAttribute('aria-expanded', 'true')
   scrollLock(true)
-  setTimeout(() => $('.menu__panel [data-menu-close]', m).focus(), 60)
+  menuFocusT = setTimeout(() => { if (menuOpen) $('.menu__panel [data-menu-close]', m)?.focus({ preventScroll: true }) }, 80)
 }
 function closeMenu(instant = false) {
   const m = $('#menu')
-  if (!m || m.hidden) return
+  if (!m || (!menuOpen && m.hidden)) return
+  menuOpen = false
+  clearTimeout(menuHideT); clearTimeout(menuFocusT); cancelAnimationFrame(menuRaf)
   m.classList.remove('is-open')
   $('[data-menu-open]').setAttribute('aria-expanded', 'false')
   scrollLock(false)
-  const done = () => { m.hidden = true }
-  instant ? done() : setTimeout(done, 650)
-  if (!instant) lastFocus?.focus?.()
+  const done = () => { if (!menuOpen) m.hidden = true }
+  if (instant) done()
+  else { menuHideT = setTimeout(done, 750); lastFocus?.focus?.({ preventScroll: true }) }
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-menu-open]')) openMenu()
@@ -689,12 +739,28 @@ function barTips() {
       const r = card.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top
       const bar = e.target.closest('.bar')
       if (bar) { const b = $('.bar__tip', bar); if (tip.dataset.k !== bar.style.cssText) { tip.innerHTML = b.innerHTML; tip.dataset.k = bar.style.cssText }; $$('.bar', bars).forEach((s) => s.classList.toggle('is-hot', s === bar)) }
+      const hw = tip.offsetWidth / 2 + 8; tx = Math.max(hw, Math.min(r.width - hw, tx))
       if (!tip.classList.contains('is-on')) { x = tx; y = ty }
       tip.classList.toggle('is-on', !!bar)
       if (!raf) raf = requestAnimationFrame(loop)
     }
-    bars.addEventListener('pointermove', move)
-    bars.addEventListener('pointerleave', () => { tip.classList.remove('is-on'); $$('.bar', bars).forEach((s) => s.classList.remove('is-hot')) })
+    const hide = () => { tip.classList.remove('is-on'); $$('.bar', bars).forEach((s) => s.classList.remove('is-hot')) }
+    bars.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') move(e) })
+    bars.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide() })
+    // dotyk: ťuknutí nebo tažení prstem přes sloupce ukáže bublinu nad sloupcem a nechá ji svítit
+    const touch = (e) => {
+      const el = document.elementFromPoint(e.clientX, e.clientY)
+      const bar = el?.closest?.('.bar')
+      if (!bar || !bars.contains(bar)) return
+      const r = card.getBoundingClientRect(), br = bar.getBoundingClientRect()
+      move({ target: bar, clientX: br.left + br.width / 2, clientY: br.top })
+    }
+    bars.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') touch(e) })
+    bars.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') touch(e) })
+    bars.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation() })
+    const off = (e) => { if (!bars.contains(e.target)) hide() }
+    document.addEventListener('pointerdown', off, { passive: true })
+    cleanups.push(() => document.removeEventListener('pointerdown', off))
   })
 }
 function pins() {

@@ -296,7 +296,8 @@ export function personShell() {
 
 /* ---------- ÚVOD ---------- */
 export const daysLeft = (end) => Math.max(0, Math.ceil((new Date(end + 'T00:00:00') - new Date()) / 864e5))
-const heroLayer = (k, alt, cls) => `<img class="${cls}" src="${B}img/${k}-1344.webp" srcset="${[640, 1280, 1344].map((w) => `${B}img/${k}-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1344" height="756" alt="${esc(alt)}" fetchpriority="high" decoding="async">`
+const HERO_SIZES = '(max-aspect-ratio: 16/9) 190vh, 100vw'
+const heroLayer = (k, alt, cls) => `<img class="${cls}" src="${B}img/${k}-1344.webp" srcset="${[960, 1344, 1920, 2688].map((w) => `${B}img/${k}-${w}.webp ${w}w`).join(', ')}" sizes="${HERO_SIZES}" width="1344" height="756" alt="${esc(alt)}" fetchpriority="high" decoding="async">`
 const MISSION = [
   { id: 'podzemni', tab: 'Podzemní vody', title: 'Chráníme vodu, kterou pijeme ze studní a vrtů.', cards: [['Čisté zdroje pitné vody', 'Hlídáme studny, prameny a vrty, ze kterých pijí obce i domácnosti.'], ['Monitoring vrtů a pramenů', 'Měříme hladinu i kvalitu, ručně i online sondami.'], ['Ochranná pásma', 'Navrhujeme pásma, která zdroj ochrání před znečištěním.']] },
   { id: 'povrchove', tab: 'Povrchové vody', title: 'Hlídáme řeky, potoky a rybníky.', cards: [['Méně dusičnanů a pesticidů', 'S farmáři hledáme hospodaření, které vodu v krajině chrání.'], ['Fosfor a sinice', 'Zjistíme, odkud živiny přitékají, a navrhneme, jak je zadržet.'], ['Havarijní služba', 'Při úniku znečištění jsme na místě do čtyř hodin.']] },
@@ -325,7 +326,7 @@ export function home() {
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero__media">${heroLayer('heroful', 'Zasněžené horské štíty nad jezerem a travnatým hřbetem', 'hero__img')}</div>
   <div class="hero__shade" aria-hidden="true"></div>
-  <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
+  <h1 class="hero__word container" id="hero-h"><span class="line"><span>Geoloa</span><i class="hero__base" aria-hidden="true"></i></span><span class="sr"> · hydrogeologie a ochrana vod v Česku</span></h1>
   <div class="hero__hill" aria-hidden="true">${heroLayer('herohill', '', 'hero__img')}<span class="hero__hillshade"></span></div>
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="hero__bottom container">
