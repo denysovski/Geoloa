@@ -349,7 +349,7 @@ export const articles = [
   {
     slug: 'pesticidy-v-podzemni-vode',
     cat: 'Výzkum',
-    date: '2026-11-24',
+    date: '2025-11-24',
     title: 'Proč pesticidy v podzemní vodě nezmizí přes noc',
     excerpt: 'Látky zakázané před lety nacházíme ve vrtech dodnes. Vysvětlujeme, proč to tak je a co s tím jde dělat.',
     img: 'cattle',
@@ -365,7 +365,7 @@ export const articles = [
   {
     slug: 'mokrad-misto-meliorace',
     cat: 'Projekty',
-    date: '2026-10-30',
+    date: '2025-10-30',
     title: 'Mokřad místo meliorace po prvním roce měření',
     excerpt: 'Rozebrali jsme starou drenáž u Telče. Po roce víme, kolik vody krajina zadrží a jak se změnila její kvalita.',
     img: 'tlake2',
@@ -379,7 +379,7 @@ export const articles = [
   {
     slug: 'sit-online-sond',
     cat: 'Technologie',
-    date: '2026-09-18',
+    date: '2024-09-18',
     title: 'Spustili jsme síť 40 online sond',
     excerpt: 'Sondy měří hladinu, teplotu a vodivost každých 15 minut. Když se něco změní, víme to dřív než vodárna.',
     img: 'bluelake',
@@ -393,7 +393,7 @@ export const articles = [
   {
     slug: 'je-vase-studna-v-poradku',
     cat: 'Rady',
-    date: '2026-08-27',
+    date: '2024-08-27',
     title: 'Jak poznat, že je vaše studna v pořádku',
     excerpt: 'Čirá voda ještě neznamená čistou vodu. Pět kroků, které by měl znát každý majitel studny.',
     img: 'road',
@@ -422,7 +422,7 @@ export const articles = [
   {
     slug: 'sucho-a-melke-vrty',
     cat: 'Výzkum',
-    date: '2026-06-09',
+    date: '2025-06-09',
     title: 'Co letošní sucho ukázalo v mělkých vrtech',
     excerpt: 'Hladiny mělkých podzemních vod se regionálně liší. Ukazujeme, kde jsou studny nejvíc ohrožené.',
     img: 'valleyhero',
@@ -437,7 +437,7 @@ export const articles = [
   {
     slug: 'fosfor-a-sinice',
     cat: 'Výzkum',
-    date: '2026-05-21',
+    date: '2025-05-21',
     title: 'Odkud se bere fosfor a jak ho zadržet před sinicemi',
     excerpt: 'Sinice v rybnících nejsou jen letní nepříjemnost. Jejich příčinou je hlavně fosfor z krajiny i z odpadních vod.',
     img: 'tlake1',
@@ -452,7 +452,7 @@ export const articles = [
   {
     slug: 'nove-metody-laboratore',
     cat: 'Firma',
-    date: '2026-04-02',
+    date: '2024-11-12',
     title: 'Laboratoř rozšiřuje rozbory o nové metody',
     excerpt: 'Nově měříme i vybrané metabolity pesticidů. Výsledky dostanete do pěti pracovních dnů.',
     img: 'cow',
@@ -464,6 +464,7 @@ export const articles = [
     ],
   },
 ]
+articles.sort((a, b) => b.date.localeCompare(a.date))
 
 export const photoCredits = [
   { name: 'Aneta Vobořilová', user: 'anetvob', what: 'Krajina, jezera a pastviny (úvodní fotka a většina webu)' },

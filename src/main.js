@@ -22,6 +22,15 @@ if (lenis) {
   gsap.ticker.add((time) => lenis.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
 }
+// Lenis i uvnitř okna s článkem
+let modalLenis = null
+const modalScroll = () => {
+  if (reduce || modalLenis) return
+  const w = $('.modal__wrap')
+  if (!w) return
+  modalLenis = new Lenis({ wrapper: w, content: $('.modal__card', w), lerp: 0.1, smoothWheel: true, eventsTarget: w })
+  gsap.ticker.add((time) => modalLenis.raf(time * 1000))
+}
 const scrollLock = (on) => { document.body.classList.toggle('is-locked', on); if (lenis) on ? lenis.stop() : lenis.start() }
 let cleanups = []
 
@@ -264,7 +273,9 @@ function openArticle(slug, push = true) {
   if (md.hidden) modalFrom = document.activeElement
   delete md.dataset.kind
   $('.modal__content', md).innerHTML = articleModal(a)
+  modalScroll()
   $('.modal__wrap', md).scrollTop = 0
+  modalLenis?.scrollTo(0, { immediate: true }); modalLenis?.resize()
   if (push) {
     const u = new URL(location.href); u.searchParams.set('clanek', slug)
     history[md.hidden ? 'pushState' : 'replaceState']({ modal: 1 }, '', u)
@@ -292,6 +303,8 @@ function closeArticle(push = true) {
   modalFrom?.focus?.({ preventScroll: true })
 }
 document.addEventListener('click', (e) => {
+  // klik vedle karty zavře okno
+  if (e.target.classList?.contains('modal__wrap')) { closeArticle(); return }
   if (e.target.closest('[data-modal-close]')) closeArticle()
   if (e.target.closest('[data-credits]')) openCredits()
   if (e.target.closest('[data-donors]')) openDonors()
@@ -300,7 +313,7 @@ function openDonors() {
   const md = $('#modal')
   modalFrom = document.activeElement
   $('.modal__content', md).innerHTML = donorsModal()
-  $('.modal__wrap', md).scrollTop = 0
+  modalScroll(); $('.modal__wrap', md).scrollTop = 0; modalLenis?.scrollTo(0, { immediate: true }); modalLenis?.resize()
   md.hidden = false
   md.dataset.kind = 'credits'
   scrollLock(true)
@@ -311,7 +324,7 @@ function openCredits() {
   const md = $('#modal')
   modalFrom = document.activeElement
   $('.modal__content', md).innerHTML = creditsModal()
-  $('.modal__wrap', md).scrollTop = 0
+  modalScroll(); $('.modal__wrap', md).scrollTop = 0; modalLenis?.scrollTo(0, { immediate: true }); modalLenis?.resize()
   md.hidden = false
   md.dataset.kind = 'credits'
   scrollLock(true)
@@ -514,7 +527,23 @@ function faqAnim() {
 }
 
 // filtrování: vyblednout a klesnout, vyměnit, vystoupat (MO-29)
+// mobil: volba jednoho nebo dvou článků vedle sebe, zapamatuje se v prohlížeči
+function gridPick() {
+  const list = $('.agrid--news'), bs = $$('.gridpick__btn')
+  if (!list || !bs.length) return
+  const set = (n, anim) => {
+    bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cols === n)))
+    const apply = () => list.classList.toggle('agrid--one', n === '1')
+    if (!anim || reduce) return apply()
+    gsap.to(list, { opacity: 0, duration: .2, ease: 'power1.in', onComplete: () => { apply(); gsap.to(list, { opacity: 1, duration: .35, ease: 'power2.out' }) } })
+  }
+  let saved = '2'
+  try { saved = localStorage.getItem('geoloa-cols') || '2' } catch {}
+  set(saved, false)
+  bs.forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; set(b.dataset.cols, true); try { localStorage.setItem('geoloa-cols', b.dataset.cols) } catch {} }))
+}
 function newsFilter() {
+  gridPick()
   const btns = $$('[data-filter]')
   if (!btns.length) return
   const items = $$('.agrid--news .acard, .feature')
@@ -526,6 +555,7 @@ function newsFilter() {
       let n = 0
       items.forEach((r) => { r.hidden = !(f === 'Vše' || r.dataset.cat === f); if (!r.hidden) n++ })
       $('.empty').hidden = n > 0
+      $$('.ayear').forEach((y) => { y.hidden = !items.some((r) => !r.hidden && r.matches('.acard') && r.querySelector('time')?.getAttribute('datetime').startsWith(y.dataset.year)) })
       if (!reduce) gsap.fromTo(items.filter((r) => !r.hidden), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out', stagger: .045 })
     }
     if (reduce) return swap()
@@ -594,7 +624,14 @@ function onboarding() {
     const f = e.target.closest('.field'); if (f && f.classList.contains('is-bad') && e.target.checkValidity()) { f.classList.remove('is-bad'); $('.err', f).hidden = true }
   })
   const validate = () => {
-    if (step === 1) { const ok = !!form.typ.value; $('[data-err="typ"]', root).hidden = ok; if (!ok) form.querySelector('input[name="typ"]').focus(); return ok }
+    if (step === 1) {
+      const ok = !!form.typ.value; $('[data-err="typ"]', root).hidden = ok
+      if (!ok) {
+        const g = $('.intents', root); g.classList.remove('is-shake'); void g.offsetWidth; g.classList.add('is-shake')
+        form.querySelector('input[name="typ"]').focus({ preventScroll: true })
+      }
+      return ok
+    }
     let first = null
     $$('input, textarea', panes[1]).forEach((el) => {
       const f = el.closest('.field'); const good = el.checkValidity()
@@ -621,6 +658,11 @@ function onboarding() {
     }, 900)
   })
   back.addEventListener('click', () => setStep(1))
+  $('.intents', root).addEventListener('animationend', (e) => { if (e.animationName === 'shakeX') e.currentTarget.classList.remove('is-shake') })
+  // kroky nahoře jdou kliknout: Zpráva bez vybraného tématu zatřese a ukáže hlášku
+  const stepsEl = $$('.onb__steps li', root)
+  stepsEl[0]?.addEventListener('click', () => { if (step === 2) setStep(1) })
+  stepsEl[1]?.addEventListener('click', () => { if (step === 1 && validate()) { applyTopic(); setStep(2) } })
   $('[data-reset]', root).addEventListener('click', () => {
     form.reset(); form.hidden = false; $('.onb__done', root).hidden = true; setStep(1)
   })

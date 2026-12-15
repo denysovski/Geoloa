@@ -2212,3 +2212,40 @@ html:not(.js) .hero__veil { display: none; }
   .cta .chip span { overflow: visible; text-overflow: clip; }
 }
 @media (max-width: 380px) { .cta .chip { font-size: 12.5px; padding: 7px 13px 7px 11px; } }
+/* novinky: volba mřížky jen na menších zařízeních */
+.gridpick { display: none; }
+@media (max-width: 900px) {
+  .gridpick { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 18px; }
+  .gridpick__lbl { margin-right: auto; font-size: 13px; color: var(--muted); }
+  .gridpick__btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--muted); border: 1px solid var(--line); cursor: pointer; transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .gridpick__btn svg { width: 17px; height: 17px; fill: currentColor; }
+  .gridpick__btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .agrid--news { margin-top: 18px; }
+  /* dva články vedle sebe: stejný vzhled, menší prvky */
+  .agrid--news:not(.agrid--one) { grid-template-columns: 1fr 1fr; gap: 26px 12px; }
+  .agrid--news:not(.agrid--one) .acard__link { gap: 8px; }
+  .agrid--news:not(.agrid--one) .acard__media { border-radius: 14px; aspect-ratio: 1 / 1; margin-bottom: 2px; }
+  .agrid--news:not(.agrid--one) .acard__title { font-size: 15px; line-height: 1.25; letter-spacing: -0.015em; }
+  .agrid--news:not(.agrid--one) .acard__text { font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .agrid--news:not(.agrid--one) .acard__foot { gap: 6px; align-items: flex-end; padding-top: 2px; }
+  .agrid--news:not(.agrid--one) .by { gap: 6px; padding: 3px 9px 3px 3px; font-size: 10.5px; line-height: 1.3; border-radius: 14px; min-width: 0; }
+  .agrid--news:not(.agrid--one) .by img { width: 20px; height: 20px; }
+  .agrid--news:not(.agrid--one) .go { width: 30px; height: 30px; flex: none; }
+  .agrid--news:not(.agrid--one) .go .ico { width: 14px; height: 14px; }
+}
+/* novinky: malý rok nad prvním článkem daného roku */
+.ayear { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-bottom: calc(-1 * clamp(20px, 3vw, 36px)); font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+.ayear::after { content: ''; flex: 0 0 28px; height: 1px; background: var(--line); }
+.ayear[hidden] { display: none; }
+@media (max-width: 900px) { .ayear { margin-bottom: -14px; font-size: 12px; } }
+/* formulář: kroky jdou kliknout, chybová hláška plynule vyjede zespodu, volby se zatřesou */
+.onb__steps li { cursor: pointer; user-select: none; }
+.onb__steps li.is-now { cursor: default; }
+.err:not([hidden]) { animation: errIn .5s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes errIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.intents.is-shake { animation: shakeX .5s cubic-bezier(.36, .07, .19, .97) both; }
+@keyframes shakeX { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-7px); } 40%, 60% { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .err:not([hidden]), .intents.is-shake { animation: none; } }
+/* kontakt: fotka víc rozmazaná, jemně tmavší dole */
+.chero__media { inset: -28px; filter: blur(8px) saturate(1.05); }
+.chero::after { background: linear-gradient(180deg, rgba(6,18,18,.42) 0%, rgba(6,18,18,.2) 38%, rgba(6,18,18,.5) 70%, rgba(6,18,18,.74) 100%); }

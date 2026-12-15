@@ -637,7 +637,12 @@ export function news() {
       <span class="go go--lg" aria-hidden="true">${icon('arrow')}</span>
     </div>
   </article>
-  <ul class="agrid agrid--news" role="list">${rest.map(articleCard).join('')}</ul>
+  <div class="gridpick" role="group" aria-label="Zobrazení článků">
+    <span class="gridpick__lbl">Zobrazení</span>
+    <button class="gridpick__btn" type="button" data-cols="1" aria-pressed="false" aria-label="Jeden článek na řádek"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="6" rx="2"/><rect x="3" y="11" width="14" height="6" rx="2"/></svg></button>
+    <button class="gridpick__btn" type="button" data-cols="2" aria-pressed="true" aria-label="Dva články vedle sebe"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="2"/><rect x="11" y="3" width="6" height="6" rx="2"/><rect x="3" y="11" width="6" height="6" rx="2"/><rect x="11" y="11" width="6" height="6" rx="2"/></svg></button>
+  </div>
+  <ul class="agrid agrid--news" role="list">${rest.map((a, i) => { const y = a.date.slice(0, 4); return (i === 0 || rest[i - 1].date.slice(0, 4) !== y ? `<li class="ayear" data-year="${y}"><span>${y}</span></li>` : '') + articleCard(a) }).join('')}</ul>
   <p class="empty" hidden>V této kategorii zatím nic nemáme.</p>
 </section>
 
