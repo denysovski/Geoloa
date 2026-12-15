@@ -2187,3 +2187,28 @@ html:not(.js) .hero__veil { display: none; }
 /* bublina u fotky vždy nad sousední fotkou */
 .mission__imgs .mfig { z-index: 1; }
 .mission__imgs .mfig:is(:hover, :focus-within), .mission__imgs .mfig:has(.info:hover) { z-index: 6; }
+/* ukazatele na mobilu: všechny karty mají stejný vnitřní okraj */
+@media (max-width: 600px) {
+  .mgrid .mtile, .mgrid .mtile--cta { padding: 22px; }
+  .mgrid .mtile--cta .btn { width: calc(100% + 20px); margin: 4px -10px -8px; justify-content: space-between; font-size: 12.5px; gap: 5px; padding: 4px 4px 4px 12px; min-height: 40px; }
+  .mgrid .mtile--cta .btn .btn__icon { width: 30px; height: 30px; }
+}
+@media (max-width: 380px) {
+  .mgrid .mtile--cta .btn { width: calc(100% + 28px); margin-inline: -14px; font-size: 12px; padding-left: 10px; }
+  .mgrid .mtile--cta .btn .btn__icon { width: 26px; height: 26px; }
+}
+/* šipky slideru: zelený kroužek, když se tím směrem dá jet, světle šedý, když ne */
+@media (max-width: 900px) {
+  .aslide__btn, .aslide__btn:hover:not(:disabled) { background: var(--green); }
+  .aslide__btn:active:not(:disabled), .aslide__btn.is-press { background: #134733; }
+  .aslide__btn:disabled { background: #D7DDDA; }
+}
+@media (max-width: 600px) { .mgrid .mtile--cta .btn { max-width: none; align-self: stretch; } }
+/* výzva: bubliny podle délky textu, kolik se vejde vedle sebe */
+@media (max-width: 600px) {
+  .cta .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cta .chip { width: auto; min-height: 40px; gap: 7px; padding: 8px 15px 8px 13px; font-size: 13px; }
+  .cta .chip .ico { width: 15px; height: 15px; }
+  .cta .chip span { overflow: visible; text-overflow: clip; }
+}
+@media (max-width: 380px) { .cta .chip { font-size: 12.5px; padding: 7px 13px 7px 11px; } }
