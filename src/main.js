@@ -139,7 +139,7 @@ function heroHill() {
   const word = $('.hero__word .line > span', hero)
   const set = () => {
     const w = hero.clientWidth, h = hero.clientHeight
-    const bt = $('.hero__bottom', hero).offsetTop + ($('.hero__claim', hero)?.offsetTop || 0) - 14
+    const bt = $('.hero__bottom', hero).offsetTop + ($('.hero__claim', hero)?.offsetTop || 0) - (w < 768 ? 26 : 14)
     const fs = parseFloat(getComputedStyle($('.hero__word', hero)).fontSize) || 100
     const wh = fs * 0.7, pad = Math.max(16, (w - word.offsetWidth) / 2)
     const wl = pad, wr = w - pad

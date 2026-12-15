@@ -2176,3 +2176,14 @@ html:not(.js) .hero__veil { display: none; }
 }
 .hero__word { text-align: center; }
 .hero__word .line { display: block; text-align: center; }
+/* mobil: popis vedle karty 48 obcí, víc dolů a s mezerou nad tlačítky */
+@media (max-width: 767px) {
+  .hero__bottom { grid-template-rows: auto auto auto; row-gap: 12px; }
+  .hero__claim { grid-column: 1 / -1; grid-row: 1; }
+  .hero__text { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: 10px; font-size: 13.5px; line-height: 1.5; }
+  .hero__left .btns { grid-row: 3; }
+  .proof { grid-column: 2; grid-row: 2 / 4; align-self: end; }
+}
+/* bublina u fotky vždy nad sousední fotkou */
+.mission__imgs .mfig { z-index: 1; }
+.mission__imgs .mfig:is(:hover, :focus-within), .mission__imgs .mfig:has(.info:hover) { z-index: 6; }
